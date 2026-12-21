@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr" data-title-fr="Le Rosina · Livret de séjour" data-title-en="Le Rosina · Guest guide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Rosina · Livret de séjour</title>
+<meta name="description" content="Livret de séjour du Rosina à La Rosière 1850 : arrivée, équipements, départ, météo et numéros utiles. Guest guide.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF9F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C9BCA8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='600' fill='%232A2520'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+/* Charte Le Rosina, pensée téléphone d'abord */
+:root{
+  --cream:#FBF9F6; --ink:#2A2520; --sand:#F1EBE1; --taupe:#6B5E4B; --muted:#5F5A52;
+  --line:#DDD3C4; --line2:#C9BCA8; --stone:#A99C88; --night:#3A3F4A;
+  --green:#3C7A4E; --red:#B23A31; --blue:#2F4A8A;
+  --serif:'Cormorant Garamond','Cormorant',Garamond,'Times New Roman',serif;
+  --sans:'Jost','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55;-webkit-text-size-adjust:100%}
+html[lang="fr"] body [lang="en"], html[lang="en"] body [lang="fr"]{display:none !important}
+a{color:var(--ink)}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+/* barre du haut */
+.bar{position:sticky;top:0;z-index:5;background:rgba(251,249,246,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo .name{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1;white-space:nowrap}
+.logo .name i{font-style:italic;font-weight:500;font-size:17px}
+.logo .sep{width:1px;height:24px;background:var(--stone)}
+.logo .place{display:flex;flex-direction:column;gap:4px}
+.logo .place span{font-weight:500;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;white-space:nowrap}
+.tri{display:flex;align-items:center;gap:4px}
+.tri b{display:block;width:14px;height:2px;background:var(--green)}
+.tri b:last-child{background:var(--blue)}
+.tri i{display:block;width:4px;height:4px;border-radius:50%;background:var(--red)}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;flex:none}
+.lang button{font:500 13px/1 var(--sans);letter-spacing:1px;border:0;background:transparent;color:var(--muted);border-radius:999px;min-width:44px;min-height:38px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font-size:14px;color:var(--ink);background:var(--cream)}
+
+/* accueil */
+.hero{position:relative;height:300px;overflow:hidden;background:var(--night)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.05) 20%,rgba(20,18,16,.68) 100%)}
+.hero .wrap{position:absolute;left:0;right:0;bottom:0;padding-bottom:22px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero p{margin:0 0 6px;font-weight:500;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
+.hero h1{margin:0;font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.02}
+
+/* blocs */
+main{padding-bottom:40px}
+section{padding-top:28px}
+h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.1}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.box + .box{margin-top:12px}
+.box h3{margin:0 0 4px;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
+.box p{margin:0}
+.box p + p{margin-top:8px}
+.big{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.15}
+.callout{background:var(--sand);border:0}
+.callout .big{font-size:23px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid var(--line2);background:var(--cream);color:var(--ink);cursor:pointer}
+.btn-dark{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0;padding-top:2px}
+.list .ic{width:34px;height:34px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:17px}
+.list strong{font-weight:500}
+.list p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.small{font-size:13.5px;color:var(--muted)}
+
+/* départ */
+.check{list-style:none;margin:6px 0 0;padding:0}
+.check li + li{border-top:1px solid var(--line)}
+.check label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:12px 0;cursor:pointer;min-height:48px}
+.check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--green)}
+.check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--stone)}
+.progress{display:flex;align-items:center;gap:12px;margin-top:6px}
+.progress .track{flex:1;height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
+.progress .track i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.done-msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#E7F0EA;color:#1F4A2D}
+
+/* urgences */
+.sos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sos a{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:14px;text-decoration:none;background:#fff;border:1px solid var(--line);min-height:84px}
+.sos a b{font-family:var(--serif);font-size:32px;line-height:1;font-weight:600}
+.sos a span{font-size:13.5px;color:var(--muted);line-height:1.35}
+.sos a.main{grid-column:1 / -1;background:var(--red);border-color:var(--red);color:#fff}
+.sos a.main span{color:#fff}
+
+footer{margin-top:36px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer a{color:var(--muted)}
+
+@media (min-width:760px){
+  body{font-size:17px}
+  .hero{height:380px}
+  .hero h1{font-size:54px}
+  h2{font-size:36px}
+  .sos{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress .track i{transition:none}}
+@media print{.bar,.chips,.btns,.lang{display:none !important}.hero{height:180px}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Le Rosina, La Rosière 1850">
+      <span class="name"><i>Le </i>Rosina</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="place"><span>La Rosière · 1850</span><span class="tri" aria-hidden="true"><b></b><i></i><b></b></span></span>
+    </a>
+    <span class="lang" role="group" aria-label="Langue · Language"><button type="button" data-setlang="fr" aria-pressed="true">FR</button><button type="button" data-setlang="en" aria-pressed="false">EN</button></span>
+  </div>
+  <nav class="chips" aria-label="Sommaire · Contents">
+    <a href="#arrivee"><span lang="fr">Arrivée</span><span lang="en">Arrival</span></a>
+    <a href="#sur-place"><span lang="fr">Sur place</span><span lang="en">Your stay</span></a>
+    <a href="#depart"><span lang="fr">Départ</span><span lang="en">Check-out</span></a>
+    <a href="#urgences"><span lang="fr">Urgences</span><span lang="en">Emergencies</span></a>
+    <a href="#alentours"><span lang="fr">Alentours</span><span lang="en">Around</span></a>
+  </nav>
+</div>
+
+<header class="hero">
+  <img src="assets/vue-crepuscule.jpg" width="1600" height="1200" fetchpriority="high"
+       alt="Les sommets au crépuscule au-dessus de la vallée, toits enneigés au premier plan"
+       data-alt-en="The peaks at dusk above the valley, snowy roofs in the foreground">
+  <div class="shade"></div>
+  <div class="wrap">
+    <p><span lang="fr">Livret de séjour</span><span lang="en">Guest guide</span></p>
+    <h1><span lang="fr">Bienvenue au Rosina</span><span lang="en">Welcome to Le Rosina</span></h1>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Météo et neige : liens vers les pages officielles du domaine skiable (décidé par Mathieu le 2026-12-21). -->
+  <section id="meteo">
+    <div class="box">
+      <h3><span lang="fr">Météo et neige · La Rosière</span><span lang="en">Weather and snow · La Rosière</span></h3>
+      <p><span lang="fr">Prévisions, hauteur de neige et risque d’avalanche sur le site du domaine skiable.</span><span lang="en">Forecast, snow depth and avalanche risk on the ski area website.</span></p>
+      <div class="btns">
+        <a class="btn btn-dark" lang="fr" href="https://www.larosiere.ski/fr/meteo" rel="noopener">Météo du jour ↗</a>
+        <a class="btn btn-dark" lang="en" href="https://www.larosiere.ski/en/weather" rel="noopener">Today’s weather ↗</a>
+        <a class="btn" lang="fr" href="https://www.larosiere.ski/fr/ouvertures" rel="noopener">Pistes ouvertes ↗</a>
+        <a class="btn" lang="en" href="https://www.larosiere.ski/en/openings" rel="noopener">Open runs ↗</a>
+        <a class="btn" lang="fr" href="https://www.larosiere.ski/fr/webcams" rel="noopener">Webcams ↗</a>
+        <a class="btn" lang="en" href="https://www.larosiere.ski/en/webcams" rel="noopener">Webcams ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="arrivee">
+    <h2><span lang="fr">Arrivée</span><span lang="en">Arrival</span></h2>
+    <div class="box">
+      <h3><span lang="fr">Horaire</span><span lang="en">Time</span></h3>
+      <p class="big"><span lang="fr">À partir de 15 h</span><span lang="en">From 3 pm</span></p>
+      <p><span lang="fr">L’heure exacte vous est confirmée dans votre message d’arrivée.</span><span lang="en">The exact time is confirmed in your arrival message.</span></p>
+      <p><span lang="fr">Un imprévu sur la route ? Prévenez-nous par message.</span><span lang="en">Delayed on the way? Just let us know by message.</span></p>
+    </div>
+    <div class="box callout">
+      <p class="big"><span lang="fr">Vos codes vous arrivent par message 3 jours avant votre arrivée.</span><span lang="en">Your access codes arrive by message 3 days before your arrival.</span></p>
+      <p><span lang="fr">Ce message contient aussi le Wi-Fi et les consignes pour les clés et le bip du garage. Vous ne le trouvez pas ? Écrivez-nous.</span><span lang="en">The same message also has the Wi-Fi details and the instructions for the keys and the garage remote. Can’t find it? Write to us.</span></p>
+    </div>
+    <div class="box">
+      <h3><span lang="fr">Adresse</span><span lang="en">Address</span></h3>
+      <p>Résidence Le Valaisan 1<br>147 rue des Bouquetins<br>73700 La Rosière 1850</p>
+      <div class="btns"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=147+rue+des+Bouquetins+73700+Montvalezan" rel="noopener"><span lang="fr">Itinéraire</span><span lang="en">Directions</span> ↗</a></div>
+    </div>
+    <div class="box">
+      <ul class="list">
+        <li><span class="ic" aria-hidden="true">🅿️</span><div><strong lang="fr">Parking couvert</strong><strong lang="en">Covered parking</strong>
+          <p lang="fr">Votre place couverte, réservée, se trouve devant l’appartement. Le bip, remis avec les clés, ouvre la porte du garage ; le chemin exact est dans votre message d’arrivée.</p>
+          <p lang="en">Your reserved covered space is in front of the apartment. The remote, handed over with the keys, opens the garage door; the exact way in is in your arrival message.</p></div></li>
+        <li><span class="ic" aria-hidden="true">🚆</span><div><strong lang="fr">En train</strong><strong lang="en">By train</strong>
+          <p lang="fr">Gare de Bourg-Saint-Maurice, à 23 km, puis navette S80 jusqu’à la station.</p>
+          <p lang="en">Bourg-Saint-Maurice station, 23 km away, then the S80 shuttle bus up to the resort.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sur-place">
+    <h2><span lang="fr">Sur place</span><span lang="en">Your stay</span></h2>
+    <div class="box">
+      <ul class="list">
+        <li><span class="ic" aria-hidden="true">🎿</span><div><strong lang="fr">Casier à skis</strong><strong lang="en">Ski locker</strong>
+          <p lang="fr">À l’entrée de la résidence.</p>
+          <p lang="en">At the entrance of the residence.</p></div></li>
+        <li><span class="ic" aria-hidden="true">📦</span><div><strong lang="fr">Cave privée</strong><strong lang="en">Private storage room</strong>
+          <p lang="fr">Juste à côté de la porte de l’appartement, pour les valises et les chaussures de ski.</p>
+          <p lang="en">Right next to the apartment door, for suitcases and ski boots.</p></div></li>
+        <li><span class="ic" aria-hidden="true">🌡️</span><div><strong lang="fr">Chauffage</strong><strong lang="en">Heating</strong>
+          <p lang="fr">Réglez les radiateurs à votre convenance. Quand vous partez pour la journée, pensez à les baisser.</p>
+          <p lang="en">Set the radiators as you like. When you go out for the day, please turn them down.</p></div></li>
+        <li><span class="ic" aria-hidden="true">♻️</span><div><strong lang="fr">Poubelles</strong><strong lang="en">Rubbish</strong>
+          <p lang="fr">À déposer dans les conteneurs à l’extérieur de la résidence, en respectant le tri sélectif.</p>
+          <p lang="en">Please take it to the bins outside the residence, sorting recycling separately.</p></div></li>
+        <li><span class="ic" aria-hidden="true">🧀</span><div><strong lang="fr">Équipements</strong><strong lang="en">Equipment</strong>
+          <p lang="fr">Lave-vaisselle, four, micro-ondes, grille-pain, appareil à raclette, appareil à fondue et machine à café sont à votre disposition.</p>
+          <p lang="en">A dishwasher, an oven, a microwave, a toaster, a raclette grill, a fondue set and a coffee machine are there for you.</p></div></li>
+        <li><span class="ic" aria-hidden="true">🛏️</span><div><strong lang="fr">Couchages</strong><strong lang="en">Beds</strong>
+          <p lang="fr">Lit 140 dans la chambre, lits superposés escamotables dans l’entrée, canapé convertible au salon.</p>
+          <p lang="en">A 140 cm bed in the bedroom, fold-away bunk beds in the entrance, a sofa bed in the living room.</p></div></li>
+        <li><span class="ic" aria-hidden="true">📶</span><div><strong>Wi-Fi</strong>
+          <p lang="fr">Le nom du réseau et le mot de passe sont dans votre message d’arrivée.</p>
+          <p lang="en">The network name and password are in your arrival message.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="depart">
+    <h2><span lang="fr">Départ</span><span lang="en">Check-out</span></h2>
+    <div class="box">
+      <h3><span lang="fr">Horaire</span><span lang="en">Time</span></h3>
+      <p class="big"><span lang="fr">Avant 10 h</span><span lang="en">Before 10 am</span></p>
+      <p><span lang="fr">L’heure exacte vous est confirmée dans votre message d’arrivée.</span><span lang="en">The exact time is confirmed in your arrival message.</span></p>
+    </div>
+    <div class="box">
+      <h3><span lang="fr">Avant de partir</span><span lang="en">Before you leave</span></h3>
+      <div class="progress"><div class="track"><i id="ckBar"></i></div><span class="small" id="ckCount">0 / 5</span></div>
+      <ul class="check" id="checklist">
+        <li><label><input type="checkbox" data-ck="vaisselle"><span><span lang="fr">Vider le lave-vaisselle et ranger la vaisselle propre</span><span lang="en">Empty the dishwasher and put the clean dishes away</span></span></label></li>
+        <li><label><input type="checkbox" data-ck="poubelles"><span><span lang="fr">Déposer les poubelles et le tri aux conteneurs à l’extérieur de la résidence</span><span lang="en">Take the rubbish and recycling to the bins outside the residence</span></span></label></li>
+        <li><label><input type="checkbox" data-ck="affaires"><span><span lang="fr">Récupérer vos affaires dans le casier à skis et la cave</span><span lang="en">Collect your things from the ski locker and the storage room</span></span></label></li>
+        <li><label><input type="checkbox" data-ck="fenetres"><span><span lang="fr">Fermer les fenêtres et baisser les radiateurs</span><span lang="en">Close the windows and turn the radiators down</span></span></label></li>
+        <li><label><input type="checkbox" data-ck="cles"><span><span lang="fr">Laisser les clés et le bip du garage comme indiqué dans votre message d’arrivée</span><span lang="en">Leave the keys and the garage remote as explained in your arrival message</span></span></label></li>
+      </ul>
+      <p class="done-msg" id="ckDone" hidden><span lang="fr">Tout est prêt. Merci et bon retour !</span><span lang="en">All done. Thank you, and safe travels home!</span></p>
+      <div class="btns"><button type="button" class="btn" id="ckReset"><span lang="fr">Tout décocher</span><span lang="en">Clear the list</span></button></div>
+      <p class="small" style="margin-top:10px"><span lang="fr">Cette liste reste sur votre téléphone ; rien n’est envoyé.</span><span lang="en">This list stays on your phone; nothing is sent.</span></p>
+    </div>
+  </section>
+
+  <section id="urgences">
+    <h2><span lang="fr">Urgences</span><span lang="en">Emergencies</span></h2>
+    <div class="sos">
+      <a class="main" href="tel:112"><b>112</b><span lang="fr">Numéro d’urgence européen, gratuit, depuis un fixe ou un mobile</span><span lang="en">European emergency number, free, from a landline or a mobile</span></a>
+      <a href="tel:15"><b>15</b><span lang="fr">SAMU, urgence médicale</span><span lang="en">Medical emergency (SAMU)</span></a>
+      <a href="tel:18"><b>18</b><span lang="fr">Pompiers</span><span lang="en">Fire brigade</span></a>
+      <a href="tel:17"><b>17</b><span lang="fr">Gendarmerie</span><span lang="en">Police (gendarmerie)</span></a>
+      <a href="sms:114"><b>114</b><span lang="fr">Urgence par SMS, personnes sourdes ou malentendantes</span><span lang="en">Emergency by text, for deaf or hard-of-hearing people</span></a>
+    </div>
+    <div class="box" style="margin-top:12px">
+      <ul class="list">
+        <li><span class="ic" aria-hidden="true">⛷️</span><div><strong lang="fr">Sur les pistes</strong><strong lang="en">On the slopes</strong>
+          <p lang="fr">Prévenez un pisteur ou le personnel des remontées, ou appelez le 112.</p>
+          <p lang="en">Alert a ski patroller or the lift staff, or call 112.</p></div></li>
+        <li><span class="ic" aria-hidden="true">🩺</span><div><strong lang="fr">Cabinet médical et pharmacie de la station</strong><strong lang="en">Resort medical practice and pharmacy</strong>
+          <p lang="fr">Coordonnées et horaires sur le site de l’office de tourisme : <a href="https://www.larosiere.net/services-medicaux/" rel="noopener">services médicaux</a>.</p>
+          <p lang="en">Contact details and opening hours on the tourist office website: <a href="https://www.larosiere.net/en/medical-services/" rel="noopener">medical services</a>.</p></div></li>
+        <li><span class="ic" aria-hidden="true">💬</span><div><strong lang="fr">Une question pendant votre séjour ?</strong><strong lang="en">A question during your stay?</strong>
+          <p><a href="tel:+33767901383">07 67 90 13 83</a> · <a href="mailto:lerosinalarosiere@gmail.com?subject=S%C3%A9jour%20Le%20Rosina">lerosinalarosiere@gmail.com</a></p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="alentours">
+    <h2><span lang="fr">Alentours</span><span lang="en">Around the resort</span></h2>
+    <div class="box">
+      <ul class="list" id="plans">
+        <li><span class="ic" aria-hidden="true">🎫</span><div><strong lang="fr">Forfaits et plan des pistes</strong><strong lang="en">Lift passes and piste map</strong>
+          <p lang="fr">Sur le site du domaine skiable : <a href="https://www.larosiere.ski/" rel="noopener">larosiere.ski</a>.</p>
+          <p lang="en">On the ski area website: <a href="https://www.larosiere.ski/" rel="noopener">larosiere.ski</a>.</p></div></li>
+        <li><span class="ic" aria-hidden="true">🏔️</span><div><strong lang="fr">Activités et agenda</strong><strong lang="en">Activities and events</strong>
+          <p lang="fr">Sur le site de l’office de tourisme : <a href="https://www.larosiere.net/" rel="noopener">larosiere.net</a>.</p>
+          <p lang="en">On the tourist office website: <a href="https://www.larosiere.net/" rel="noopener">larosiere.net</a>.</p></div></li>
+      </ul>
+      <p class="small" style="margin-top:12px"><span lang="fr">Restaurants, location de skis, cours : demandez-nous nos adresses, nous vous répondons volontiers.</span><span lang="en">Restaurants, ski hire, lessons: ask us for our favourite places, we are happy to help.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html"><span lang="fr">Découvrir l’appartement</span><span lang="en">About the apartment</span></a>
+    <span>Le Rosina · La Rosière 1850 · Espace San Bernardo</span>
+  </div>
+</footer>
+
+<script>
+/* Bons plans : seulement des adresses vérifiées par Mathieu. Pour en ajouter une :
+   { ic:"🍽️", fr:"Nom · ce qu'on y aime", en:"Name · what we like", url:"https://..." }  (url facultative, https seulement) */
+var BONS_PLANS = [];
+
+/* Langue : ?lang=fr|en, sinon le choix gardé dans ce navigateur, sinon la langue du téléphone. */
+(function(){
+  var KEY = "rosina-lang";
+  function saved(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function keep(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+  var root = document.documentElement;
+  function apply(l){
+    root.lang = l;
+    document.title = l === "en" ? root.getAttribute("data-title-en") : root.getAttribute("data-title-fr");
+    document.querySelectorAll("img[data-alt-en]").forEach(function(img){
+      if (!img.hasAttribute("data-alt-fr")) img.setAttribute("data-alt-fr", img.alt);
+      img.alt = l === "en" ? img.getAttribute("data-alt-en") : img.getAttribute("data-alt-fr");
+    });
+    document.querySelectorAll("[data-setlang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-setlang") === l)); });
+    document.dispatchEvent(new CustomEvent("rosina:lang", { detail: l }));
+  }
+  var q = new URLSearchParams(location.search).get("lang");
+  var s = saved();
+  var lang = (q === "fr" || q === "en") ? q : (s === "fr" || s === "en") ? s : ((navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+  apply(lang);
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-setlang]"); if (!b) return;
+    lang = b.getAttribute("data-setlang"); keep(lang); apply(lang);
+  });
+  window.rosinaLang = function(){ return lang; };
+})();
+
+/* Bons plans vérifiés, ajoutés à la liste (texte seulement, jamais de HTML). */
+(function(){
+  var ul = document.getElementById("plans");
+  BONS_PLANS.forEach(function(p){
+    if (!p || !p.fr) return;
+    var li = document.createElement("li");
+    var ic = document.createElement("span"); ic.className = "ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = p.ic || "📍";
+    var d = document.createElement("div");
+    ["fr", "en"].forEach(function(l){
+      var t = document.createElement("p"); t.lang = l; t.style.margin = "0";
+      if (p.url && /^https:\/\//i.test(p.url)){ var a = document.createElement("a"); a.href = p.url; a.rel = "noopener"; a.textContent = p[l] || p.fr; t.appendChild(a); }
+      else t.textContent = p[l] || p.fr;
+      d.appendChild(t);
+    });
+    li.appendChild(ic); li.appendChild(d); ul.appendChild(li);
+  });
+})();
+
+/* Check-list de départ : gardée dans ce navigateur seulement ; oubliée au bout de 10 jours. */
+(function(){
+  var KEY = "rosina-depart", MAX_AGE = 10 * 86400000;
+  var boxes = [].slice.call(document.querySelectorAll("#checklist input[data-ck]"));
+  function load(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && Date.now() - v.at < MAX_AGE ? v.done || {} : {}; } catch(e){ return {}; } }
+  function save(done){ try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), done: done })); } catch(e){} }
+  function paint(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    document.getElementById("ckCount").textContent = n + " / " + boxes.length;
+    document.getElementById("ckBar").style.width = (100 * n / boxes.length) + "%";
+    document.getElementById("ckDone").hidden = n !== boxes.length;
+  }
+  var done = load();
+  boxes.forEach(function(b){ b.checked = !!done[b.getAttribute("data-ck")]; });
+  document.getElementById("checklist").addEventListener("change", function(){
+    var d = {}; boxes.forEach(function(b){ if (b.checked) d[b.getAttribute("data-ck")] = true; });
+    save(d); paint();
+  });
+  document.getElementById("ckReset").addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    try { localStorage.removeItem(KEY); } catch(e){}
+    paint();
+  });
+  paint();
+})();
+
+</script>
+</body>
+</html>
