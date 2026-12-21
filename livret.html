@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
 <style>
-/* Charte Le Rosina, pensée téléphone d'abord. Livret v2, validé par Mathieu le 2026-12-21. */
+/* Charte Le Rosina, pensée téléphone d'abord. Livret v3 (validé le 2026-12-21, encart d'été avec la photo du lac). */
 :root{
   --cream:#FBF9F6; --ink:#2A2520; --sand:#F1EBE1; --taupe:#6B5E4B; --muted:#5F5A52;
   --line:#DDD3C4; --line2:#C9BCA8; --stone:#A99C88; --night:#3A3F4A;
@@ -101,7 +101,6 @@ h2{margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:31px;line-
 /* la station aujourd'hui : 3 + 2 tuiles */
 .t5s{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .t5{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:100px;padding:14px 12px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm)}
-.t5.w{grid-column:span 3}
 .t5.dark{background:var(--night);border-color:var(--night);color:#fff}
 .t5 .ico{width:26px;height:26px;stroke-width:1.38;color:var(--taupe)}
 .t5.dark .ico{color:#fff}
@@ -171,23 +170,42 @@ h2{margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:31px;line-
 .sos-more .rows li:last-child{padding-bottom:2px}
 
 /* départ */
-.check{list-style:none;margin:6px 0 0;padding:0}
-.check li + li{border-top:1px solid var(--line)}
-.check label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:12px 0;cursor:pointer;min-height:48px}
-.check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--green)}
-.check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--stone)}
-.progress{display:flex;align-items:center;gap:12px}
-.progress .track{flex:1;height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
-.progress .track i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .25s}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:11px 0}
+.steps li + li{border-top:1px solid var(--line)}
+.steps li:first-child{padding-top:2px}
+.steps li:last-child{padding-bottom:2px}
+.steps .ico{width:22px;height:22px;margin-top:1px;color:var(--green)}
 .merci{position:relative;overflow:hidden;margin-top:14px;padding:22px 18px 20px;border-radius:18px;background:var(--night);color:#fff}
 .merci .big{position:relative;margin:0;font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.15}
 .merci p{position:relative;margin:8px 0 0;color:rgba(255,255,255,.88);font-size:15px}
 .merci a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:500}
 .merci a .ico{width:18px;height:18px;stroke-width:2}
-.snow{position:absolute;inset:0;pointer-events:none}
-.flake{position:absolute;top:-22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.9;animation:fall linear forwards}
-@keyframes fall{to{transform:translate(var(--dx,0px),var(--dy,260px)) rotate(160deg);opacity:0}}
-.reset{margin-top:12px}
+
+/* nouveautés en famille (station) */
+.fam{margin-top:12px}
+.fam .kicker{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.fam .kicker .ico{width:18px;height:18px;stroke-width:2;color:var(--red)}
+.fam ul{list-style:none;margin:0;padding:0}
+.fam li{padding:10px 0;border-top:1px solid var(--line)}
+.fam li:first-child{border-top:0;padding-top:4px}
+.fam li:last-child{padding-bottom:0}
+.fam li p{margin:2px 0 0;color:var(--muted);font-size:15px}
+
+/* revenez l'été (fin de page) */
+.summer{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.summer-img{width:100%;height:200px;object-fit:cover;object-position:center 62%}
+.summer-txt{padding:18px}
+.summer .kicker{color:var(--green)}
+.summer h2{margin:0 0 6px}
+.summer .lead{margin:0 0 14px}
+.slist{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slist li{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:var(--sand)}
+.slist .ico{width:20px;height:20px;margin-top:1px;stroke-width:1.8;color:var(--green)}
+.slist b{display:block;font-weight:500;font-size:15px;line-height:1.25}
+.slist small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
+.summer .btn{width:100%}
+.summer-plain{background:linear-gradient(160deg,#EEF3EC 0%,#fff 70%)}
 
 footer{margin-top:40px;padding:26px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-direction:column;gap:10px}
@@ -201,7 +219,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .dock a.sos{color:var(--red)}
 
 @media (max-width:759px){
-  /* photo du haut : zoomée et calée par le bas, pour montrer le sommet éclairé et la mer de nuages plutôt que le ciel (Mathieu, 2026-12-21) */
+  /* photo du haut : zoomée et calée par le bas, pour montrer le sommet éclairé et la mer de nuages plutôt que le ciel (Le Rosina, 2026-12-21) */
   .hero img{top:auto;height:144%;object-position:59% 100%}
   /* une tuile seule sur sa ligne passe en pleine largeur (La résidence : Poubelles) */
   .tiles > .tile:last-of-type:nth-of-type(odd){grid-column:1 / -1;flex-direction:row;align-items:center;gap:14px;min-height:0}
@@ -221,8 +239,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .tiles{grid-template-columns:repeat(3,1fr)}
   .sos4{grid-template-columns:repeat(4,1fr)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress .track i,.tile .chev{transition:none}.flake{display:none}}
-@media print{.bar,.dock,.tabs,.btns,.lang,.reset{display:none !important}.hero{height:200px;min-height:0}.tabpanel[hidden],.more[hidden]{display:block !important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .chev{transition:none}}
+@media print{.bar,.dock,.tabs,.btns,.lang{display:none !important}.hero{height:200px;min-height:0}.tabpanel[hidden],.more[hidden]{display:block !important}}
 </style>
 <noscript><style>.more[hidden]{display:block !important}.tile .chev{display:none}</style></noscript>
 </head>
@@ -262,7 +280,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
   <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><path d="M16.9 7.1h.01"/></symbol>
   <symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3.5v6.2a2 2 0 0 0 4 0V3.5M9 3.5v17"/><path d="M17 20.5v-17c-2.2 1-3.2 3.5-3.2 6.6v4.4H17"/></symbol>
-  <symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.6 4.6 12 7l2.4-2.4M9.6 19.4 12 17l2.4 2.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.5"/><path d="M5 11h14M8.5 20.5v-3M15.5 20.5v-3M8.5 14.3h.01M15.5 14.3h.01M9.5 6.5h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.3 5.6 6 .5-4.6 3.9 1.4 5.9L12 16.3l-5.1 3.1 1.4-5.9-4.6-3.9 6-.5z"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l3.8-7h5.4L18 16M9.8 9l3.7 7H6M13.5 6h2.2l-.5 3"/></symbol>
+  <symbol id="i-trail" viewBox="0 0 24 24"><path d="M2.5 19.5 9 8.5l3.4 5.4 2.4-3.4 6.7 9z"/><path d="M8 19.5c1-1.5 3-1.5 3.5-3s2-2 3-2.5"/></symbol>
+  <symbol id="i-golf" viewBox="0 0 24 24"><path d="M10 19V3.5l7 3-7 3"/><path d="M4 19.5c2-1.3 4.5-1.8 6-1.8s5 .5 8 1.8"/></symbol>
+  <symbol id="i-lake" viewBox="0 0 24 24"><path d="M3 9.5 8 4l3.5 3.8L14 5.5l7 4"/><path d="M3 14c1.5 0 1.5-1.2 3-1.2s1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2M3 18.5c1.5 0 1.5-1.2 3-1.2s1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2"/></symbol>
 </svg>
 
 <div class="bar">
@@ -291,11 +315,11 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <div class="wrap hero-txt">
     <p class="hello" id="hello"><span lang="fr">Bonjour</span><span lang="en">Hello</span></p>
     <h1><span lang="fr">Bienvenue au Rosina</span><span lang="en">Welcome to Le Rosina</span></h1>
-    <!-- Mot d'accueil : validé par Mathieu le 2026-12-21. -->
+    <!-- Mot d'accueil : validé par Le Rosina le 2026-12-21. -->
     <div class="welcome">
       <p lang="fr">Nous sommes ravis de vous accueillir. Tout ce qu’il faut pour votre séjour est ici ; pour le reste, écrivez-nous. Belle montagne !</p>
       <p lang="en">We’re delighted to welcome you. Everything you need for your stay is here; for anything else, just write to us. Enjoy the mountains!</p>
-      <p class="sign">Mathieu</p>
+      <p class="sign">Le Rosina</p>
     </div>
   </div>
 </header>
@@ -317,14 +341,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       </ul>
       <div class="btns">
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=147+rue+des+Bouquetins+73700+Montvalezan" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span lang="fr">Itinéraire</span><span lang="en">Directions</span></a>
-        <!-- Nous écrire : WhatsApp, choisi par Mathieu le 2026-12-21. -->
+        <!-- Nous écrire : WhatsApp, choisi par Le Rosina le 2026-12-21. -->
         <a class="btn btn-dark" href="https://wa.me/33767901383" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg><span lang="fr">Nous écrire</span><span lang="en">Message us</span></a>
       </div>
       <p class="contact"><a href="tel:+33767901383">07 67 90 13 83</a> · <a href="mailto:lerosinalarosiere@gmail.com?subject=S%C3%A9jour%20Le%20Rosina">lerosinalarosiere@gmail.com</a></p>
     </div>
   </section>
 
-  <!-- La station aujourd'hui : pages officielles du domaine skiable et de l'office de tourisme (décidé par Mathieu le 2026-12-21). -->
+  <!-- La station aujourd'hui : pages officielles du domaine skiable et de l'office de tourisme (décidé par Le Rosina le 2026-12-21). Navettes et « En famille » ajoutés le 2026-12-21 : chaque nom et lien vérifiés sur larosiere.net. -->
   <section id="meteo">
     <h2><span lang="fr">La station aujourd’hui</span><span lang="en">The resort today</span></h2>
     <div class="t5s">
@@ -334,10 +358,21 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <a class="t5" lang="en" href="https://www.larosiere.ski/en/openings" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-piste"/></svg><span class="nm">Open runs</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
       <a class="t5" lang="fr" href="https://www.larosiere.ski/fr/webcams" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><span class="nm">Webcams</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
       <a class="t5" lang="en" href="https://www.larosiere.ski/en/webcams" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><span class="nm">Webcams</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
-      <a class="t5 w" href="https://www.larosiere.ski/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span class="nm"><span lang="fr">Forfaits et plan</span><span lang="en">Passes and map</span></span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
-      <a class="t5 w" href="https://www.larosiere.net/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span class="nm"><span lang="fr">Agenda</span><span lang="en">What’s on</span></span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5" href="https://www.larosiere.ski/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span class="nm"><span lang="fr">Forfaits et plan</span><span lang="en">Passes and map</span></span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5" href="https://www.larosiere.net/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span class="nm"><span lang="fr">Agenda</span><span lang="en">What’s on</span></span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5" lang="fr" href="https://www.larosiere.net/transports-mobilites/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bus"/></svg><span class="nm">Navettes</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5" lang="en" href="https://www.larosiere.net/en/transport-mobility/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bus"/></svg><span class="nm">Shuttles</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
     </div>
     <p class="lessons"><svg class="ico" aria-hidden="true"><use href="#i-boot"/></svg><span><span lang="fr">Cours de ski : demandez-nous, nous vous répondons volontiers.</span><span lang="en">Ski lessons: just ask us, we are happy to help.</span></span></p>
+    <div class="card fam">
+      <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span lang="fr">En famille</span><span lang="en">For families</span></p>
+      <ul>
+        <li><strong class="nm"><a lang="fr" href="https://www.larosiere.net/toutes-les-activites-hiver/espace-luge/" rel="noopener">Espaces luge des Écureuils et des Eucherts</a><a lang="en" href="https://www.larosiere.net/en/all-winter-activities/sledging-area/" rel="noopener">Les Écureuils and Les Eucherts sledging areas</a></strong><p lang="fr">Deux pistes de luge balisées et sécurisées, gratuites et en accès libre, au Centre et aux Eucherts.</p><p lang="en">Two marked, secured sledging runs, free and open to all, in the Centre and at Les Eucherts.</p></li>
+        <li><strong class="nm"><a lang="fr" href="https://www.larosiere.net/agenda/les-sentiers-des-lumieres-les-veilleurs-des-bois/" rel="noopener">Le Sentier des Lumières</a><a lang="en" href="https://www.larosiere.net/en/agenda/the-trails-of-light-the-guardians-of-the-woods/" rel="noopener">The Trail of Lights</a></strong><p lang="fr">Balade lumineuse dans la forêt, le soir, entre le Centre et Les Eucherts, en accès libre.</p><p lang="en">An illuminated evening walk through the forest, between the Centre and Les Eucherts, free access.</p></li>
+        <li><strong class="nm"><a lang="fr" href="https://www.larosiere.net/activites-ete-hiver/xtreme-luge/" rel="noopener">X’TREME Luge</a><a lang="en" href="https://www.larosiere.net/en/activites-ete-hiver/xtreme-luge/" rel="noopener">X’TREME Luge</a></strong><p lang="fr">Luge sur rail à travers la forêt, été comme hiver, au parking de l’entrée de la station.</p><p lang="en">An alpine coaster through the forest, summer and winter, at the car park by the resort entrance.</p></li>
+        <li><strong class="nm"><a lang="fr" href="https://www.larosiere.net/activites-ete-hiver/bowling/" rel="noopener">Bowling</a><a lang="en" href="https://www.larosiere.net/en/activites-ete-hiver/bowling/" rel="noopener">Bowling</a></strong><p lang="fr">Six pistes dans le restaurant Le Flocon, place des Eucherts, juste au-dessus de la patinoire.</p><p lang="en">Six lanes in Le Flocon restaurant, Place des Eucherts, just above the ice rink.</p></li>
+      </ul>
+    </div>
   </section>
 
   <!-- Votre séjour : 3 groupes de tuiles ; le détail s'ouvre sous la rangée touchée. -->
@@ -351,9 +386,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-lits"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg></span><span class="tt"><b><span lang="fr">Couchages</span><span lang="en">Beds</span></b><small><span lang="fr">Lit 140, superposés, canapé 140</span><span lang="en">140 cm bed, bunks, sofa bed</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <div class="more" id="d-lits" hidden><p lang="fr">Lit 140 dans la chambre, lits superposés escamotables dans l’entrée, canapé convertible 140 au salon. Une couette supplémentaire est rangée dans le coffre sous le lit.</p><p lang="en">A 140 cm bed in the bedroom, fold-away bunk beds in the entrance, a 140 cm sofa bed in the living room. An extra duvet is kept in the storage box under the bed.</p></div>
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-equip"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pot"/></svg></span><span class="tt"><b><span lang="fr">Équipements</span><span lang="en">Equipment</span></b><small><span lang="fr">Raclette, fondue, café</span><span lang="en">Raclette, fondue, coffee</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        <div class="more" id="d-equip" hidden><p lang="fr">Lave-vaisselle, four, micro-ondes, grille-pain, appareil à raclette, appareil à fondue et machine à café sont à votre disposition.</p><p lang="en">A dishwasher, an oven, a microwave, a toaster, a raclette grill, a fondue set and a coffee machine are there for you.</p></div>
-        <button class="tile" type="button" aria-expanded="false" aria-controls="d-chauffage"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-temp"/></svg></span><span class="tt"><b><span lang="fr">Chauffage</span><span lang="en">Heating</span></b><small><span lang="fr">Radiateurs réglables</span><span lang="en">Adjustable radiators</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        <div class="more" id="d-chauffage" hidden><p lang="fr">Réglez les radiateurs à votre convenance. Quand vous partez pour la journée, pensez à les baisser.</p><p lang="en">Set the radiators as you like. When you go out for the day, please turn them down.</p></div>
+        <div class="more" id="d-equip" hidden><p lang="fr">Lave-vaisselle, four, micro-ondes, grille-pain, appareil à raclette, appareil à fondue et machine à café sont à votre disposition.</p><p lang="en">A dishwasher, an oven, a microwave, a toaster, a raclette grill, a fondue set and a coffee machine are there for you.</p><p lang="fr">Balai, aspirateur et serpillière&nbsp;: dans la cave.</p><p lang="en">Broom, vacuum cleaner and mop: in the storage room.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-chauffage"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-temp"/></svg></span><span class="tt"><b><span lang="fr">Chauffage</span><span lang="en">Heating</span></b><small><span lang="fr">Thermostat à molette, au salon</span><span lang="en">Thermostat dial, living room</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-chauffage" hidden><p lang="fr">Au salon, réglez uniquement le thermostat à molette sur le côté du radiateur, sans toucher au reste. Pensez à baisser le chauffage quand vous partez pour la journée.</p><p lang="en">In the living room, only adjust the thermostat dial on the side of the radiator, and leave everything else as it is. Please turn the heating down when you go out for the day.</p></div>
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-wifi"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="tt"><b>Wi-Fi</b><small><span lang="fr">Dans votre message d’arrivée</span><span lang="en">In your arrival message</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <div class="more" id="d-wifi" hidden><p lang="fr">Le nom du réseau et le mot de passe sont dans votre message d’arrivée.</p><p lang="en">The network name and password are in your arrival message.</p></div>
       </div>
@@ -369,7 +404,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-casier"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-skis"/></svg></span><span class="tt"><b><span lang="fr">Casier à skis</span><span lang="en">Ski locker</span></b><small><span lang="fr">À l’entrée de la résidence</span><span lang="en">At the residence entrance</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <div class="more" id="d-casier" hidden><p lang="fr">À l’entrée de la résidence. Son numéro est dans votre message d’arrivée.</p><p lang="en">At the entrance of the residence. Its number is in your arrival message.</p></div>
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-cave"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span><span class="tt"><b><span lang="fr">Cave privée</span><span lang="en">Storage room</span></b><small><span lang="fr">À côté de la porte</span><span lang="en">Next to the door</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        <div class="more" id="d-cave" hidden><p lang="fr">Juste à côté de la porte de l’appartement, pour les valises et les chaussures de ski.</p><p lang="en">Right next to the apartment door, for suitcases and ski boots.</p></div>
+        <div class="more" id="d-cave" hidden><p lang="fr">Juste à côté de la porte de l’appartement, pour les valises et les chaussures de ski.</p><p lang="en">Right next to the apartment door, for suitcases and ski boots.</p><p lang="fr">Le code du verrou vous est transmis dans votre message d’arrivée.</p><p lang="en">The lock code is sent to you in your arrival message.</p></div>
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-poubelles"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bin"/></svg></span><span class="tt"><b><span lang="fr">Poubelles</span><span lang="en">Rubbish</span></b><small><span lang="fr">Conteneurs à l’extérieur</span><span lang="en">Bins outside</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <div class="more" id="d-poubelles" hidden><p lang="fr">À déposer dans les conteneurs à l’extérieur de la résidence, en respectant le tri sélectif.</p><p lang="en">Please take it to the bins outside the residence, sorting recycling separately.</p></div>
       </div>
@@ -383,14 +418,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-courses"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg></span><span class="tt"><b><span lang="fr">Courses</span><span lang="en">Shopping</span></b><small><span lang="fr">Carrefour Montagne, au centre</span><span lang="en">Carrefour Montagne, resort centre</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <div class="more" id="d-courses" hidden><p lang="fr">Supermarché <a href="https://www.larosiere.net/alimentation/carrefour-montagne/" rel="noopener">Carrefour Montagne</a>, au centre de la station, à côté de la galerie du Valaisan II, avec du pain et des viennoiseries cuits sur place.</p><p lang="en"><a href="https://www.larosiere.net/en/food-groceries/carrefour-montagne/" rel="noopener">Carrefour Montagne</a> supermarket, in the resort centre next to the Le Valaisan II arcade, with bread and pastries baked on site.</p></div>
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-fromage"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cheese"/></svg></span><span class="tt"><b><span lang="fr">Fromage</span><span lang="en">Cheese</span></b><small><span lang="fr">Beaufort et petits producteurs</span><span lang="en">Beaufort and local producers</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        <div class="more" id="d-fromage" hidden><p lang="fr">La boutique de la <a href="https://www.larosiere.net/alimentation/cooperative-laitiere-de-haute-tarentaise/" rel="noopener">Coopérative Laitière de Haute Tarentaise</a> (beaufort), face à l’office de tourisme, et <a href="https://www.lafermedemontvalezan.fr/" rel="noopener">La Ferme de Montvalezan</a>, épicerie de petits producteurs savoyards, à côté de la pharmacie.</p><p lang="en">The shop of the <a href="https://www.larosiere.net/en/food-groceries/cooperative-laitiere-de-haute-tarentaise/" rel="noopener">Coopérative Laitière de Haute Tarentaise</a> (Beaufort cheese), opposite the tourist office, and <a href="https://www.lafermedemontvalezan.fr/" rel="noopener">La Ferme de Montvalezan</a>, a shop for small Savoyard producers, next to the pharmacy.</p></div>
+        <div class="more" id="d-fromage" hidden><p lang="fr">La boutique de la <a href="https://www.larosiere.net/alimentation/cooperative-laitiere-de-haute-tarentaise/" rel="noopener">Coopérative Laitière de Haute Tarentaise</a> (beaufort), face à l’office de tourisme, et <a href="https://www.lafermedemontvalezan.fr/" rel="noopener">La Ferme de Montvalezan</a>, épicerie de petits producteurs savoyards, à côté de la pharmacie.</p><p lang="fr">Notre coup de cœur&nbsp;: le bleu de Bonneval.</p><p lang="en">The shop of the <a href="https://www.larosiere.net/en/food-groceries/cooperative-laitiere-de-haute-tarentaise/" rel="noopener">Coopérative Laitière de Haute Tarentaise</a> (Beaufort cheese), opposite the tourist office, and <a href="https://www.lafermedemontvalezan.fr/" rel="noopener">La Ferme de Montvalezan</a>, a shop for small Savoyard producers, next to the pharmacy.</p><p lang="en">Our favourite: Bleu de Bonneval.</p></div>
         <button class="tile" type="button" aria-expanded="false" aria-controls="d-train"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-train"/></svg></span><span class="tt"><b><span lang="fr">Venir en train</span><span lang="en">By train</span></b><small><span lang="fr">Bourg-Saint-Maurice, puis navette</span><span lang="en">Bourg-Saint-Maurice, then bus</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <div class="more" id="d-train" hidden><p lang="fr">Gare de Bourg-Saint-Maurice, à 23 km, puis navette S80 jusqu’à la station.</p><p lang="en">Bourg-Saint-Maurice station, 23 km away, then the S80 shuttle bus up to the resort.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Nos adresses : choisies par Mathieu le 2026-12-21, chaque nom et lien vérifiés sur le site ou la fiche officielle. Données : NOS_ADRESSES, en tête du script. -->
+  <!-- Nos adresses : choisies par Le Rosina le 2026-12-21, chaque nom et lien vérifiés sur le site ou la fiche officielle. Données : NOS_ADRESSES, en tête du script. -->
   <section id="adresses">
     <h2><span lang="fr">Nos adresses</span><span lang="en">Our favourite places</span></h2>
     <div class="tabs" id="adresses-onglets" role="tablist" aria-label="Nos adresses · Our places"></div>
@@ -414,32 +449,49 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     </div>
   </section>
 
+  <!-- Départ : liste courte sans cases à cocher (Le Rosina, 2026-12-21) ; rien n'est gardé ni envoyé. -->
   <section id="depart">
     <h2><span lang="fr">Départ</span><span lang="en">Check-out</span></h2>
-    <p class="lead"><span lang="fr">Quelques gestes avant de partir, à cocher au fur et à mesure.</span><span lang="en">A few things before you leave, to tick off as you go.</span></p>
+    <p class="lead"><span lang="fr">Avant 10 h, quelques gestes avant de partir.</span><span lang="en">Before 10 am, a few things before you leave.</span></p>
     <div class="card">
-      <div class="progress"><div class="track"><i id="ckBar"></i></div><span class="small" id="ckCount">0 / 5</span></div>
-      <ul class="check" id="checklist">
-        <li><label><input type="checkbox" data-ck="vaisselle"><span><span lang="fr">Vider le lave-vaisselle et ranger la vaisselle propre</span><span lang="en">Empty the dishwasher and put the clean dishes away</span></span></label></li>
-        <li><label><input type="checkbox" data-ck="poubelles"><span><span lang="fr">Déposer les poubelles et le tri aux conteneurs à l’extérieur de la résidence</span><span lang="en">Take the rubbish and recycling to the bins outside the residence</span></span></label></li>
-        <li><label><input type="checkbox" data-ck="affaires"><span><span lang="fr">Récupérer vos affaires dans le casier à skis et la cave</span><span lang="en">Collect your things from the ski locker and the storage room</span></span></label></li>
-        <li><label><input type="checkbox" data-ck="fenetres"><span><span lang="fr">Fermer les fenêtres et baisser les radiateurs</span><span lang="en">Close the windows and turn the radiators down</span></span></label></li>
-        <li><label><input type="checkbox" data-ck="cles"><span><span lang="fr">Laisser les clés et le bip du garage comme indiqué dans votre message d’arrivée</span><span lang="en">Leave the keys and the garage remote as explained in your arrival message</span></span></label></li>
+      <ul class="steps">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><span lang="fr">Vider le lave-vaisselle et ranger la vaisselle propre</span><span lang="en">Empty the dishwasher and put the clean dishes away</span></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><span lang="fr">Déposer les poubelles et le tri aux conteneurs à l’extérieur de la résidence</span><span lang="en">Take the rubbish and recycling to the bins outside the residence</span></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><span lang="fr">Fermer les fenêtres et baisser le chauffage</span><span lang="en">Close the windows and turn the heating down</span></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><span lang="fr">Récupérer vos affaires au casier à skis et à la cave, puis laisser les clés et le bip du garage comme indiqué dans votre message d’arrivée</span><span lang="en">Collect your things from the ski locker and the storage room, then leave the keys and the garage remote as explained in your arrival message</span></span></li>
       </ul>
     </div>
-    <div class="merci" id="ckDone" hidden>
-      <div class="snow" aria-hidden="true"></div>
-      <p class="big"><span lang="fr">Tout est prêt. Merci et bon retour !</span><span lang="en">All done. Thank you, and safe travels home!</span></p>
-      <p><span lang="fr">Partagez vos photos : </span><span lang="en">Share your photos: </span><a href="https://www.instagram.com/le_rosina_la_rosiere/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@le_rosina_la_rosiere</a></p>
+    <div class="merci">
+      <p class="big"><span lang="fr">Merci et bon retour !</span><span lang="en">Thank you, and safe travels home!</span></p>
+      <p><span lang="fr">Partagez vos photos&nbsp;: </span><span lang="en">Share your photos: </span><a href="https://www.instagram.com/le_rosina_la_rosiere/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@le_rosina_la_rosiere</a></p>
     </div>
-    <div class="reset"><button type="button" class="btn" id="ckReset"><span lang="fr">Tout décocher</span><span lang="en">Clear the list</span></button></div>
-    <p class="small" style="margin-top:10px"><span lang="fr">Cette liste reste sur votre téléphone ; rien n’est envoyé.</span><span lang="en">This list stays on your phone; nothing is sent.</span></p>
+  </section>
+
+  <!-- Revenez l'été : encart demandé par Le Rosina le 2026-12-21 ; activités vérifiées sur larosiere.net ; un seul lien, le même WhatsApp que « Nous écrire » ; aucune remise. -->
+  <section id="ete" aria-label="Revenez l’été · Come back in summer">
+    <div class="summer">
+      <img class="summer-img" src="assets/lac-ete.jpg" width="1200" height="900" loading="lazy"
+           alt="Lac de montagne où se reflètent les lettres LA ROSIÈRE, sommet au fond, en été"
+           data-alt-en="Mountain lake reflecting the LA ROSIÈRE letters, with a peak behind, in summer">
+      <div class="summer-txt">
+        <p class="kicker"><span lang="fr">La Rosière, côté été</span><span lang="en">La Rosière in summer</span></p>
+        <h2><span lang="fr">Revenez l’été</span><span lang="en">Come back in summer</span></h2>
+        <p class="lead"><span lang="fr">Les mêmes sommets, en vert. Envie de revenir&nbsp;? Écrivez-nous pour vos dates.</span><span lang="en">The same peaks, in green. Fancy coming back? Write to us about your dates.</span></p>
+        <ul class="slist">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-bike"/></svg><span><b><span lang="fr">Vélo</span><span lang="en">Cycling</span></b><small><span lang="fr">Bike park, VTT et montée du col du Petit-Saint-Bernard</span><span lang="en">Bike park, mountain biking and the Little St Bernard pass</span></small></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-trail"/></svg><span><b><span lang="fr">Randonnée</span><span lang="en">Hiking</span></b><small><span lang="fr">Sentiers balisés pour tous les niveaux</span><span lang="en">Marked trails for all levels</span></small></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-golf"/></svg><span><b>Golf</b><small><span lang="fr">Un parcours de 9 trous face aux sommets</span><span lang="en">A 9-hole course facing the peaks</span></small></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-lake"/></svg><span><b><span lang="fr">Lacs</span><span lang="en">Lakes</span></b><small><span lang="fr">Lacs d’altitude autour du col du Petit-Saint-Bernard</span><span lang="en">Alpine lakes around the Little St Bernard pass</span></small></span></li>
+        </ul>
+        <a class="btn btn-dark" href="https://wa.me/33767901383" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg><span lang="fr">Contactez-nous</span><span lang="en">Contact us</span></a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <a href="index.html"><span lang="fr">Découvrir l’appartement</span><span lang="en">About the apartment</span></a>
+    <!-- Pas de lien vers la vitrine dans le pied de page tant qu'elle n'est pas validée (décidé le 2026-12-21). -->
     <span>Le Rosina · La Rosière 1850 · Espace San Bernardo</span>
   </div>
 </footer>
@@ -453,7 +505,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </nav>
 
 <script>
-/* Nos adresses : choisies par Mathieu, nom et lien vérifiés sur le site de l'adresse ou une fiche officielle.
+/* Nos adresses : choisies par Le Rosina, nom et lien vérifiés sur le site de l'adresse ou une fiche officielle.
    Un groupe : { tab:{fr,en}, fr, en, lieu, note:{fr,en} (facultative), items:[...] }.
    Un intertitre : { tag:{fr,en} }. Une adresse : { nom, coeur:true|false, mot:{fr,en} (coups de cœur), fr, en, url:"https://...", urlEn, lieu }.
    « Y aller » : recherche Google Maps sur le nom et le lieu. Ni note, ni prix, ni téléphone. */
@@ -511,7 +563,7 @@ var NOS_ADRESSES = [
       fr: "Chalet-restaurant de cuisine valdôtaine, aux Suches.",
       en: "Chalet restaurant with Aosta Valley cooking, at Les Suches." },
     { nom: "Lo Riondet", coeur: true, url: "https://www.lovevda.it/en/database/16/restaurants/la-thuile/lo-riondet/2133",
-      mot: { fr: "Le refuge qu’on adore côté italien.", en: "The mountain hut we love on the Italian side." },
+      mot: { fr: "Le refuge qu’on adore côté italien, avec un coup de cœur pour les travers de porc.", en: "The mountain hut we love on the Italian side, with a soft spot for the pork ribs." },
       fr: "Refuge de cuisine valdôtaine, sur la route du col du Petit-Saint-Bernard.",
       en: "Mountain refuge with Aosta Valley cooking, on the Little St Bernard pass road." },
     { nom: "Lo Ratrak", url: "https://www.loratrak.it/",
@@ -522,10 +574,11 @@ var NOS_ADRESSES = [
       en: "Bar-restaurant at the Little St Bernard pass, around 2,200 m, near the top of the Piccolo San Bernardo Express lift." },
     { tag: { fr: "Au village, accessibles à skis", en: "In the village, reachable on skis" } },
     { nom: "Chalet Eden", coeur: true, url: "https://www.chaleteden.it/", lieu: "Villaret, La Thuile",
-      mot: { fr: "Notre coup de cœur gourmand à La Thuile, accessible à skis.", en: "Our foodie favourite in La Thuile, reachable on skis." },
+      mot: { fr: "Énorme coup de cœur pour le menu skieur et sa trilogie de pâtes.", en: "We absolutely love the skier’s menu and its trio of pasta dishes." },
       fr: "Restaurant bio de l’hôtel Chalet Eden, cuisine de montagne, au hameau de Villaret.",
       en: "Organic restaurant of the Chalet Eden hotel, mountain cooking, in the hamlet of Villaret." },
-    { nom: "Lo Tatà", url: "https://www.ristorantelotata.it/",
+    { nom: "Lo Tatà", coeur: true, url: "https://www.ristorantelotata.it/",
+      mot: { fr: "Ambiance typique, plats simples mais authentiques.", en: "A traditional atmosphere, with simple but authentic dishes." },
       fr: "Restaurant-pizzeria au cœur de La Thuile.",
       en: "Restaurant and pizzeria in the heart of La Thuile." }
   ] }
@@ -595,7 +648,7 @@ function rosinaIcon(id, cls){
   window.addEventListener("resize", function(){ tiles.forEach(function(t){ if (t.getAttribute("aria-expanded") === "true") place(t); }); });
 })();
 
-/* Nos adresses : onglets, coups de cœur en tête avec le mot de Mathieu (texte seulement, jamais de HTML ; liens https seulement). */
+/* Nos adresses : onglets, coups de cœur en tête avec le mot du Rosina (texte seulement, jamais de HTML ; liens https seulement). */
 (function(){
   var sec = document.getElementById("adresses"), bar = document.getElementById("adresses-onglets"), root = document.getElementById("adresses-liste");
   if (!root || !bar || !Array.isArray(NOS_ADRESSES) || !NOS_ADRESSES.length){ if (sec) sec.hidden = true; return; }
@@ -632,7 +685,7 @@ function rosinaIcon(id, cls){
       top.appendChild(pill); if (f.tag) top.appendChild(pair("span", "fav-tag", f.tag)); c.appendChild(top);
       c.appendChild(name("h4", f.it));
       if (f.it.fr) c.appendChild(pair("p", "desc", f.it));
-      if (f.it.mot){ var m = el("figure", "mot"), fc = el("figcaption"); fc.appendChild(pair("span", "", { fr: "Le mot de Mathieu", en: "A word from Mathieu" })); m.appendChild(fc); m.appendChild(pair("blockquote", "", f.it.mot)); c.appendChild(m); }
+      if (f.it.mot){ var m = el("figure", "mot"), fc = el("figcaption"); fc.appendChild(pair("span", "", { fr: "Le mot du Rosina", en: "A word from Le Rosina" })); m.appendChild(fc); m.appendChild(pair("blockquote", "", f.it.mot)); c.appendChild(m); }
       c.appendChild(goTo(f.it, g));
       p.appendChild(c);
     });
@@ -659,48 +712,6 @@ function rosinaIcon(id, cls){
   select(0);
 })();
 
-/* Check-list de départ : gardée dans ce navigateur seulement ; oubliée au bout de 10 jours.
-   Tout coché : un merci, avec quelques flocons (aucun si l'appareil demande moins d'animations). */
-(function(){
-  var KEY = "rosina-depart", MAX_AGE = 10 * 86400000, wasDone = false;
-  var boxes = [].slice.call(document.querySelectorAll("#checklist input[data-ck]")), thanks = document.getElementById("ckDone");
-  function load(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && Date.now() - v.at < MAX_AGE ? v.done || {} : {}; } catch(e){ return {}; } }
-  function save(done){ try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), done: done })); } catch(e){} }
-  function snow(){
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var box = thanks.querySelector(".snow"); box.textContent = "";
-    var dy = thanks.offsetHeight + 40;
-    for (var i = 0; i < 22; i++){
-      var f = rosinaIcon("i-flake", "flake"), size = Math.round(8 + Math.random() * 10);
-      f.style.left = (Math.random() * 100).toFixed(1) + "%"; f.style.width = f.style.height = size + "px";
-      f.style.animationDuration = (2.6 + Math.random() * 2.4).toFixed(2) + "s"; f.style.animationDelay = (Math.random() * 1.2).toFixed(2) + "s";
-      f.style.setProperty("--dx", Math.round(Math.random() * 40 - 20) + "px"); f.style.setProperty("--dy", dy + "px");
-      box.appendChild(f);
-    }
-    setTimeout(function(){ box.textContent = ""; }, 6500);
-  }
-  function paint(animate){
-    var n = boxes.filter(function(b){ return b.checked; }).length, done = n === boxes.length;
-    document.getElementById("ckCount").textContent = n + " / " + boxes.length;
-    document.getElementById("ckBar").style.width = (100 * n / boxes.length) + "%";
-    thanks.hidden = !done;
-    if (!done) thanks.querySelector(".snow").textContent = "";
-    if (done && !wasDone && animate) snow();
-    wasDone = done;
-  }
-  var done = load();
-  boxes.forEach(function(b){ b.checked = !!done[b.getAttribute("data-ck")]; });
-  document.getElementById("checklist").addEventListener("change", function(){
-    var d = {}; boxes.forEach(function(b){ if (b.checked) d[b.getAttribute("data-ck")] = true; });
-    save(d); paint(true);
-  });
-  document.getElementById("ckReset").addEventListener("click", function(){
-    boxes.forEach(function(b){ b.checked = false; });
-    try { localStorage.removeItem(KEY); } catch(e){}
-    paint(false);
-  });
-  paint(false);
-})();
 </script>
 </body>
 </html>
