@@ -51,7 +51,7 @@ img{display:block;max-width:100%}
 
 /* accueil */
 .hero{position:relative;height:300px;overflow:hidden;background:var(--night)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.05) 20%,rgba(20,18,16,.68) 100%)}
 .hero .wrap{position:absolute;left:0;right:0;bottom:0;padding-bottom:22px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .hero p{margin:0 0 6px;font-weight:500;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
@@ -82,6 +82,18 @@ h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:31px;line-
 .soir{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}
 .soir img{display:block;width:104px;height:104px;object-fit:cover;border-radius:12px}
 
+/* nos adresses */
+.adr ul{list-style:none;margin:6px 0 0;padding:0}
+.adr li{padding:11px 0;border-top:1px solid var(--line)}
+.adr li:first-child{border-top:0}
+.adr li.tag{padding:14px 0 0;border-top:0;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--taupe)}
+.adr li.tag + li{border-top:0;padding-top:4px}
+.adr strong{font-weight:500}
+.adr strong a{color:var(--ink);text-decoration-color:var(--stone);text-underline-offset:3px}
+.adr li p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.adr .coeur{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:#F6E4E2;color:var(--red);font-size:12.5px;font-weight:500;vertical-align:1px}
+.adr .note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+
 /* départ */
 .check{list-style:none;margin:6px 0 0;padding:0}
 .check li + li{border-top:1px solid var(--line)}
@@ -108,6 +120,7 @@ footer a{color:var(--muted)}
 @media (min-width:760px){
   body{font-size:17px}
   .hero{height:380px}
+  .hero img{object-position:center 45%}
   .hero h1{font-size:54px}
   h2{font-size:36px}
   .sos{grid-template-columns:repeat(3,1fr)}
@@ -133,13 +146,14 @@ footer a{color:var(--muted)}
     <a href="#depart"><span lang="fr">Départ</span><span lang="en">Check-out</span></a>
     <a href="#urgences"><span lang="fr">Urgences</span><span lang="en">Emergencies</span></a>
     <a href="#alentours"><span lang="fr">Alentours</span><span lang="en">Around</span></a>
+    <a href="#adresses"><span lang="fr">Nos adresses</span><span lang="en">Our places</span></a>
   </nav>
 </div>
 
 <header class="hero">
-  <img src="assets/vue-crepuscule.jpg" width="1600" height="1200" fetchpriority="high"
-       alt="Les sommets au crépuscule au-dessus de la vallée, toits enneigés au premier plan"
-       data-alt-en="The peaks at dusk above the valley, snowy roofs in the foreground">
+  <img src="assets/livret-bandeau.jpg" width="1600" height="480" fetchpriority="high"
+       alt="Sommet éclairé par le soleil au-dessus d’une mer de nuages, pistes enneigées de La Rosière au premier plan"
+       data-alt-en="Sunlit peak above a sea of clouds, with the snowy slopes of La Rosière in the foreground">
   <div class="shade"></div>
   <div class="wrap">
     <p><span lang="fr">Livret de séjour</span><span lang="en">Guest guide</span></p>
@@ -272,7 +286,7 @@ footer a{color:var(--muted)}
   <section id="alentours">
     <h2><span lang="fr">Alentours</span><span lang="en">Around the resort</span></h2>
     <div class="box">
-      <ul class="list" id="plans">
+      <ul class="list">
         <li><span class="ic" aria-hidden="true">🎫</span><div><strong lang="fr">Forfaits et plan des pistes</strong><strong lang="en">Lift passes and piste map</strong>
           <p lang="fr">Sur le site du domaine skiable : <a href="https://www.larosiere.ski/" rel="noopener">larosiere.ski</a>.</p>
           <p lang="en">On the ski area website: <a href="https://www.larosiere.ski/" rel="noopener">larosiere.ski</a>.</p></div></li>
@@ -280,7 +294,7 @@ footer a{color:var(--muted)}
           <p lang="fr">Sur le site de l’office de tourisme : <a href="https://www.larosiere.net/" rel="noopener">larosiere.net</a>.</p>
           <p lang="en">On the tourist office website: <a href="https://www.larosiere.net/" rel="noopener">larosiere.net</a>.</p></div></li>
       </ul>
-      <p class="small" style="margin-top:12px"><span lang="fr">Restaurants, location de skis, cours : demandez-nous nos adresses, nous vous répondons volontiers.</span><span lang="en">Restaurants, ski hire, lessons: ask us for our favourite places, we are happy to help.</span></p>
+      <p class="small" style="margin-top:12px"><span lang="fr">Location de skis, cours : demandez-nous, nous vous répondons volontiers.</span><span lang="en">Ski hire, lessons: just ask us, we are happy to help.</span></p>
     </div>
     <div class="box soir">
       <img src="assets/soir-chemin.jpg" width="480" height="480" loading="lazy" alt="Chemin enneigé sous les sapins, la nuit, éclairé par un lampadaire et une lumière violette" data-alt-en="Snowy path under the fir trees at night, lit by a street lamp and a purple light">
@@ -289,6 +303,12 @@ footer a{color:var(--muted)}
         <p><span lang="fr">Après le ski, une balade à pied sur les chemins enneigés, avant le dîner.</span><span lang="en">After skiing, a walk along the snowy paths before dinner.</span></p>
       </div>
     </div>
+  </section>
+
+  <!-- Nos adresses : choisies par Mathieu le 2026-12-21, chaque nom et lien vérifiés sur le site ou la fiche officielle. Données : NOS_ADRESSES, en tête du script. -->
+  <section id="adresses">
+    <h2><span lang="fr">Nos adresses</span><span lang="en">Our favourite places</span></h2>
+    <div id="adresses-liste"></div>
   </section>
 </main>
 
@@ -300,9 +320,77 @@ footer a{color:var(--muted)}
 </footer>
 
 <script>
-/* Bons plans : seulement des adresses vérifiées par Mathieu. Pour en ajouter une :
-   { ic:"🍽️", fr:"Nom · ce qu'on y aime", en:"Name · what we like", url:"https://..." }  (url facultative, https seulement) */
-var BONS_PLANS = [];
+/* Nos adresses : choisies par Mathieu, nom et lien vérifiés sur le site de l'adresse ou une fiche officielle.
+   Un groupe : { fr, en, note:{fr,en} (facultative), items:[...] }.
+   Un intertitre : { tag:{fr,en} }. Une adresse : { nom, coeur:true|false, fr, en, url:"https://..." }.
+   Ni note, ni prix, ni téléphone. */
+var NOS_ADRESSES = [
+  { fr: "Sur les pistes, côté La Rosière", en: "On the slopes, La Rosière side", items: [
+    { nom: "L’Antigel", coeur: true, url: "https://lantigel.com/",
+      fr: "Cuisine savoyarde, piste Tétras, au pied du stade de slalom, vers 2 000 m.",
+      en: "Savoyard cooking on the Tétras piste, by the slalom stadium, around 2,000 m." },
+    { nom: "PARADiS", url: "https://www.paradis-larosiere.com/",
+      fr: "Bistrot de montagne au sommet du téléski Lièvre Blanc, vers 2 000 m.",
+      en: "Mountain bistro at the top of the Lièvre Blanc drag lift, around 2,000 m." },
+    { nom: "La Traversette", url: "https://www.larosiere.net/restaurants/restauration-sur-les-pistes/la-traversette/", urlEn: "https://www.larosiere.net/en/restaurants/la-traversette/",
+      fr: "Bar et self (pizzas, plats traditionnels), au départ du télésiège du Fort.",
+      en: "Bar and self-service (pizzas, traditional dishes) at the bottom of the Fort chairlift." },
+    { nom: "Chalet l’Anca", url: "https://www.larosiere.net/chalet-lanca/", urlEn: "https://www.larosiere.net/en/chalet-lanca/",
+      fr: "Snack et vin chaud au sommet du télésiège du Fort, près du fort de la Redoute Ruinée.",
+      en: "Snacks and mulled wine at the top of the Fort chairlift, near the Redoute Ruinée fort." },
+    { nom: "Tout Poudre", url: "https://www.restaurant-toutpoudre-larosiere.com/",
+      fr: "Bar-restaurant au Plan de l’Arc : à skis par la piste de la Marmotte, à pied depuis Les Eucherts.",
+      en: "Bar-restaurant at Plan de l’Arc: on skis via the Marmotte piste, on foot from Les Eucherts." },
+    { nom: "L’Ancolie", url: "https://www.ancolielarosiere.com/",
+      fr: "Au pied des pistes, aux Eucherts : barbecue en terrasse le midi.",
+      en: "At the foot of the slopes in Les Eucherts: barbecue on the terrace at lunchtime." }
+  ] },
+  { fr: "En station, le soir", en: "In the resort, in the evening", items: [
+    { tag: { fr: "Gastronomique", en: "Fine dining" } },
+    { nom: "Le Terroir des Vignobles", url: "https://www.leterroirdesvignobles.fr/",
+      fr: "Cuisine raffinée et bar à vins, au 1er étage du Valaisan 2, face à l’office de tourisme.",
+      en: "Refined cooking and a wine bar, first floor of Le Valaisan 2, opposite the tourist office." },
+    { tag: { fr: "Valeurs sûres", en: "Safe bets" } },
+    { nom: "Le Génépi", url: "https://www.larosiere.net/restaurants/le-genepi/", urlEn: "https://www.larosiere.net/en/restaurants/le-genepi/",
+      fr: "Cuisine traditionnelle aux accents savoyards, face à l’office de tourisme. Réservation conseillée.",
+      en: "Traditional cooking with a Savoyard touch, opposite the tourist office. Booking recommended." },
+    { nom: "L’Ancolie", url: "https://www.ancolielarosiere.com/",
+      fr: "Spécialités savoyardes le soir, dans un vieux chalet en bois et pierre.",
+      en: "Savoyard specialities in the evening, in an old wood and stone chalet." },
+    { tag: { fr: "Pizza", en: "Pizza" } },
+    { nom: "Rosa Ristorante", url: "https://rosa-ristorante.fr/",
+      fr: "Restaurant italien, pizzas sur place ou à emporter, place des Eucherts.",
+      en: "Italian restaurant, pizzas to eat in or take away, Place des Eucherts." },
+    { tag: { fr: "Pour un verre", en: "For a drink" } },
+    { nom: "Via Ferrata", url: "https://viaferrata.ski/",
+      fr: "Restaurant, bar d’après-ski et club, place des Eucherts.",
+      en: "Restaurant, après-ski bar and club, Place des Eucherts." },
+    { nom: "Le Comptoir", url: "https://welcometolecomptoir.com/",
+      fr: "Bar avec concerts, DJ et sport à l’écran, au Valaisan 2, au pied des pistes.",
+      en: "Bar with live music, DJs and sport on screen, in Le Valaisan 2 at the foot of the slopes." }
+  ] },
+  { fr: "Côté italien, La Thuile", en: "Italian side, La Thuile",
+    note: { fr: "Horaires et ouverture à vérifier sur place.", en: "Opening days and hours to be checked on site." },
+    items: [
+    { tag: { fr: "Sur les pistes", en: "On the slopes" } },
+    { nom: "La Maison Carrel", url: "https://www.maisoncarrel.com/",
+      fr: "Chalet-restaurant de cuisine valdôtaine, aux Suches.",
+      en: "Chalet restaurant with Aosta Valley cooking, at Les Suches." },
+    { nom: "Lo Riondet", coeur: true, url: "https://www.lovevda.it/en/database/16/restaurants/la-thuile/lo-riondet/2133",
+      fr: "Refuge de cuisine valdôtaine, sur la route du col du Petit-Saint-Bernard.",
+      en: "Mountain refuge with Aosta Valley cooking, on the Little St Bernard pass road." },
+    { nom: "Lo Ratrak", url: "https://www.loratrak.it/",
+      fr: "Cuisine valdôtaine, aux Suches.",
+      en: "Aosta Valley cooking, at Les Suches." },
+    { tag: { fr: "Au village", en: "In the village" } },
+    { nom: "Chalet Eden", coeur: true, url: "https://www.chaleteden.it/",
+      fr: "Restaurant bio de l’hôtel Chalet Eden, cuisine de montagne, au hameau de Villaret.",
+      en: "Organic restaurant of the Chalet Eden hotel, mountain cooking, in the hamlet of Villaret." },
+    { nom: "Lo Tatà", url: "https://www.ristorantelotata.it/",
+      fr: "Restaurant-pizzeria au cœur de La Thuile.",
+      en: "Restaurant and pizzeria in the heart of La Thuile." }
+  ] }
+];
 
 /* Langue : ?lang=fr|en, sinon le choix gardé dans ce navigateur, sinon la langue du téléphone. */
 (function(){
@@ -331,21 +419,35 @@ var BONS_PLANS = [];
   window.rosinaLang = function(){ return lang; };
 })();
 
-/* Bons plans vérifiés, ajoutés à la liste (texte seulement, jamais de HTML). */
+/* Nos adresses : affichées par groupe (texte seulement, jamais de HTML ; liens https seulement). */
 (function(){
-  var ul = document.getElementById("plans");
-  BONS_PLANS.forEach(function(p){
-    if (!p || !p.fr) return;
-    var li = document.createElement("li");
-    var ic = document.createElement("span"); ic.className = "ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = p.ic || "📍";
-    var d = document.createElement("div");
-    ["fr", "en"].forEach(function(l){
-      var t = document.createElement("p"); t.lang = l; t.style.margin = "0";
-      if (p.url && /^https:\/\//i.test(p.url)){ var a = document.createElement("a"); a.href = p.url; a.rel = "noopener"; a.textContent = p[l] || p.fr; t.appendChild(a); }
-      else t.textContent = p[l] || p.fr;
-      d.appendChild(t);
+  var root = document.getElementById("adresses-liste");
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function pair(tag, cls, o){ var f = document.createDocumentFragment(); ["fr", "en"].forEach(function(l){ var s = el(tag, cls, o[l] || o.fr); s.lang = l; f.appendChild(s); }); return f; }
+  if (!root || !Array.isArray(NOS_ADRESSES) || !NOS_ADRESSES.length){ var s = document.getElementById("adresses"); if (s) s.hidden = true; return; }
+  NOS_ADRESSES.forEach(function(g){
+    var box = el("div", "box adr");
+    var h = el("h3"); h.appendChild(pair("span", "", g)); box.appendChild(h);
+    var ul = el("ul");
+    (g.items || []).forEach(function(it){
+      var li;
+      if (it.tag){ li = el("li", "tag"); li.appendChild(pair("span", "", it.tag)); ul.appendChild(li); return; }
+      if (!it.nom) return;
+      li = el("li");
+      var st = el("strong");
+      var links = it.urlEn ? [["fr", it.url], ["en", it.urlEn]] : [["", it.url]];
+      links.forEach(function(p){
+        if (p[1] && /^https:\/\//i.test(p[1])){ var a = el("a", "", it.nom); a.href = p[1]; a.rel = "noopener"; if (p[0]) a.lang = p[0]; st.appendChild(a); }
+      });
+      if (!st.firstChild) st.textContent = it.nom;
+      li.appendChild(st);
+      if (it.coeur) li.appendChild(pair("span", "coeur", { fr: "♥ Coup de cœur", en: "♥ Our favourite" }));
+      if (it.fr) li.appendChild(pair("p", "", it));
+      ul.appendChild(li);
     });
-    li.appendChild(ic); li.appendChild(d); ul.appendChild(li);
+    box.appendChild(ul);
+    if (g.note) box.appendChild(pair("p", "note", g.note));
+    root.appendChild(box);
   });
 })();
 
