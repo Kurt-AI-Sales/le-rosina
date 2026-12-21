@@ -7,7 +7,7 @@
 <meta name="description" content="Le Rosina, appartement refait à neuf pour 5 personnes au pied des pistes de La Rosière 1850, Espace San Bernardo. Apartment for 5 at the foot of the slopes.">
 <meta property="og:title" content="Le Rosina · La Rosière 1850">
 <meta property="og:description" content="Un appartement de charme au pied des pistes, pour 5 personnes.">
-<meta property="og:image" content="assets/hero-vallee.jpg">
+<meta property="og:image" content="https://kurt-ai-sales.github.io/le-rosina/assets/hero-mer-de-nuages.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C9BCA8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='600' fill='%232A2520'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,7 +93,9 @@ section.block{padding-top:96px;padding-bottom:96px}
 .figures{flex:1 1 280px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .figures b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(26px,7vw,34px);line-height:1;white-space:nowrap}
 .figures span{font-size:13px;color:var(--muted)}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.lead-photo{margin:0 0 44px}
+.lead-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .gallery figure{margin:0}
 .gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px}
 .gallery figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
@@ -141,7 +143,11 @@ footer.foot a{color:var(--muted)}
   .title{font-size:38px}
   .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}
   .view{height:420px}
+  .lead-photo{margin-bottom:32px}
+  .lead-photo img{aspect-ratio:4/3;object-position:30% 50%}
   .gallery{grid-template-columns:1fr 1fr;gap:12px}
+  .gallery figure:last-child:nth-child(odd){grid-column:1 / -1}
+  .gallery figure:last-child:nth-child(odd) img{aspect-ratio:4/3}
   .gallery figcaption{font-size:13px}
   .infos .wrap,.contact .wrap{padding-top:64px;padding-bottom:64px}
   .contact h2{font-size:40px}
@@ -175,9 +181,9 @@ footer.foot a{color:var(--muted)}
 
 <main>
 <section id="top" class="hero">
-  <img src="assets/hero-vallee.jpg" width="1600" height="1200" fetchpriority="high"
-       alt="Coucher de soleil rose sur la vallée de la Haute-Tarentaise et les toits enneigés de La Rosière"
-       data-alt-en="Pink sunset over the Haute-Tarentaise valley and the snowy roofs of La Rosière">
+  <img src="assets/hero-mer-de-nuages.jpg" width="1600" height="900" fetchpriority="high"
+       alt="Sommets dorés par le soleil au-dessus d’une mer de nuages, pistes enneigées de La Rosière au premier plan"
+       data-alt-en="Sunlit peaks above a sea of clouds, with the snowy slopes of La Rosière in the foreground">
   <div class="shade"></div>
   <div class="wrap txt">
     <p class="kick">La Rosière 1850 · Espace San Bernardo</p>
@@ -193,7 +199,7 @@ footer.foot a{color:var(--muted)}
 <section class="brief" aria-label="En bref">
   <div class="wrap">
     <div class="fact"><b lang="fr">Ski aux pieds</b><b lang="en">Ski in, ski out</b><span lang="fr">Casier à skis à l’entrée de la résidence</span><span lang="en">Ski locker at the residence entrance</span></div>
-    <div class="fact"><b lang="fr">5 couchages</b><b lang="en">Sleeps 5</b><span lang="fr">Lit 140, lits superposés, canapé</span><span lang="en">Double bed, bunk beds, sofa bed</span></div>
+    <div class="fact"><b lang="fr">5 couchages</b><b lang="en">Sleeps 5</b><span lang="fr">Lit 140, lits superposés, canapé 140</span><span lang="en">140 cm bed, bunk beds, 140 cm sofa bed</span></div>
     <div class="fact"><b lang="fr">Refait à neuf</b><b lang="en">Newly renovated</b><span lang="fr">Tout équipé, prêt à vivre</span><span lang="en">Fully equipped, ready to live in</span></div>
     <div class="fact"><b lang="fr">Vue sur la vallée</b><b lang="en">Valley view</b><span lang="fr">Grande fenêtre dans la chambre</span><span lang="en">Large window in the bedroom</span></div>
     <div class="fact"><b>France · Italie</b><span lang="fr">Domaine relié à La Thuile</span><span lang="en">Ski area linked to La Thuile</span></div>
@@ -215,8 +221,8 @@ footer.foot a{color:var(--muted)}
       <li lang="en"><strong>Double bedroom</strong> (140 cm bed) with private bathroom and large window</li>
       <li lang="fr"><strong>Coin nuit</strong> avec lits superposés escamotables dans l’entrée</li>
       <li lang="en"><strong>Sleeping nook</strong> with fold-away bunk beds in the entrance</li>
-      <li lang="fr"><strong>Salon et cuisine ouverte</strong> : canapé convertible ; lave-vaisselle, four, micro-ondes, grille-pain, appareil à raclette, appareil à fondue, machine à café</li>
-      <li lang="en"><strong>Living room and open kitchen</strong>: sofa bed; dishwasher, oven, microwave, toaster, raclette grill, fondue set, coffee machine</li>
+      <li lang="fr"><strong>Salon et cuisine ouverte</strong> : canapé convertible 140 ; lave-vaisselle, four, micro-ondes, grille-pain, appareil à raclette, appareil à fondue, machine à café</li>
+      <li lang="en"><strong>Living room and open kitchen</strong>: 140 cm sofa bed; dishwasher, oven, microwave, toaster, raclette grill, fondue set, coffee machine</li>
       <li lang="fr"><strong>Salle d’eau et WC séparés</strong></li>
       <li lang="en"><strong>Shower room and separate toilet</strong></li>
       <li lang="fr"><strong>Parking couvert</strong>, cave privée et casier à skis</li>
@@ -254,6 +260,7 @@ footer.foot a{color:var(--muted)}
 </section>
 
 <section id="station" class="wrap block">
+  <figure class="lead-photo"><img src="assets/station-skis.jpg" width="1600" height="900" loading="lazy" alt="Skis plantés près de la table d’orientation de La Rosière, au-dessus d’une mer de nuages" data-alt-en="Skis next to the La Rosière viewpoint panel, above a sea of clouds"></figure>
   <div class="intro">
     <div style="flex:1 1 480px;max-width:760px">
       <p class="kicker">Espace San Bernardo</p>
@@ -268,12 +275,15 @@ footer.foot a{color:var(--muted)}
     </div>
   </div>
   <div class="gallery">
-    <figure><img src="assets/panorama-sommets.jpg" width="675" height="900" loading="lazy" alt="Panorama des sommets enneigés depuis le domaine" data-alt-en="Panorama of the snowy peaks from the ski area"><figcaption><span lang="fr">Les sommets depuis le domaine</span><span lang="en">The peaks from the ski area</span></figcaption></figure>
-    <figure><img src="assets/col-petit-saint-bernard.jpg" width="675" height="900" loading="lazy" alt="Statue de saint Bernard au col du Petit-Saint-Bernard, sous un ciel voilé" data-alt-en="Statue of Saint Bernard at the Petit-Saint-Bernard pass, under a hazy sky"><figcaption><span lang="fr">Col du Petit-Saint-Bernard, à la frontière</span><span lang="en">The Petit-Saint-Bernard pass, on the border</span></figcaption></figure>
+    <figure><img src="assets/chalet-neige.jpg" width="900" height="900" loading="lazy" alt="Chalet d’altitude enfoui sous la neige, face aux sommets" data-alt-en="Mountain chalet buried in snow, facing the peaks"><figcaption><span lang="fr">Un chalet d’altitude sous la neige</span><span lang="en">A mountain chalet under the snow</span></figcaption></figure>
+    <figure><img src="assets/neige-nuages.jpg" width="900" height="900" loading="lazy" alt="Neige fraîche au bord de la piste, nuages dans la vallée et sommets au loin" data-alt-en="Fresh snow at the edge of the slope, clouds in the valley and peaks in the distance"><figcaption><span lang="fr">Au-dessus des nuages</span><span lang="en">Above the clouds</span></figcaption></figure>
+    <figure><img src="assets/sommets-piste.jpg" width="777" height="777" loading="lazy" alt="Piste damée sous un grand ciel bleu, hauts sommets enneigés au fond" data-alt-en="Groomed slope under a clear blue sky, high snowy peaks in the background"><figcaption><span lang="fr">Grand ciel bleu sur les pistes</span><span lang="en">Blue skies over the slopes</span></figcaption></figure>
+    <figure><img src="assets/vallon-neige.jpg" width="900" height="900" loading="lazy" alt="Vallon enneigé en fin de journée, ligne électrique et montagnes au loin" data-alt-en="Snowy valley late in the day, a power line and mountains in the distance"><figcaption><span lang="fr">Un vallon sous la neige</span><span lang="en">A snowy valley</span></figcaption></figure>
+    <figure><img src="assets/toits-mer-de-nuages.jpg" width="900" height="900" loading="lazy" alt="Toits de chalets chargés de neige au-dessus d’une mer de nuages, face aux sommets" data-alt-en="Snow-laden chalet roofs above a sea of clouds, facing the peaks"><figcaption><span lang="fr">La station au-dessus des nuages</span><span lang="en">The resort above the clouds</span></figcaption></figure>
     <figure><img src="assets/dejeuner-italien.jpg" width="675" height="900" loading="lazy" alt="Table de restaurant avec une bouteille de vin italien" data-alt-en="Restaurant table with a bottle of Italian wine"><figcaption><span lang="fr">Pause déjeuner à l’italienne</span><span lang="en">An Italian lunch break</span></figcaption></figure>
-    <figure><img src="assets/foret-enneigee.jpg" width="675" height="900" loading="lazy" alt="Chemin enneigé dans la forêt de sapins" data-alt-en="Snowy path through the fir forest"><figcaption><span lang="fr">La forêt sous la neige</span><span lang="en">The forest under snow</span></figcaption></figure>
-    <figure><img src="assets/coucher-soleil-domaine.jpg" width="675" height="900" loading="lazy" alt="Coucher de soleil doré sur la neige en haut du domaine" data-alt-en="Golden sunset on the snow at the top of the ski area"><figcaption><span lang="fr">La dernière descente au soleil couchant</span><span lang="en">The last run at sunset</span></figcaption></figure>
+    <figure><img src="assets/golf-ete.jpg" width="900" height="900" loading="lazy" alt="Green de golf et sapin face à un sommet enneigé, en été" data-alt-en="Golf green and fir tree facing a snowy peak in summer"><figcaption><span lang="fr">L’été, golf face aux sommets</span><span lang="en">In summer, golf facing the peaks</span></figcaption></figure>
     <figure><img src="assets/ete-alpages.jpg" width="675" height="900" loading="lazy" alt="Alpages verts et sentier au-dessus de la vallée en été" data-alt-en="Green alpine meadows and a trail above the valley in summer"><figcaption><span lang="fr">L’été, randonnée et vélo</span><span lang="en">In summer, hiking and cycling</span></figcaption></figure>
+    <figure><img src="assets/lac-ete.jpg" width="1200" height="900" loading="lazy" alt="Lac de montagne où se reflètent les lettres LA ROSIÈRE, sommet au fond, en été" data-alt-en="Mountain lake reflecting the LA ROSIÈRE letters, with a peak behind, in summer"><figcaption><span lang="fr">L’été, au bord du lac</span><span lang="en">Summer by the lake</span></figcaption></figure>
   </div>
 </section>
 
@@ -282,7 +292,7 @@ footer.foot a{color:var(--muted)}
     <h2><span lang="fr">Infos pratiques</span><span lang="en">Practical information</span></h2>
     <div class="cards">
       <div class="card"><h3><span lang="fr">Adresse</span><span lang="en">Address</span></h3><p>Résidence Le Valaisan 1<br>147 rue des Bouquetins<br>73700 La Rosière 1850</p></div>
-      <div class="card"><h3><span lang="fr">Capacité</span><span lang="en">Capacity</span></h3><p lang="fr">5 personnes<br>Lit 140, lits superposés escamotables, canapé convertible</p><p lang="en">5 guests<br>140 cm double bed, fold-away bunk beds, sofa bed</p></div>
+      <div class="card"><h3><span lang="fr">Capacité</span><span lang="en">Capacity</span></h3><p lang="fr">5 personnes<br>Lit 140, lits superposés escamotables, canapé convertible 140</p><p lang="en">5 guests<br>140 cm double bed, fold-away bunk beds, 140 cm sofa bed</p></div>
       <div class="card"><h3><span lang="fr">Tarifs</span><span lang="en">Rates</span></h3><p lang="fr">Selon les dates et la saison : nous vous les indiquons avec les disponibilités.</p><p lang="en">They depend on dates and season: we send them with the availability.</p></div>
       <div class="card"><h3><span lang="fr">Arrivée &amp; départ</span><span lang="en">Check-in &amp; check-out</span></h3><p lang="fr">Arrivée à partir de 15 h, départ avant 10 h ; l’heure exacte vous est confirmée dans votre message d’arrivée.</p><p lang="en">Arrival from 3 pm, departure before 10 am; the exact time is confirmed in your arrival message.</p></div>
       <div class="card"><h3><span lang="fr">Accès</span><span lang="en">Getting there</span></h3><p lang="fr">Parking couvert réservé devant l’appartement<br>En train : gare de Bourg-Saint-Maurice à 23 km, puis navette S80</p><p lang="en">Reserved covered parking in front of the apartment<br>By train: Bourg-Saint-Maurice station, 23 km away, then the S80 shuttle bus</p></div>
