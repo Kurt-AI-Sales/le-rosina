@@ -79,8 +79,6 @@ h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:31px;line-
 .list strong{font-weight:500}
 .list p{margin:2px 0 0;color:var(--muted);font-size:15px}
 .small{font-size:13.5px;color:var(--muted)}
-.soir{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}
-.soir img{display:block;width:104px;height:104px;object-fit:cover;border-radius:12px}
 
 /* nos adresses */
 .adr ul{list-style:none;margin:6px 0 0;padding:0}
@@ -143,10 +141,9 @@ footer a{color:var(--muted)}
   <nav class="chips" aria-label="Sommaire · Contents">
     <a href="#arrivee"><span lang="fr">Arrivée</span><span lang="en">Arrival</span></a>
     <a href="#sur-place"><span lang="fr">Sur place</span><span lang="en">Your stay</span></a>
-    <a href="#depart"><span lang="fr">Départ</span><span lang="en">Check-out</span></a>
-    <a href="#urgences"><span lang="fr">Urgences</span><span lang="en">Emergencies</span></a>
-    <a href="#alentours"><span lang="fr">Alentours</span><span lang="en">Around</span></a>
     <a href="#adresses"><span lang="fr">Nos adresses</span><span lang="en">Our places</span></a>
+    <a href="#urgences"><span lang="fr">Urgences</span><span lang="en">Emergencies</span></a>
+    <a href="#depart"><span lang="fr">Départ</span><span lang="en">Check-out</span></a>
   </nav>
 </div>
 
@@ -175,7 +172,10 @@ footer a{color:var(--muted)}
         <a class="btn" lang="en" href="https://www.larosiere.ski/en/openings" rel="noopener">Open runs ↗</a>
         <a class="btn" lang="fr" href="https://www.larosiere.ski/fr/webcams" rel="noopener">Webcams ↗</a>
         <a class="btn" lang="en" href="https://www.larosiere.ski/en/webcams" rel="noopener">Webcams ↗</a>
+        <a class="btn" href="https://www.larosiere.ski/" rel="noopener"><span lang="fr">Forfaits et plan des pistes ↗</span><span lang="en">Lift passes and piste map ↗</span></a>
+        <a class="btn" href="https://www.larosiere.net/" rel="noopener"><span lang="fr">Activités et agenda ↗</span><span lang="en">Activities and events ↗</span></a>
       </div>
+      <p class="small" style="margin-top:12px"><span lang="fr">Cours de ski : demandez-nous, nous vous répondons volontiers.</span><span lang="en">Ski lessons: just ask us, we are happy to help.</span></p>
     </div>
   </section>
 
@@ -248,27 +248,10 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
-  <section id="depart">
-    <h2><span lang="fr">Départ</span><span lang="en">Check-out</span></h2>
-    <div class="box">
-      <h3><span lang="fr">Horaire</span><span lang="en">Time</span></h3>
-      <p class="big"><span lang="fr">Avant 10 h</span><span lang="en">Before 10 am</span></p>
-      <p><span lang="fr">L’heure exacte vous est confirmée dans votre message d’arrivée.</span><span lang="en">The exact time is confirmed in your arrival message.</span></p>
-    </div>
-    <div class="box">
-      <h3><span lang="fr">Avant de partir</span><span lang="en">Before you leave</span></h3>
-      <div class="progress"><div class="track"><i id="ckBar"></i></div><span class="small" id="ckCount">0 / 5</span></div>
-      <ul class="check" id="checklist">
-        <li><label><input type="checkbox" data-ck="vaisselle"><span><span lang="fr">Vider le lave-vaisselle et ranger la vaisselle propre</span><span lang="en">Empty the dishwasher and put the clean dishes away</span></span></label></li>
-        <li><label><input type="checkbox" data-ck="poubelles"><span><span lang="fr">Déposer les poubelles et le tri aux conteneurs à l’extérieur de la résidence</span><span lang="en">Take the rubbish and recycling to the bins outside the residence</span></span></label></li>
-        <li><label><input type="checkbox" data-ck="affaires"><span><span lang="fr">Récupérer vos affaires dans le casier à skis et la cave</span><span lang="en">Collect your things from the ski locker and the storage room</span></span></label></li>
-        <li><label><input type="checkbox" data-ck="fenetres"><span><span lang="fr">Fermer les fenêtres et baisser les radiateurs</span><span lang="en">Close the windows and turn the radiators down</span></span></label></li>
-        <li><label><input type="checkbox" data-ck="cles"><span><span lang="fr">Laisser les clés et le bip du garage comme indiqué dans votre message d’arrivée</span><span lang="en">Leave the keys and the garage remote as explained in your arrival message</span></span></label></li>
-      </ul>
-      <p class="done-msg" id="ckDone" hidden><span lang="fr">Tout est prêt. Merci et bon retour !</span><span lang="en">All done. Thank you, and safe travels home!</span></p>
-      <div class="btns"><button type="button" class="btn" id="ckReset"><span lang="fr">Tout décocher</span><span lang="en">Clear the list</span></button></div>
-      <p class="small" style="margin-top:10px"><span lang="fr">Cette liste reste sur votre téléphone ; rien n’est envoyé.</span><span lang="en">This list stays on your phone; nothing is sent.</span></p>
-    </div>
+  <!-- Nos adresses : choisies par Mathieu le 2026-12-21, chaque nom et lien vérifiés sur le site ou la fiche officielle. Données : NOS_ADRESSES, en tête du script. -->
+  <section id="adresses">
+    <h2><span lang="fr">Nos adresses</span><span lang="en">Our favourite places</span></h2>
+    <div id="adresses-liste"></div>
   </section>
 
   <section id="urgences">
@@ -294,32 +277,27 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
-  <section id="alentours">
-    <h2><span lang="fr">Alentours</span><span lang="en">Around the resort</span></h2>
+  <section id="depart">
+    <h2><span lang="fr">Départ</span><span lang="en">Check-out</span></h2>
     <div class="box">
-      <ul class="list">
-        <li><span class="ic" aria-hidden="true">🎫</span><div><strong lang="fr">Forfaits et plan des pistes</strong><strong lang="en">Lift passes and piste map</strong>
-          <p lang="fr">Sur le site du domaine skiable : <a href="https://www.larosiere.ski/" rel="noopener">larosiere.ski</a>.</p>
-          <p lang="en">On the ski area website: <a href="https://www.larosiere.ski/" rel="noopener">larosiere.ski</a>.</p></div></li>
-        <li><span class="ic" aria-hidden="true">🏔️</span><div><strong lang="fr">Activités et agenda</strong><strong lang="en">Activities and events</strong>
-          <p lang="fr">Sur le site de l’office de tourisme : <a href="https://www.larosiere.net/" rel="noopener">larosiere.net</a>.</p>
-          <p lang="en">On the tourist office website: <a href="https://www.larosiere.net/" rel="noopener">larosiere.net</a>.</p></div></li>
+      <h3><span lang="fr">Horaire</span><span lang="en">Time</span></h3>
+      <p class="big"><span lang="fr">Avant 10 h</span><span lang="en">Before 10 am</span></p>
+      <p><span lang="fr">L’heure exacte vous est confirmée dans votre message d’arrivée.</span><span lang="en">The exact time is confirmed in your arrival message.</span></p>
+    </div>
+    <div class="box">
+      <h3><span lang="fr">Avant de partir</span><span lang="en">Before you leave</span></h3>
+      <div class="progress"><div class="track"><i id="ckBar"></i></div><span class="small" id="ckCount">0 / 5</span></div>
+      <ul class="check" id="checklist">
+        <li><label><input type="checkbox" data-ck="vaisselle"><span><span lang="fr">Vider le lave-vaisselle et ranger la vaisselle propre</span><span lang="en">Empty the dishwasher and put the clean dishes away</span></span></label></li>
+        <li><label><input type="checkbox" data-ck="poubelles"><span><span lang="fr">Déposer les poubelles et le tri aux conteneurs à l’extérieur de la résidence</span><span lang="en">Take the rubbish and recycling to the bins outside the residence</span></span></label></li>
+        <li><label><input type="checkbox" data-ck="affaires"><span><span lang="fr">Récupérer vos affaires dans le casier à skis et la cave</span><span lang="en">Collect your things from the ski locker and the storage room</span></span></label></li>
+        <li><label><input type="checkbox" data-ck="fenetres"><span><span lang="fr">Fermer les fenêtres et baisser les radiateurs</span><span lang="en">Close the windows and turn the radiators down</span></span></label></li>
+        <li><label><input type="checkbox" data-ck="cles"><span><span lang="fr">Laisser les clés et le bip du garage comme indiqué dans votre message d’arrivée</span><span lang="en">Leave the keys and the garage remote as explained in your arrival message</span></span></label></li>
       </ul>
-      <p class="small" style="margin-top:12px"><span lang="fr">Cours de ski : demandez-nous, nous vous répondons volontiers.</span><span lang="en">Ski lessons: just ask us, we are happy to help.</span></p>
+      <p class="done-msg" id="ckDone" hidden><span lang="fr">Tout est prêt. Merci et bon retour !</span><span lang="en">All done. Thank you, and safe travels home!</span></p>
+      <div class="btns"><button type="button" class="btn" id="ckReset"><span lang="fr">Tout décocher</span><span lang="en">Clear the list</span></button></div>
+      <p class="small" style="margin-top:10px"><span lang="fr">Cette liste reste sur votre téléphone ; rien n’est envoyé.</span><span lang="en">This list stays on your phone; nothing is sent.</span></p>
     </div>
-    <div class="box soir">
-      <img src="assets/soir-chemin.jpg" width="480" height="480" loading="lazy" alt="Chemin enneigé sous les sapins, la nuit, éclairé par un lampadaire et une lumière violette" data-alt-en="Snowy path under the fir trees at night, lit by a street lamp and a purple light">
-      <div>
-        <h3><span lang="fr">Le soir</span><span lang="en">In the evening</span></h3>
-        <p><span lang="fr">Après le ski, une balade à pied sur les chemins enneigés, avant le dîner.</span><span lang="en">After skiing, a walk along the snowy paths before dinner.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Nos adresses : choisies par Mathieu le 2026-12-21, chaque nom et lien vérifiés sur le site ou la fiche officielle. Données : NOS_ADRESSES, en tête du script. -->
-  <section id="adresses">
-    <h2><span lang="fr">Nos adresses</span><span lang="en">Our favourite places</span></h2>
-    <div id="adresses-liste"></div>
   </section>
 </main>
 
@@ -396,7 +374,7 @@ var NOS_ADRESSES = [
     { nom: "San Bernardo", url: "https://www.lovevda.it/en/database/16/restaurants/la-thuile/san-bernardo/2132",
       fr: "Bar-restaurant au col du Petit-Saint-Bernard, vers 2 200 m, près de l’arrivée de la remontée Piccolo San Bernardo Express.",
       en: "Bar-restaurant at the Little St Bernard pass, around 2,200 m, near the top of the Piccolo San Bernardo Express lift." },
-    { tag: { fr: "Au village", en: "In the village" } },
+    { tag: { fr: "Au village, accessibles à skis", en: "In the village, reachable on skis" } },
     { nom: "Chalet Eden", coeur: true, url: "https://www.chaleteden.it/",
       fr: "Restaurant bio de l’hôtel Chalet Eden, cuisine de montagne, au hameau de Villaret.",
       en: "Organic restaurant of the Chalet Eden hotel, mountain cooking, in the hamlet of Villaret." },
