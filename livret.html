@@ -2,9 +2,9 @@
 <html lang="fr" data-title-fr="Le Rosina · Livret de séjour" data-title-en="Le Rosina · Guest guide">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Le Rosina · Livret de séjour</title>
-<meta name="description" content="Livret de séjour du Rosina à La Rosière 1850 : arrivée, équipements, départ, météo et numéros utiles. Guest guide.">
+<meta name="description" content="Livret de séjour du Rosina à La Rosière 1850 : l’essentiel, la station, votre séjour, nos adresses, urgences et départ. Guest guide.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBF9F6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C9BCA8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='600' fill='%232A2520'%3ER%3C/text%3E%3C/svg%3E">
@@ -12,26 +12,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
 <style>
-/* Charte Le Rosina, pensée téléphone d'abord */
+/* Charte Le Rosina, pensée téléphone d'abord. Livret v2, validé par Mathieu le 2026-12-21. */
 :root{
   --cream:#FBF9F6; --ink:#2A2520; --sand:#F1EBE1; --taupe:#6B5E4B; --muted:#5F5A52;
   --line:#DDD3C4; --line2:#C9BCA8; --stone:#A99C88; --night:#3A3F4A;
-  --green:#3C7A4E; --red:#B23A31; --blue:#2F4A8A;
+  --green:#3C7A4E; --red:#B23A31; --blue:#2F4A8A; --rose:#F6E4E2;
   --serif:'Cormorant Garamond','Cormorant',Garamond,'Times New Roman',serif;
   --sans:'Jost','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --shadow:0 14px 36px rgba(42,37,32,.13); --shadow-sm:0 2px 10px rgba(42,37,32,.06);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;scroll-padding-bottom:88px}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55;-webkit-text-size-adjust:100%}
 html[lang="fr"] body [lang="en"], html[lang="en"] body [lang="fr"]{display:none !important}
 a{color:var(--ink)}
 img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+[hidden]{display:none !important}
+
+/* icônes au trait : même épaisseur visible (1,5 px) quelle que soit la taille */
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.64;stroke-linecap:round;stroke-linejoin:round}
 
 /* barre du haut */
-.bar{position:sticky;top:0;z-index:5;background:rgba(251,249,246,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(251,249,246,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo .name{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1;white-space:nowrap}
 .logo .name i{font-style:italic;font-weight:500;font-size:17px}
@@ -45,52 +51,124 @@ img{display:block;max-width:100%}
 .lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;flex:none}
 .lang button{font:500 13px/1 var(--sans);letter-spacing:1px;border:0;background:transparent;color:var(--muted);border-radius:999px;min-width:44px;min-height:38px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;max-width:720px;margin:0 auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font-size:14px;color:var(--ink);background:var(--cream)}
+.chips{display:none}
 
-/* accueil */
-.hero{position:relative;height:300px;overflow:hidden;background:var(--night)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.05) 20%,rgba(20,18,16,.68) 100%)}
-.hero .wrap{position:absolute;left:0;right:0;bottom:0;padding-bottom:22px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.hero p{margin:0 0 6px;font-weight:500;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
-.hero h1{margin:0;font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.02}
+/* en-tête photo */
+.hero{position:relative;height:60vh;height:60svh;min-height:420px;max-height:660px;overflow:hidden;background:var(--night)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,0) 34%,rgba(20,18,16,.46) 64%,rgba(20,18,16,.76) 100%)}
+.hero-txt{position:absolute;left:0;right:0;bottom:0;padding-bottom:88px;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hello{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:23px;line-height:1}
+.hero h1{margin:4px 0 0;font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.02}
+.welcome{margin:12px 0 0;max-width:32em}
+.welcome p{margin:0;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.94)}
+.sign{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px;line-height:1}
+.sign::before{content:"";width:22px;height:1px;background:rgba(255,255,255,.75)}
 
-/* blocs */
-main{padding-bottom:40px}
-section{padding-top:28px}
-h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.1}
-.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-.box + .box{margin-top:12px}
-.box h3{margin:0 0 4px;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
-.box p{margin:0}
-.box p + p{margin-top:8px}
-.big{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.15}
-.callout{background:var(--sand);border:0}
-.callout .big{font-size:23px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid var(--line2);background:var(--cream);color:var(--ink);cursor:pointer}
+/* carte « En un coup d'œil », qui chevauche la photo */
+.glance{position:relative;z-index:3;margin-top:-64px;padding-top:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.glance .card{box-shadow:var(--shadow)}
+.kicker{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
+.times{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.times > div{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:var(--cream)}
+.times > div + div{border-left:1px solid var(--line)}
+.times .lbl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--taupe)}
+.times .lbl .ico{width:18px;height:18px;stroke-width:2}
+.times b{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.05}
+.glance .note{margin:8px 2px 0;font-size:13.5px;color:var(--muted)}
+.rows{list-style:none;margin:12px 0 0;padding:0}
+.rows li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.rows b{display:block;font-weight:500}
+.rows .v{display:block;color:var(--muted);font-size:15px}
+.ic{width:38px;height:38px;border-radius:50%;background:var(--sand);color:var(--taupe);display:flex;align-items:center;justify-content:center}
+.ic .ico{width:20px;height:20px;stroke-width:1.8}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid var(--line2);background:var(--cream);color:var(--ink);cursor:pointer}
+.btn .ico{width:19px;height:19px;stroke-width:1.9}
 .btn-dark{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
-.list li:first-child{border-top:0;padding-top:2px}
-.list .ic{width:34px;height:34px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:17px}
-.list strong{font-weight:500}
-.list p{margin:2px 0 0;color:var(--muted);font-size:15px}
-.small{font-size:13.5px;color:var(--muted)}
+.contact{margin:12px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}
+.contact a{color:var(--muted)}
 
-/* nos adresses */
-.adr ul{list-style:none;margin:6px 0 0;padding:0}
-.adr li{padding:11px 0;border-top:1px solid var(--line)}
-.adr li:first-child{border-top:0}
-.adr li.tag{padding:14px 0 0;border-top:0;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--taupe)}
-.adr li.tag + li{border-top:0;padding-top:4px}
-.adr strong{font-weight:500}
-.adr strong a{color:var(--ink);text-decoration-color:var(--stone);text-underline-offset:3px}
+/* sections */
+main{padding-bottom:20px}
+section{padding-top:38px}
+h2{margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.1}
+.lead{margin:-8px 0 14px;color:var(--muted);font-size:14.5px}
+.small{font-size:13.5px;color:var(--muted)}
+.nw{white-space:nowrap}
+
+/* la station aujourd'hui : 3 + 2 tuiles */
+.t5s{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.t5{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:100px;padding:14px 12px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm)}
+.t5.w{grid-column:span 3}
+.t5.dark{background:var(--night);border-color:var(--night);color:#fff}
+.t5 .ico{width:26px;height:26px;stroke-width:1.38;color:var(--taupe)}
+.t5.dark .ico{color:#fff}
+.t5 .go{position:absolute;top:11px;right:11px;width:16px;height:16px;stroke-width:2.25;color:var(--stone)}
+.t5.dark .go{color:rgba(255,255,255,.7)}
+.t5 .nm{font-weight:500;font-size:15px;line-height:1.2}
+.lessons{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--sand);font-size:14.5px;line-height:1.4}
+.lessons .ico{width:20px;height:20px;stroke-width:1.8;color:var(--taupe)}
+
+/* votre séjour : tuiles sur 2 colonnes, le détail se déplie sous la rangée */
+.grp + .grp{margin-top:24px}
+.grp h3{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:12.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
+.grp h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.tiles{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;min-height:122px;margin:0;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:left;cursor:pointer;box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent}
+.tile .tt b{display:block;font-weight:500;font-size:15.5px;line-height:1.25;padding-right:18px}
+.tile .tt small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.tile .chev{position:absolute;top:14px;right:12px;width:18px;height:18px;stroke-width:2;color:var(--stone);transition:transform .2s}
+.tile[aria-expanded="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tile[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--ink)}
+.more{grid-column:1 / -1;position:relative;margin-top:2px;padding:14px 16px;border-radius:14px;background:var(--sand);font-size:15px;line-height:1.5}
+.more::before{content:"";position:absolute;top:-6px;left:calc(var(--x, 50%) - 7px);width:14px;height:14px;background:var(--sand);transform:rotate(45deg);border-radius:2px}
+.more p{position:relative;margin:0}
+.more p + p{margin-top:8px}
+
+/* nos adresses : onglets */
+.tabs{display:flex;gap:4px;padding:4px;margin:0 0 16px;border-radius:999px;background:var(--sand)}
+.tabs button{flex:1;min-height:44px;padding:0 6px;border:0;border-radius:999px;background:transparent;font:500 14px/1.15 var(--sans);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(42,37,32,.14)}
+.pcap{margin:0 0 10px;font-size:12.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
+.fav{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-sm)}
+.fav + .fav, .fav + .card{margin-top:12px}
+.fav-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 8px;border-radius:99px;background:var(--rose);color:var(--red);font-size:12.5px;font-weight:500}
+.pill .ico{width:14px;height:14px;stroke-width:2.57}
+.fav-tag{font-size:12px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--taupe)}
+.nm{margin:0;font-weight:500}
+.fav .nm{margin-top:8px;font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.1}
+.nm a{color:var(--ink);text-decoration-color:var(--stone);text-underline-offset:3px;text-decoration-thickness:1px}
+.desc{margin:4px 0 0;color:var(--muted);font-size:15px}
+.mot{margin:12px 0 0;padding:10px 0 2px 14px;border-left:2px solid var(--red)}
+.mot figcaption{font-size:11.5px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:var(--red)}
+.mot blockquote{margin:3px 0 0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;line-height:1.3}
+.go-to{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:32px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.go-to .ico{width:16px;height:16px;stroke-width:2.25;color:var(--taupe)}
+.go-to span{text-decoration:underline;text-decoration-color:var(--stone);text-underline-offset:3px}
+.adr ul{list-style:none;margin:0;padding:0}
+.adr li{padding:12px 0;border-top:1px solid var(--line)}
+.adr li:first-child{border-top:0;padding-top:0}
+.adr li.tag{padding:16px 0 0;border-top:0;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--taupe)}
+.adr li.tag:first-child{padding-top:0}
+.adr li.tag + li{border-top:0;padding-top:6px}
 .adr li p{margin:2px 0 0;color:var(--muted);font-size:15px}
-.adr .coeur{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:#F6E4E2;color:var(--red);font-size:12.5px;font-weight:500;vertical-align:1px}
-.adr .note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.adr .note, .tabpanel > .note{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+
+/* urgences */
+.sos112{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:var(--red);color:#fff;text-decoration:none}
+.sos112 b{font-family:var(--serif);font-size:58px;line-height:.9;font-weight:600}
+.sos112 span{font-size:14.5px;line-height:1.35}
+.sos4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sos4 a{display:flex;flex-direction:column;gap:3px;min-height:84px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.sos4 b{font-family:var(--serif);font-size:31px;line-height:1;font-weight:600}
+.sos4 span{font-size:13px;line-height:1.3;color:var(--muted)}
+.sos-more{margin-top:12px}
+.sos-more .rows{margin:0}
+.sos-more .rows li:first-child{border-top:0;padding-top:2px}
+.sos-more .rows li:last-child{padding-bottom:2px}
 
 /* départ */
 .check{list-style:none;margin:6px 0 0;padding:0}
@@ -98,36 +176,94 @@ h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:31px;line-
 .check label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:12px 0;cursor:pointer;min-height:48px}
 .check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--green)}
 .check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--stone)}
-.progress{display:flex;align-items:center;gap:12px;margin-top:6px}
+.progress{display:flex;align-items:center;gap:12px}
 .progress .track{flex:1;height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
-.progress .track i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
-.done-msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#E7F0EA;color:#1F4A2D}
+.progress .track i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .25s}
+.merci{position:relative;overflow:hidden;margin-top:14px;padding:22px 18px 20px;border-radius:18px;background:var(--night);color:#fff}
+.merci .big{position:relative;margin:0;font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.15}
+.merci p{position:relative;margin:8px 0 0;color:rgba(255,255,255,.88);font-size:15px}
+.merci a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:500}
+.merci a .ico{width:18px;height:18px;stroke-width:2}
+.snow{position:absolute;inset:0;pointer-events:none}
+.flake{position:absolute;top:-22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.9;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx,0px),var(--dy,260px)) rotate(160deg);opacity:0}}
+.reset{margin-top:12px}
 
-/* urgences */
-.sos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sos a{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:14px;text-decoration:none;background:#fff;border:1px solid var(--line);min-height:84px}
-.sos a b{font-family:var(--serif);font-size:32px;line-height:1;font-weight:600}
-.sos a span{font-size:13.5px;color:var(--muted);line-height:1.35}
-.sos a.main{grid-column:1 / -1;background:var(--red);border-color:var(--red);color:#fff}
-.sos a.main span{color:#fff}
-
-footer{margin-top:36px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer{margin-top:40px;padding:26px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-direction:column;gap:10px}
 footer a{color:var(--muted)}
 
-@media (min-width:760px){
-  body{font-size:17px}
-  .hero{height:380px}
-  .hero img{object-position:center 45%}
-  .hero h1{font-size:54px}
-  h2{font-size:36px}
-  .sos{grid-template-columns:repeat(3,1fr)}
+/* barre fixe en bas (téléphone) */
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(251,249,246,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:11.5px;font-weight:500;line-height:1.1;text-align:center}
+.dock a.msg .ico{color:var(--green)}
+.dock a.sos{color:var(--red)}
+
+@media (max-width:759px){
+  /* photo du haut : zoomée et calée par le bas, pour montrer le sommet éclairé et la mer de nuages plutôt que le ciel (Mathieu, 2026-12-21) */
+  .hero img{top:auto;height:144%;object-position:59% 100%}
+  /* une tuile seule sur sa ligne passe en pleine largeur (La résidence : Poubelles) */
+  .tiles > .tile:last-of-type:nth-of-type(odd){grid-column:1 / -1;flex-direction:row;align-items:center;gap:14px;min-height:0}
+  .tiles > .tile:last-of-type:nth-of-type(odd) .chev{top:calc(50% - 9px)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress .track i{transition:none}}
-@media print{.bar,.chips,.btns,.lang{display:none !important}.hero{height:180px}}
+@media (min-width:760px){
+  body{font-size:17px;padding-bottom:0}
+  .dock{display:none}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;max-width:720px;margin:0 auto;scrollbar-width:none}
+  .chips a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font-size:14px;color:var(--ink);background:var(--cream)}
+  html{scroll-padding-top:120px;scroll-padding-bottom:0}
+  .hero img{object-position:center 42%}
+  .hero h1{font-size:58px}
+  .hello{font-size:27px}
+  .welcome p{font-size:17px}
+  h2{font-size:36px}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .sos4{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress .track i,.tile .chev{transition:none}.flake{display:none}}
+@media print{.bar,.dock,.tabs,.btns,.lang,.reset{display:none !important}.hero{height:200px;min-height:0}.tabpanel[hidden],.more[hidden]{display:block !important}}
 </style>
+<noscript><style>.more[hidden]{display:block !important}.tile .chev{display:none}</style></noscript>
 </head>
 <body>
+
+<!-- Icônes au trait (même épaisseur), dessinées pour le livret ; aucune image externe. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></symbol>
+  <symbol id="i-piste" viewBox="0 0 24 24"><path d="M3 20 9.6 8.6l3.6 5.6 2.3-3.2L21 20z"/><path d="M9.6 8.6V3.6l3.6 1.5-3.6 1.6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12.5" height="10" rx="2"/><path d="m15.5 10.6 5.5-3.1v9l-5.5-3.1"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 8A1.5 1.5 0 0 1 5 6.5h14A1.5 1.5 0 0 1 20.5 8v2.2a1.8 1.8 0 0 0 0 3.6V16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16v-2.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9.5A1.5 1.5 0 0 1 19 17h-8.5L6 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M8 9.3h8M8 12.6h5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M13.5 4H18a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4.5"/><path d="M4 12h10.5M11 8.5l3.5 3.5-3.5 3.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M10.5 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h4.5"/><path d="M9.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.2"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.2a13.5 13.5 0 0 1 18 0M6 12.6a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0M12 19.4h.01"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a2.5 2.5 0 0 0-2.5-2.5H11V15"/><circle cx="7" cy="12" r="1.9"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4.5 10.5h15v6a3.5 3.5 0 0 1-3.5 3.5H8a3.5 3.5 0 0 1-3.5-3.5z"/><path d="M2.5 10.5h2M19.5 10.5h2M9.5 7.5c0-1.2 1-1.6 1-2.8M13.5 7.5c0-1.2 1-1.6 1-2.8"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M9.8 14.2V5.2a2.2 2.2 0 0 1 4.4 0v9a4.2 4.2 0 1 1-4.4 0z"/><path d="M12 10v6.5"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.4V20h12V9.4"/><path d="M10 20v-5.2h4V20"/></symbol>
+  <symbol id="i-park" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M10 16.5v-9h3.2a2.7 2.7 0 0 1 0 5.4H10"/></symbol>
+  <symbol id="i-skis" viewBox="0 0 24 24"><path d="M6.5 21 16.4 4.6a1.4 1.4 0 0 1 2.4 1.4L9.2 21"/><path d="M17.5 21 7.6 4.6A1.4 1.4 0 0 0 5.2 6l9.6 15"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.8 12 3.8l8.5 4v8.4L12 20.2l-8.5-4z"/><path d="M3.5 7.8 12 11.8l8.5-4M12 11.8v8.4"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-boot" viewBox="0 0 24 24"><path d="M7.5 3.5H13v7.3l4.8 2c1.3.6 2.2 1.6 2.2 3V18H5.8l1.7-7.6z"/><path d="M3.5 20.5h17"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 9.5h17l-1.8 8.8a2 2 0 0 1-2 1.7H7.3a2 2 0 0 1-2-1.7z"/><path d="M8 9.5 11 4M16 9.5 13 4M9.5 13v3.5M14.5 13v3.5"/></symbol>
+  <symbol id="i-cheese" viewBox="0 0 24 24"><path d="M3.5 18v-6.8L16.8 5.5l3.7 5.7V18z"/><path d="M3.5 11.2h17"/><circle cx="9" cy="14.6" r="1.3"/><circle cx="15.2" cy="15.1" r="1"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="13" rx="3"/><path d="M5.5 10.5h13M9 20.5l1.6-4M15 20.5l-1.6-4M9 13.6h.01M15 13.6h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.8 3.8h2.6l1.4 4-2 1.3a11.2 11.2 0 0 0 6.1 6.1l1.3-2 4 1.4v2.6a2 2 0 0 1-2 2A15.8 15.8 0 0 1 4.8 5.8a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/></symbol>
+  <symbol id="i-mtn" viewBox="0 0 24 24"><path d="M2.5 19.5 9 8.5l3.4 5.4 2.4-3.4 6.7 9z"/><path d="M7.3 11.4 9 12.6l1.6-1.2"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M10.5 13v2.5a4.5 4.5 0 0 0 9 0v-1"/><circle cx="19.5" cy="12.5" r="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><path d="M16.9 7.1h.01"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3.5v6.2a2 2 0 0 0 4 0V3.5M9 3.5v17"/><path d="M17 20.5v-17c-2.2 1-3.2 3.5-3.2 6.6v4.4H17"/></symbol>
+  <symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.6 4.6 12 7l2.4-2.4M9.6 19.4 12 17l2.4 2.4"/></symbol>
+</svg>
 
 <div class="bar">
   <div class="wrap">
@@ -139,8 +275,8 @@ footer a{color:var(--muted)}
     <span class="lang" role="group" aria-label="Langue · Language"><button type="button" data-setlang="fr" aria-pressed="true">FR</button><button type="button" data-setlang="en" aria-pressed="false">EN</button></span>
   </div>
   <nav class="chips" aria-label="Sommaire · Contents">
-    <a href="#arrivee"><span lang="fr">Arrivée</span><span lang="en">Arrival</span></a>
-    <a href="#sur-place"><span lang="fr">Sur place</span><span lang="en">Your stay</span></a>
+    <a href="#meteo"><span lang="fr">La station</span><span lang="en">The resort</span></a>
+    <a href="#sejour"><span lang="fr">Votre séjour</span><span lang="en">Your stay</span></a>
     <a href="#adresses"><span lang="fr">Nos adresses</span><span lang="en">Our places</span></a>
     <a href="#urgences"><span lang="fr">Urgences</span><span lang="en">Emergencies</span></a>
     <a href="#depart"><span lang="fr">Départ</span><span lang="en">Check-out</span></a>
@@ -148,144 +284,140 @@ footer a{color:var(--muted)}
 </div>
 
 <header class="hero">
-  <img src="assets/livret-bandeau.jpg" width="1600" height="480" fetchpriority="high"
-       alt="Sommet éclairé par le soleil au-dessus d’une mer de nuages, pistes enneigées de La Rosière au premier plan"
-       data-alt-en="Sunlit peak above a sea of clouds, with the snowy slopes of La Rosière in the foreground">
+  <img src="assets/hero-mer-de-nuages.jpg" width="1600" height="900" fetchpriority="high"
+       alt="Sommets dorés par le soleil au-dessus d’une mer de nuages, pistes enneigées de La Rosière au premier plan"
+       data-alt-en="Sunlit peaks above a sea of clouds, with the snowy slopes of La Rosière in the foreground">
   <div class="shade"></div>
-  <div class="wrap">
-    <p><span lang="fr">Livret de séjour</span><span lang="en">Guest guide</span></p>
+  <div class="wrap hero-txt">
+    <p class="hello" id="hello"><span lang="fr">Bonjour</span><span lang="en">Hello</span></p>
     <h1><span lang="fr">Bienvenue au Rosina</span><span lang="en">Welcome to Le Rosina</span></h1>
+    <!-- Mot d'accueil : validé par Mathieu le 2026-12-21. -->
+    <div class="welcome">
+      <p lang="fr">Nous sommes ravis de vous accueillir. Tout ce qu’il faut pour votre séjour est ici ; pour le reste, écrivez-nous. Belle montagne !</p>
+      <p lang="en">We’re delighted to welcome you. Everything you need for your stay is here; for anything else, just write to us. Enjoy the mountains!</p>
+      <p class="sign">Mathieu</p>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- Météo et neige : liens vers les pages officielles du domaine skiable (décidé par Mathieu le 2026-12-21). -->
-  <section id="meteo">
-    <div class="box">
-      <h3><span lang="fr">Météo et neige · La Rosière</span><span lang="en">Weather and snow · La Rosière</span></h3>
-      <p><span lang="fr">Prévisions, hauteur de neige et risque d’avalanche sur le site du domaine skiable.</span><span lang="en">Forecast, snow depth and avalanche risk on the ski area website.</span></p>
-      <div class="btns">
-        <a class="btn btn-dark" lang="fr" href="https://www.larosiere.ski/fr/meteo" rel="noopener">Météo du jour ↗</a>
-        <a class="btn btn-dark" lang="en" href="https://www.larosiere.ski/en/weather" rel="noopener">Today’s weather ↗</a>
-        <a class="btn" lang="fr" href="https://www.larosiere.ski/fr/ouvertures" rel="noopener">Pistes ouvertes ↗</a>
-        <a class="btn" lang="en" href="https://www.larosiere.ski/en/openings" rel="noopener">Open runs ↗</a>
-        <a class="btn" lang="fr" href="https://www.larosiere.ski/fr/webcams" rel="noopener">Webcams ↗</a>
-        <a class="btn" lang="en" href="https://www.larosiere.ski/en/webcams" rel="noopener">Webcams ↗</a>
-        <a class="btn" href="https://www.larosiere.ski/" rel="noopener"><span lang="fr">Forfaits et plan des pistes ↗</span><span lang="en">Lift passes and piste map ↗</span></a>
-        <a class="btn" href="https://www.larosiere.net/" rel="noopener"><span lang="fr">Activités et agenda ↗</span><span lang="en">Activities and events ↗</span></a>
+  <!-- En un coup d'œil : remplace les encadrés Horaire d'arrivée, Adresse et Horaire de départ. -->
+  <section class="glance" id="essentiel" aria-label="En un coup d’œil · At a glance">
+    <div class="card">
+      <p class="kicker"><span lang="fr">En un coup d’œil</span><span lang="en">At a glance</span></p>
+      <div class="times">
+        <div><span class="lbl"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg><span lang="fr">Arrivée</span><span lang="en">Arrival</span></span><b><span lang="fr">dès 15 h</span><span lang="en">from 3 pm</span></b></div>
+        <div><span class="lbl"><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span lang="fr">Départ</span><span lang="en">Check-out</span></span><b><span lang="fr">avant 10 h</span><span lang="en">before 10 am</span></b></div>
       </div>
-      <p class="small" style="margin-top:12px"><span lang="fr">Cours de ski : demandez-nous, nous vous répondons volontiers.</span><span lang="en">Ski lessons: just ask us, we are happy to help.</span></p>
+      <p class="note"><span lang="fr">L’heure exacte vous est confirmée dans votre message d’arrivée.</span><span lang="en">The exact time is confirmed in your arrival message.</span></p>
+      <ul class="rows">
+        <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><div><b>Résidence Le Valaisan 1</b><span class="v">147 rue des Bouquetins, <span class="nw">73700 La Rosière 1850</span></span></div></li>
+        <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span><div><b><span lang="fr">Codes et Wi-Fi</span><span lang="en">Codes and Wi-Fi</span></b><span class="v"><span lang="fr">Dans votre message, 3 jours avant votre arrivée, avec les consignes pour les clés et le bip du garage.</span><span lang="en">In your message, 3 days before you arrive, with the instructions for the keys and the garage remote.</span></span></div></li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=147+rue+des+Bouquetins+73700+Montvalezan" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span lang="fr">Itinéraire</span><span lang="en">Directions</span></a>
+        <!-- Nous écrire : WhatsApp, choisi par Mathieu le 2026-12-21. -->
+        <a class="btn btn-dark" href="https://wa.me/33767901383" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg><span lang="fr">Nous écrire</span><span lang="en">Message us</span></a>
+      </div>
+      <p class="contact"><a href="tel:+33767901383">07 67 90 13 83</a> · <a href="mailto:lerosinalarosiere@gmail.com?subject=S%C3%A9jour%20Le%20Rosina">lerosinalarosiere@gmail.com</a></p>
     </div>
   </section>
 
-  <section id="arrivee">
-    <h2><span lang="fr">Arrivée</span><span lang="en">Arrival</span></h2>
-    <div class="box">
-      <h3><span lang="fr">Horaire</span><span lang="en">Time</span></h3>
-      <p class="big"><span lang="fr">À partir de 15 h</span><span lang="en">From 3 pm</span></p>
-      <p><span lang="fr">L’heure exacte vous est confirmée dans votre message d’arrivée.</span><span lang="en">The exact time is confirmed in your arrival message.</span></p>
-      <p><span lang="fr">Un imprévu sur la route ? Prévenez-nous par message.</span><span lang="en">Delayed on the way? Just let us know by message.</span></p>
+  <!-- La station aujourd'hui : pages officielles du domaine skiable et de l'office de tourisme (décidé par Mathieu le 2026-12-21). -->
+  <section id="meteo">
+    <h2><span lang="fr">La station aujourd’hui</span><span lang="en">The resort today</span></h2>
+    <div class="t5s">
+      <a class="t5 dark" lang="fr" href="https://www.larosiere.ski/fr/meteo" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><span class="nm">Météo</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5 dark" lang="en" href="https://www.larosiere.ski/en/weather" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><span class="nm">Weather</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5" lang="fr" href="https://www.larosiere.ski/fr/ouvertures" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-piste"/></svg><span class="nm">Pistes ouvertes</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5" lang="en" href="https://www.larosiere.ski/en/openings" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-piste"/></svg><span class="nm">Open runs</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5" lang="fr" href="https://www.larosiere.ski/fr/webcams" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><span class="nm">Webcams</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5" lang="en" href="https://www.larosiere.ski/en/webcams" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><span class="nm">Webcams</span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5 w" href="https://www.larosiere.ski/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span class="nm"><span lang="fr">Forfaits et plan</span><span lang="en">Passes and map</span></span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="t5 w" href="https://www.larosiere.net/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span class="nm"><span lang="fr">Agenda</span><span lang="en">What’s on</span></span><svg class="ico go" aria-hidden="true"><use href="#i-ext"/></svg></a>
     </div>
-    <div class="box callout">
-      <p class="big"><span lang="fr">Vos codes vous arrivent par message 3 jours avant votre arrivée.</span><span lang="en">Your access codes arrive by message 3 days before your arrival.</span></p>
-      <p><span lang="fr">Ce message contient aussi le Wi-Fi et les consignes pour les clés et le bip du garage. Vous ne le trouvez pas ? Écrivez-nous.</span><span lang="en">The same message also has the Wi-Fi details and the instructions for the keys and the garage remote. Can’t find it? Write to us.</span></p>
-    </div>
-    <div class="box">
-      <h3><span lang="fr">Adresse</span><span lang="en">Address</span></h3>
-      <p>Résidence Le Valaisan 1<br>147 rue des Bouquetins<br>73700 La Rosière 1850</p>
-      <div class="btns"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=147+rue+des+Bouquetins+73700+Montvalezan" rel="noopener"><span lang="fr">Itinéraire</span><span lang="en">Directions</span> ↗</a></div>
-    </div>
-    <div class="box">
-      <ul class="list">
-        <li><span class="ic" aria-hidden="true">🅿️</span><div><strong lang="fr">Parking couvert</strong><strong lang="en">Covered parking</strong>
-          <p lang="fr">Votre place couverte, réservée, se trouve devant l’appartement. Le bip, remis avec les clés, ouvre la porte du garage ; le chemin exact est dans votre message d’arrivée.</p>
-          <p lang="en">Your reserved covered space is in front of the apartment. The remote, handed over with the keys, opens the garage door; the exact way in is in your arrival message.</p></div></li>
-        <li><span class="ic" aria-hidden="true">🚆</span><div><strong lang="fr">En train</strong><strong lang="en">By train</strong>
-          <p lang="fr">Gare de Bourg-Saint-Maurice, à 23 km, puis navette S80 jusqu’à la station.</p>
-          <p lang="en">Bourg-Saint-Maurice station, 23 km away, then the S80 shuttle bus up to the resort.</p></div></li>
-      </ul>
-    </div>
+    <p class="lessons"><svg class="ico" aria-hidden="true"><use href="#i-boot"/></svg><span><span lang="fr">Cours de ski : demandez-nous, nous vous répondons volontiers.</span><span lang="en">Ski lessons: just ask us, we are happy to help.</span></span></p>
   </section>
 
-  <section id="sur-place">
-    <h2><span lang="fr">Sur place</span><span lang="en">Your stay</span></h2>
-    <div class="box">
-      <ul class="list">
-        <li><span class="ic" aria-hidden="true">🏠</span><div><strong lang="fr">La maison</strong><strong lang="en">House rules</strong>
-          <p lang="fr">Logement non-fumeur. Les animaux ne sont pas acceptés. Merci de respecter le calme du voisinage.</p>
-          <p lang="en">Non-smoking apartment. Pets are not allowed. Please respect the peace and quiet of the neighbours.</p></div></li>
-        <li><span class="ic" aria-hidden="true">🎿</span><div><strong lang="fr">Casier à skis</strong><strong lang="en">Ski locker</strong>
-          <p lang="fr">À l’entrée de la résidence. Son numéro est dans votre message d’arrivée.</p>
-          <p lang="en">At the entrance of the residence. Its number is in your arrival message.</p></div></li>
-        <li><span class="ic" aria-hidden="true">📦</span><div><strong lang="fr">Cave privée</strong><strong lang="en">Private storage room</strong>
-          <p lang="fr">Juste à côté de la porte de l’appartement, pour les valises et les chaussures de ski.</p>
-          <p lang="en">Right next to the apartment door, for suitcases and ski boots.</p></div></li>
-        <li><span class="ic" aria-hidden="true">🌡️</span><div><strong lang="fr">Chauffage</strong><strong lang="en">Heating</strong>
-          <p lang="fr">Réglez les radiateurs à votre convenance. Quand vous partez pour la journée, pensez à les baisser.</p>
-          <p lang="en">Set the radiators as you like. When you go out for the day, please turn them down.</p></div></li>
-        <li><span class="ic" aria-hidden="true">♻️</span><div><strong lang="fr">Poubelles</strong><strong lang="en">Rubbish</strong>
-          <p lang="fr">À déposer dans les conteneurs à l’extérieur de la résidence, en respectant le tri sélectif.</p>
-          <p lang="en">Please take it to the bins outside the residence, sorting recycling separately.</p></div></li>
-        <li><span class="ic" aria-hidden="true">🧀</span><div><strong lang="fr">Équipements</strong><strong lang="en">Equipment</strong>
-          <p lang="fr">Lave-vaisselle, four, micro-ondes, grille-pain, appareil à raclette, appareil à fondue et machine à café sont à votre disposition.</p>
-          <p lang="en">A dishwasher, an oven, a microwave, a toaster, a raclette grill, a fondue set and a coffee machine are there for you.</p></div></li>
-        <li><span class="ic" aria-hidden="true">🛏️</span><div><strong lang="fr">Couchages</strong><strong lang="en">Beds</strong>
-          <p lang="fr">Lit 140 dans la chambre, lits superposés escamotables dans l’entrée, canapé convertible 140 au salon. Une couette supplémentaire est rangée dans le coffre sous le lit.</p>
-          <p lang="en">A 140 cm bed in the bedroom, fold-away bunk beds in the entrance, a 140 cm sofa bed in the living room. An extra duvet is kept in the storage box under the bed.</p></div></li>
-        <li><span class="ic" aria-hidden="true">📶</span><div><strong>Wi-Fi</strong>
-          <p lang="fr">Le nom du réseau et le mot de passe sont dans votre message d’arrivée.</p>
-          <p lang="en">The network name and password are in your arrival message.</p></div></li>
-        <li><span class="ic" aria-hidden="true">⛷️</span><div><strong lang="fr">Location de skis</strong><strong lang="en">Ski hire</strong>
-          <p lang="fr"><a href="https://www.larosiere.net/magasins-de-sports/intersport-vanoise-pied-des-pistes/" rel="noopener">Intersport Vanoise</a>, juste à côté de la résidence, au pied du bâtiment Le Vanoise&nbsp;: ski aux pieds.</p>
-          <p lang="en"><a href="https://www.larosiere.net/en/sports-shops/intersport-vanoise-pied-des-pistes/" rel="noopener">Intersport Vanoise</a>, right next to the residence, at the foot of the Le Vanoise building, on the slopes.</p></div></li>
-        <li><span class="ic" aria-hidden="true">🛒</span><div><strong lang="fr">Courses</strong><strong lang="en">Shopping</strong>
-          <p lang="fr">Supermarché <a href="https://www.larosiere.net/alimentation/carrefour-montagne/" rel="noopener">Carrefour Montagne</a>, au centre de la station, à côté de la galerie du Valaisan II, avec du pain et des viennoiseries cuits sur place.</p>
-          <p lang="en"><a href="https://www.larosiere.net/en/food-groceries/carrefour-montagne/" rel="noopener">Carrefour Montagne</a> supermarket, in the resort centre next to the Le Valaisan II arcade, with bread and pastries baked on site.</p>
-          <p lang="fr">Pour le fromage&nbsp;: la boutique de la <a href="https://www.larosiere.net/alimentation/cooperative-laitiere-de-haute-tarentaise/" rel="noopener">Coopérative Laitière de Haute Tarentaise</a> (beaufort), face à l’office de tourisme, et <a href="https://www.lafermedemontvalezan.fr/" rel="noopener">La Ferme de Montvalezan</a>, épicerie de petits producteurs savoyards, à côté de la pharmacie.</p>
-          <p lang="en">For cheese: the shop of the <a href="https://www.larosiere.net/en/food-groceries/cooperative-laitiere-de-haute-tarentaise/" rel="noopener">Coopérative Laitière de Haute Tarentaise</a> (Beaufort cheese), opposite the tourist office, and <a href="https://www.lafermedemontvalezan.fr/" rel="noopener">La Ferme de Montvalezan</a>, a shop for small Savoyard producers, next to the pharmacy.</p></div></li>
-      </ul>
+  <!-- Votre séjour : 3 groupes de tuiles ; le détail s'ouvre sous la rangée touchée. -->
+  <section id="sejour">
+    <h2><span lang="fr">Votre séjour</span><span lang="en">Your stay</span></h2>
+    <p class="lead"><span lang="fr">Touchez une tuile pour le détail.</span><span lang="en">Tap a tile for the details.</span></p>
+
+    <div class="grp">
+      <h3><span lang="fr">L’appartement</span><span lang="en">The apartment</span></h3>
+      <div class="tiles">
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-lits"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg></span><span class="tt"><b><span lang="fr">Couchages</span><span lang="en">Beds</span></b><small><span lang="fr">Lit 140, superposés, canapé 140</span><span lang="en">140 cm bed, bunks, sofa bed</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-lits" hidden><p lang="fr">Lit 140 dans la chambre, lits superposés escamotables dans l’entrée, canapé convertible 140 au salon. Une couette supplémentaire est rangée dans le coffre sous le lit.</p><p lang="en">A 140 cm bed in the bedroom, fold-away bunk beds in the entrance, a 140 cm sofa bed in the living room. An extra duvet is kept in the storage box under the bed.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-equip"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pot"/></svg></span><span class="tt"><b><span lang="fr">Équipements</span><span lang="en">Equipment</span></b><small><span lang="fr">Raclette, fondue, café</span><span lang="en">Raclette, fondue, coffee</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-equip" hidden><p lang="fr">Lave-vaisselle, four, micro-ondes, grille-pain, appareil à raclette, appareil à fondue et machine à café sont à votre disposition.</p><p lang="en">A dishwasher, an oven, a microwave, a toaster, a raclette grill, a fondue set and a coffee machine are there for you.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-chauffage"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-temp"/></svg></span><span class="tt"><b><span lang="fr">Chauffage</span><span lang="en">Heating</span></b><small><span lang="fr">Radiateurs réglables</span><span lang="en">Adjustable radiators</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-chauffage" hidden><p lang="fr">Réglez les radiateurs à votre convenance. Quand vous partez pour la journée, pensez à les baisser.</p><p lang="en">Set the radiators as you like. When you go out for the day, please turn them down.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-wifi"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="tt"><b>Wi-Fi</b><small><span lang="fr">Dans votre message d’arrivée</span><span lang="en">In your arrival message</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-wifi" hidden><p lang="fr">Le nom du réseau et le mot de passe sont dans votre message d’arrivée.</p><p lang="en">The network name and password are in your arrival message.</p></div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3><span lang="fr">La résidence</span><span lang="en">The residence</span></h3>
+      <div class="tiles">
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-maison"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg></span><span class="tt"><b><span lang="fr">La maison</span><span lang="en">House rules</span></b><small><span lang="fr">Non-fumeur, sans animaux</span><span lang="en">No smoking, no pets</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-maison" hidden><p lang="fr">Logement non-fumeur. Les animaux ne sont pas acceptés. Merci de respecter le calme du voisinage.</p><p lang="en">Non-smoking apartment. Pets are not allowed. Please respect the peace and quiet of the neighbours.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-parking"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-park"/></svg></span><span class="tt"><b><span lang="fr">Parking et bip</span><span lang="en">Parking and remote</span></b><small><span lang="fr">Place couverte réservée</span><span lang="en">Reserved covered space</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-parking" hidden><p lang="fr">Votre place couverte, réservée, se trouve devant l’appartement. Le bip, remis avec les clés, ouvre la porte du garage ; le chemin exact est dans votre message d’arrivée.</p><p lang="en">Your reserved covered space is in front of the apartment. The remote, handed over with the keys, opens the garage door; the exact way in is in your arrival message.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-casier"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-skis"/></svg></span><span class="tt"><b><span lang="fr">Casier à skis</span><span lang="en">Ski locker</span></b><small><span lang="fr">À l’entrée de la résidence</span><span lang="en">At the residence entrance</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-casier" hidden><p lang="fr">À l’entrée de la résidence. Son numéro est dans votre message d’arrivée.</p><p lang="en">At the entrance of the residence. Its number is in your arrival message.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-cave"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span><span class="tt"><b><span lang="fr">Cave privée</span><span lang="en">Storage room</span></b><small><span lang="fr">À côté de la porte</span><span lang="en">Next to the door</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-cave" hidden><p lang="fr">Juste à côté de la porte de l’appartement, pour les valises et les chaussures de ski.</p><p lang="en">Right next to the apartment door, for suitcases and ski boots.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-poubelles"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bin"/></svg></span><span class="tt"><b><span lang="fr">Poubelles</span><span lang="en">Rubbish</span></b><small><span lang="fr">Conteneurs à l’extérieur</span><span lang="en">Bins outside</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-poubelles" hidden><p lang="fr">À déposer dans les conteneurs à l’extérieur de la résidence, en respectant le tri sélectif.</p><p lang="en">Please take it to the bins outside the residence, sorting recycling separately.</p></div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3><span lang="fr">Autour</span><span lang="en">Nearby</span></h3>
+      <div class="tiles">
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-skis"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-boot"/></svg></span><span class="tt"><b><span lang="fr">Location de skis</span><span lang="en">Ski hire</span></b><small><span lang="fr">Intersport Vanoise, ski aux pieds</span><span lang="en">Intersport Vanoise, on the slopes</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-skis" hidden><p lang="fr"><a href="https://www.larosiere.net/magasins-de-sports/intersport-vanoise-pied-des-pistes/" rel="noopener">Intersport Vanoise</a>, juste à côté de la résidence, au pied du bâtiment Le Vanoise&nbsp;: ski aux pieds.</p><p lang="en"><a href="https://www.larosiere.net/en/sports-shops/intersport-vanoise-pied-des-pistes/" rel="noopener">Intersport Vanoise</a>, right next to the residence, at the foot of the Le Vanoise building, on the slopes.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-courses"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg></span><span class="tt"><b><span lang="fr">Courses</span><span lang="en">Shopping</span></b><small><span lang="fr">Carrefour Montagne, au centre</span><span lang="en">Carrefour Montagne, resort centre</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-courses" hidden><p lang="fr">Supermarché <a href="https://www.larosiere.net/alimentation/carrefour-montagne/" rel="noopener">Carrefour Montagne</a>, au centre de la station, à côté de la galerie du Valaisan II, avec du pain et des viennoiseries cuits sur place.</p><p lang="en"><a href="https://www.larosiere.net/en/food-groceries/carrefour-montagne/" rel="noopener">Carrefour Montagne</a> supermarket, in the resort centre next to the Le Valaisan II arcade, with bread and pastries baked on site.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-fromage"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cheese"/></svg></span><span class="tt"><b><span lang="fr">Fromage</span><span lang="en">Cheese</span></b><small><span lang="fr">Beaufort et petits producteurs</span><span lang="en">Beaufort and local producers</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-fromage" hidden><p lang="fr">La boutique de la <a href="https://www.larosiere.net/alimentation/cooperative-laitiere-de-haute-tarentaise/" rel="noopener">Coopérative Laitière de Haute Tarentaise</a> (beaufort), face à l’office de tourisme, et <a href="https://www.lafermedemontvalezan.fr/" rel="noopener">La Ferme de Montvalezan</a>, épicerie de petits producteurs savoyards, à côté de la pharmacie.</p><p lang="en">The shop of the <a href="https://www.larosiere.net/en/food-groceries/cooperative-laitiere-de-haute-tarentaise/" rel="noopener">Coopérative Laitière de Haute Tarentaise</a> (Beaufort cheese), opposite the tourist office, and <a href="https://www.lafermedemontvalezan.fr/" rel="noopener">La Ferme de Montvalezan</a>, a shop for small Savoyard producers, next to the pharmacy.</p></div>
+        <button class="tile" type="button" aria-expanded="false" aria-controls="d-train"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-train"/></svg></span><span class="tt"><b><span lang="fr">Venir en train</span><span lang="en">By train</span></b><small><span lang="fr">Bourg-Saint-Maurice, puis navette</span><span lang="en">Bourg-Saint-Maurice, then bus</span></small></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="more" id="d-train" hidden><p lang="fr">Gare de Bourg-Saint-Maurice, à 23 km, puis navette S80 jusqu’à la station.</p><p lang="en">Bourg-Saint-Maurice station, 23 km away, then the S80 shuttle bus up to the resort.</p></div>
+      </div>
     </div>
   </section>
 
   <!-- Nos adresses : choisies par Mathieu le 2026-12-21, chaque nom et lien vérifiés sur le site ou la fiche officielle. Données : NOS_ADRESSES, en tête du script. -->
   <section id="adresses">
     <h2><span lang="fr">Nos adresses</span><span lang="en">Our favourite places</span></h2>
+    <div class="tabs" id="adresses-onglets" role="tablist" aria-label="Nos adresses · Our places"></div>
     <div id="adresses-liste"></div>
   </section>
 
   <section id="urgences">
     <h2><span lang="fr">Urgences</span><span lang="en">Emergencies</span></h2>
-    <div class="sos">
-      <a class="main" href="tel:112"><b>112</b><span lang="fr">Numéro d’urgence européen, gratuit, depuis un fixe ou un mobile</span><span lang="en">European emergency number, free, from a landline or a mobile</span></a>
-      <a href="tel:15"><b>15</b><span lang="fr">SAMU, urgence médicale</span><span lang="en">Medical emergency (SAMU)</span></a>
-      <a href="tel:18"><b>18</b><span lang="fr">Pompiers</span><span lang="en">Fire brigade</span></a>
-      <a href="tel:17"><b>17</b><span lang="fr">Gendarmerie</span><span lang="en">Police (gendarmerie)</span></a>
-      <a href="sms:114"><b>114</b><span lang="fr">Urgence par SMS, personnes sourdes ou malentendantes</span><span lang="en">Emergency by text, for deaf or hard-of-hearing people</span></a>
+    <a class="sos112" href="tel:112"><b>112</b><span><span lang="fr">Numéro d’urgence européen, gratuit, depuis un fixe ou un mobile</span><span lang="en">European emergency number, free, from a landline or a mobile</span></span></a>
+    <div class="sos4">
+      <a href="tel:15"><b>15</b><span><span lang="fr">SAMU, urgence médicale</span><span lang="en">Medical emergency (SAMU)</span></span></a>
+      <a href="tel:18"><b>18</b><span><span lang="fr">Pompiers</span><span lang="en">Fire brigade</span></span></a>
+      <a href="tel:17"><b>17</b><span><span lang="fr">Gendarmerie</span><span lang="en">Police (gendarmerie)</span></span></a>
+      <a href="sms:114"><b>114</b><span><span lang="fr">Urgence par SMS, personnes sourdes ou malentendantes</span><span lang="en">Emergency by text, for deaf or hard-of-hearing people</span></span></a>
     </div>
-    <div class="box" style="margin-top:12px">
-      <ul class="list">
-        <li><span class="ic" aria-hidden="true">⛷️</span><div><strong lang="fr">Sur les pistes</strong><strong lang="en">On the slopes</strong>
-          <p lang="fr">Prévenez un pisteur ou le personnel des remontées, ou appelez le 112.</p>
-          <p lang="en">Alert a ski patroller or the lift staff, or call 112.</p></div></li>
-        <li><span class="ic" aria-hidden="true">🩺</span><div><strong lang="fr">Cabinet médical et pharmacie de la station</strong><strong lang="en">Resort medical practice and pharmacy</strong>
-          <p lang="fr">Coordonnées et horaires sur le site de l’office de tourisme : <a href="https://www.larosiere.net/services-medicaux/" rel="noopener">services médicaux</a>.</p>
-          <p lang="en">Contact details and opening hours on the tourist office website: <a href="https://www.larosiere.net/en/medical-services/" rel="noopener">medical services</a>.</p></div></li>
-        <li><span class="ic" aria-hidden="true">💬</span><div><strong lang="fr">Une question pendant votre séjour ?</strong><strong lang="en">A question during your stay?</strong>
-          <p><a href="tel:+33767901383">07 67 90 13 83</a> · <a href="mailto:lerosinalarosiere@gmail.com?subject=S%C3%A9jour%20Le%20Rosina">lerosinalarosiere@gmail.com</a></p></div></li>
+    <div class="card sos-more">
+      <ul class="rows">
+        <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-mtn"/></svg></span><div><b><span lang="fr">Sur les pistes</span><span lang="en">On the slopes</span></b><span class="v"><span lang="fr">Prévenez un pisteur ou le personnel des remontées, ou appelez le 112.</span><span lang="en">Alert a ski patroller or the lift staff, or call 112.</span></span></div></li>
+        <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-steth"/></svg></span><div><b><span lang="fr">Cabinet médical et pharmacie de la station</span><span lang="en">Resort medical practice and pharmacy</span></b><span class="v"><span lang="fr">Coordonnées et horaires sur le site de l’office de tourisme : <a href="https://www.larosiere.net/services-medicaux/" rel="noopener">services médicaux</a>.</span><span lang="en">Contact details and opening hours on the tourist office website: <a href="https://www.larosiere.net/en/medical-services/" rel="noopener">medical services</a>.</span></span></div></li>
       </ul>
     </div>
   </section>
 
   <section id="depart">
     <h2><span lang="fr">Départ</span><span lang="en">Check-out</span></h2>
-    <div class="box">
-      <h3><span lang="fr">Horaire</span><span lang="en">Time</span></h3>
-      <p class="big"><span lang="fr">Avant 10 h</span><span lang="en">Before 10 am</span></p>
-      <p><span lang="fr">L’heure exacte vous est confirmée dans votre message d’arrivée.</span><span lang="en">The exact time is confirmed in your arrival message.</span></p>
-    </div>
-    <div class="box">
-      <h3><span lang="fr">Avant de partir</span><span lang="en">Before you leave</span></h3>
+    <p class="lead"><span lang="fr">Quelques gestes avant de partir, à cocher au fur et à mesure.</span><span lang="en">A few things before you leave, to tick off as you go.</span></p>
+    <div class="card">
       <div class="progress"><div class="track"><i id="ckBar"></i></div><span class="small" id="ckCount">0 / 5</span></div>
       <ul class="check" id="checklist">
         <li><label><input type="checkbox" data-ck="vaisselle"><span><span lang="fr">Vider le lave-vaisselle et ranger la vaisselle propre</span><span lang="en">Empty the dishwasher and put the clean dishes away</span></span></label></li>
@@ -294,10 +426,14 @@ footer a{color:var(--muted)}
         <li><label><input type="checkbox" data-ck="fenetres"><span><span lang="fr">Fermer les fenêtres et baisser les radiateurs</span><span lang="en">Close the windows and turn the radiators down</span></span></label></li>
         <li><label><input type="checkbox" data-ck="cles"><span><span lang="fr">Laisser les clés et le bip du garage comme indiqué dans votre message d’arrivée</span><span lang="en">Leave the keys and the garage remote as explained in your arrival message</span></span></label></li>
       </ul>
-      <p class="done-msg" id="ckDone" hidden><span lang="fr">Tout est prêt. Merci et bon retour !</span><span lang="en">All done. Thank you, and safe travels home!</span></p>
-      <div class="btns"><button type="button" class="btn" id="ckReset"><span lang="fr">Tout décocher</span><span lang="en">Clear the list</span></button></div>
-      <p class="small" style="margin-top:10px"><span lang="fr">Cette liste reste sur votre téléphone ; rien n’est envoyé.</span><span lang="en">This list stays on your phone; nothing is sent.</span></p>
     </div>
+    <div class="merci" id="ckDone" hidden>
+      <div class="snow" aria-hidden="true"></div>
+      <p class="big"><span lang="fr">Tout est prêt. Merci et bon retour !</span><span lang="en">All done. Thank you, and safe travels home!</span></p>
+      <p><span lang="fr">Partagez vos photos : </span><span lang="en">Share your photos: </span><a href="https://www.instagram.com/le_rosina_la_rosiere/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@le_rosina_la_rosiere</a></p>
+    </div>
+    <div class="reset"><button type="button" class="btn" id="ckReset"><span lang="fr">Tout décocher</span><span lang="en">Clear the list</span></button></div>
+    <p class="small" style="margin-top:10px"><span lang="fr">Cette liste reste sur votre téléphone ; rien n’est envoyé.</span><span lang="en">This list stays on your phone; nothing is sent.</span></p>
   </section>
 </main>
 
@@ -308,14 +444,23 @@ footer a{color:var(--muted)}
   </div>
 </footer>
 
+<!-- Barre fixe en bas, sur téléphone (zones de toucher de 48 px au moins). -->
+<nav class="dock" aria-label="Accès rapide · Quick access">
+  <a href="#meteo"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><span lang="fr">Météo</span><span lang="en">Weather</span></a>
+  <a href="#adresses"><svg class="ico" aria-hidden="true"><use href="#i-fork"/></svg><span lang="fr">Adresses</span><span lang="en">Places</span></a>
+  <a class="msg" href="https://wa.me/33767901383" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg><span lang="fr">Nous écrire</span><span lang="en">Message us</span></a>
+  <a class="sos" href="#urgences"><svg class="ico" aria-hidden="true"><use href="#i-cross"/></svg><span lang="fr">Urgences</span><span lang="en">Emergency</span></a>
+</nav>
+
 <script>
 /* Nos adresses : choisies par Mathieu, nom et lien vérifiés sur le site de l'adresse ou une fiche officielle.
-   Un groupe : { fr, en, note:{fr,en} (facultative), items:[...] }.
-   Un intertitre : { tag:{fr,en} }. Une adresse : { nom, coeur:true|false, fr, en, url:"https://..." }.
-   Ni note, ni prix, ni téléphone. */
+   Un groupe : { tab:{fr,en}, fr, en, lieu, note:{fr,en} (facultative), items:[...] }.
+   Un intertitre : { tag:{fr,en} }. Une adresse : { nom, coeur:true|false, mot:{fr,en} (coups de cœur), fr, en, url:"https://...", urlEn, lieu }.
+   « Y aller » : recherche Google Maps sur le nom et le lieu. Ni note, ni prix, ni téléphone. */
 var NOS_ADRESSES = [
-  { fr: "Sur les pistes, côté La Rosière", en: "On the slopes, La Rosière side", items: [
+  { tab: { fr: "Sur les pistes", en: "On the slopes" }, fr: "Sur les pistes, côté La Rosière", en: "On the slopes, La Rosière side", lieu: "La Rosière, Montvalezan", items: [
     { nom: "L’Antigel", coeur: true, url: "https://lantigel.com/",
+      mot: { fr: "Notre table préférée après une matinée sur le Tétras.", en: "Our favourite table after a morning on the Tétras piste." },
       fr: "Cuisine savoyarde, piste Tétras, au pied du stade de slalom, vers 2 000 m.",
       en: "Savoyard cooking on the Tétras piste, by the slalom stadium, around 2,000 m." },
     { nom: "PARADiS", url: "https://www.paradis-larosiere.com/",
@@ -330,11 +475,11 @@ var NOS_ADRESSES = [
     { nom: "Tout Poudre", url: "https://www.restaurant-toutpoudre-larosiere.com/",
       fr: "Bar-restaurant au Plan de l’Arc : à skis par la piste de la Marmotte, à pied depuis Les Eucherts.",
       en: "Bar-restaurant at Plan de l’Arc: on skis via the Marmotte piste, on foot from Les Eucherts." },
-    { nom: "L’Ancolie", url: "https://www.ancolielarosiere.com/",
+    { nom: "L’Ancolie", url: "https://www.ancolielarosiere.com/", lieu: "Les Eucherts, Montvalezan",
       fr: "Au pied des pistes, aux Eucherts : barbecue en terrasse le midi.",
       en: "At the foot of the slopes in Les Eucherts: barbecue on the terrace at lunchtime." }
   ] },
-  { fr: "En station, le soir", en: "In the resort, in the evening", items: [
+  { tab: { fr: "Le soir", en: "Evenings" }, fr: "En station, le soir", en: "In the resort, in the evening", lieu: "La Rosière, Montvalezan", items: [
     { tag: { fr: "Gastronomique", en: "Fine dining" } },
     { nom: "Le Terroir des Vignobles", url: "https://www.leterroirdesvignobles.fr/",
       fr: "Cuisine raffinée et bar à vins, au 1er étage du Valaisan 2, face à l’office de tourisme.",
@@ -343,22 +488,22 @@ var NOS_ADRESSES = [
     { nom: "Le Génépi", url: "https://www.larosiere.net/restaurants/le-genepi/", urlEn: "https://www.larosiere.net/en/restaurants/le-genepi/",
       fr: "Cuisine traditionnelle aux accents savoyards, face à l’office de tourisme. Réservation conseillée.",
       en: "Traditional cooking with a Savoyard touch, opposite the tourist office. Booking recommended." },
-    { nom: "L’Ancolie", url: "https://www.ancolielarosiere.com/",
+    { nom: "L’Ancolie", url: "https://www.ancolielarosiere.com/", lieu: "Les Eucherts, Montvalezan",
       fr: "Spécialités savoyardes le soir, dans un vieux chalet en bois et pierre.",
       en: "Savoyard specialities in the evening, in an old wood and stone chalet." },
     { tag: { fr: "Pizza", en: "Pizza" } },
-    { nom: "Rosa Ristorante", url: "https://rosa-ristorante.fr/",
+    { nom: "Rosa Ristorante", url: "https://rosa-ristorante.fr/", lieu: "Les Eucherts, Montvalezan",
       fr: "Restaurant italien, pizzas sur place ou à emporter, place des Eucherts.",
       en: "Italian restaurant, pizzas to eat in or take away, Place des Eucherts." },
     { tag: { fr: "Pour un verre", en: "For a drink" } },
-    { nom: "Via Ferrata", url: "https://viaferrata.ski/",
+    { nom: "Via Ferrata", url: "https://viaferrata.ski/", lieu: "Les Eucherts, Montvalezan",
       fr: "Restaurant, bar d’après-ski et club, place des Eucherts.",
       en: "Restaurant, après-ski bar and club, Place des Eucherts." },
     { nom: "Le Comptoir", url: "https://welcometolecomptoir.com/",
       fr: "Bar avec concerts, DJ et sport à l’écran, au Valaisan 2, au pied des pistes.",
       en: "Bar with live music, DJs and sport on screen, in Le Valaisan 2 at the foot of the slopes." }
   ] },
-  { fr: "Côté italien, La Thuile", en: "Italian side, La Thuile",
+  { tab: { fr: "Côté Italie", en: "Italian side" }, fr: "Côté italien, La Thuile", en: "Italian side, La Thuile", lieu: "La Thuile",
     note: { fr: "Horaires et ouverture à vérifier sur place.", en: "Opening days and hours to be checked on site." },
     items: [
     { tag: { fr: "Sur les pistes", en: "On the slopes" } },
@@ -366,16 +511,18 @@ var NOS_ADRESSES = [
       fr: "Chalet-restaurant de cuisine valdôtaine, aux Suches.",
       en: "Chalet restaurant with Aosta Valley cooking, at Les Suches." },
     { nom: "Lo Riondet", coeur: true, url: "https://www.lovevda.it/en/database/16/restaurants/la-thuile/lo-riondet/2133",
+      mot: { fr: "Le refuge qu’on adore côté italien.", en: "The mountain hut we love on the Italian side." },
       fr: "Refuge de cuisine valdôtaine, sur la route du col du Petit-Saint-Bernard.",
       en: "Mountain refuge with Aosta Valley cooking, on the Little St Bernard pass road." },
     { nom: "Lo Ratrak", url: "https://www.loratrak.it/",
       fr: "Cuisine valdôtaine, aux Suches.",
       en: "Aosta Valley cooking, at Les Suches." },
-    { nom: "San Bernardo", url: "https://www.lovevda.it/en/database/16/restaurants/la-thuile/san-bernardo/2132",
+    { nom: "San Bernardo", url: "https://www.lovevda.it/en/database/16/restaurants/la-thuile/san-bernardo/2132", lieu: "Colle del Piccolo San Bernardo, La Thuile",
       fr: "Bar-restaurant au col du Petit-Saint-Bernard, vers 2 200 m, près de l’arrivée de la remontée Piccolo San Bernardo Express.",
       en: "Bar-restaurant at the Little St Bernard pass, around 2,200 m, near the top of the Piccolo San Bernardo Express lift." },
     { tag: { fr: "Au village, accessibles à skis", en: "In the village, reachable on skis" } },
-    { nom: "Chalet Eden", coeur: true, url: "https://www.chaleteden.it/",
+    { nom: "Chalet Eden", coeur: true, url: "https://www.chaleteden.it/", lieu: "Villaret, La Thuile",
+      mot: { fr: "Notre coup de cœur gourmand à La Thuile, accessible à skis.", en: "Our foodie favourite in La Thuile, reachable on skis." },
       fr: "Restaurant bio de l’hôtel Chalet Eden, cuisine de montagne, au hameau de Villaret.",
       en: "Organic restaurant of the Chalet Eden hotel, mountain cooking, in the hamlet of Villaret." },
     { nom: "Lo Tatà", url: "https://www.ristorantelotata.it/",
@@ -383,6 +530,12 @@ var NOS_ADRESSES = [
       en: "Restaurant and pizzeria in the heart of La Thuile." }
   ] }
 ];
+
+var SVGNS = "http://www.w3.org/2000/svg";
+function rosinaIcon(id, cls){
+  var s = document.createElementNS(SVGNS, "svg"); s.setAttribute("class", cls || "ico"); s.setAttribute("aria-hidden", "true");
+  var u = document.createElementNS(SVGNS, "use"); u.setAttribute("href", "#" + id); s.appendChild(u); return s;
+}
 
 /* Langue : ?lang=fr|en, sinon le choix gardé dans ce navigateur, sinon la langue du téléphone. */
 (function(){
@@ -411,64 +564,143 @@ var NOS_ADRESSES = [
   window.rosinaLang = function(){ return lang; };
 })();
 
-/* Nos adresses : affichées par groupe (texte seulement, jamais de HTML ; liens https seulement). */
+/* Bonjour ou Bonsoir, selon l'heure du téléphone. */
 (function(){
-  var root = document.getElementById("adresses-liste");
-  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function pair(tag, cls, o){ var f = document.createDocumentFragment(); ["fr", "en"].forEach(function(l){ var s = el(tag, cls, o[l] || o.fr); s.lang = l; f.appendChild(s); }); return f; }
-  if (!root || !Array.isArray(NOS_ADRESSES) || !NOS_ADRESSES.length){ var s = document.getElementById("adresses"); if (s) s.hidden = true; return; }
-  NOS_ADRESSES.forEach(function(g){
-    var box = el("div", "box adr");
-    var h = el("h3"); h.appendChild(pair("span", "", g)); box.appendChild(h);
-    var ul = el("ul");
-    (g.items || []).forEach(function(it){
-      var li;
-      if (it.tag){ li = el("li", "tag"); li.appendChild(pair("span", "", it.tag)); ul.appendChild(li); return; }
-      if (!it.nom) return;
-      li = el("li");
-      var st = el("strong");
-      var links = it.urlEn ? [["fr", it.url], ["en", it.urlEn]] : [["", it.url]];
-      links.forEach(function(p){
-        if (p[1] && /^https:\/\//i.test(p[1])){ var a = el("a", "", it.nom); a.href = p[1]; a.rel = "noopener"; if (p[0]) a.lang = p[0]; st.appendChild(a); }
-      });
-      if (!st.firstChild) st.textContent = it.nom;
-      li.appendChild(st);
-      if (it.coeur) li.appendChild(pair("span", "coeur", { fr: "♥ Coup de cœur", en: "♥ Our favourite" }));
-      if (it.fr) li.appendChild(pair("p", "", it));
-      ul.appendChild(li);
-    });
-    box.appendChild(ul);
-    if (g.note) box.appendChild(pair("p", "note", g.note));
-    root.appendChild(box);
-  });
+  var h = new Date().getHours(), el = document.getElementById("hello"); if (!el) return;
+  el.querySelector('[lang="fr"]').textContent = (h >= 5 && h < 18) ? "Bonjour" : "Bonsoir";
+  el.querySelector('[lang="en"]').textContent = (h >= 5 && h < 12) ? "Good morning" : (h >= 12 && h < 18) ? "Good afternoon" : "Good evening";
 })();
 
-/* Check-list de départ : gardée dans ce navigateur seulement ; oubliée au bout de 10 jours. */
+/* Votre séjour : une tuile à la fois ; le détail s'ouvre en pleine largeur sous la rangée de la tuile touchée. */
 (function(){
-  var KEY = "rosina-depart", MAX_AGE = 10 * 86400000;
-  var boxes = [].slice.call(document.querySelectorAll("#checklist input[data-ck]"));
+  var tiles = [].slice.call(document.querySelectorAll(".tile"));
+  function panelOf(t){ return document.getElementById(t.getAttribute("aria-controls")); }
+  function place(t){
+    var p = panelOf(t), row = [].slice.call(t.parentNode.querySelectorAll(".tile")), end = t;
+    for (var j = row.indexOf(t) + 1; j < row.length && row[j].offsetTop === t.offsetTop; j++) end = row[j];
+    end.parentNode.insertBefore(p, end.nextSibling);
+    p.style.setProperty("--x", Math.round(t.offsetLeft + t.offsetWidth / 2) + "px");
+  }
+  function close(t){ t.setAttribute("aria-expanded", "false"); panelOf(t).hidden = true; }
+  tiles.forEach(function(t){
+    t.addEventListener("click", function(){
+      var wasOpen = t.getAttribute("aria-expanded") === "true";
+      tiles.forEach(function(o){ if (o.getAttribute("aria-expanded") === "true") close(o); });
+      if (wasOpen) return;
+      place(t); t.setAttribute("aria-expanded", "true"); panelOf(t).hidden = false;
+      var p = panelOf(t), r = p.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 80) p.scrollIntoView({ block: "nearest" });
+    });
+  });
+  window.addEventListener("resize", function(){ tiles.forEach(function(t){ if (t.getAttribute("aria-expanded") === "true") place(t); }); });
+})();
+
+/* Nos adresses : onglets, coups de cœur en tête avec le mot de Mathieu (texte seulement, jamais de HTML ; liens https seulement). */
+(function(){
+  var sec = document.getElementById("adresses"), bar = document.getElementById("adresses-onglets"), root = document.getElementById("adresses-liste");
+  if (!root || !bar || !Array.isArray(NOS_ADRESSES) || !NOS_ADRESSES.length){ if (sec) sec.hidden = true; return; }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function pair(tag, cls, o){ var f = document.createDocumentFragment(); ["fr", "en"].forEach(function(l){ var s = el(tag, cls, o[l] || o.fr); s.lang = l; f.appendChild(s); }); return f; }
+  function safe(u){ return typeof u === "string" && /^https:\/\//i.test(u) ? u : null; }
+  function name(tag, it){
+    var h = el(tag, "nm"), links = it.urlEn ? [["fr", it.url], ["en", it.urlEn]] : [["", it.url]];
+    links.forEach(function(p){ var u = safe(p[1]); if (u){ var a = el("a", "", it.nom); a.href = u; a.rel = "noopener"; if (p[0]) a.lang = p[0]; h.appendChild(a); } });
+    if (!h.firstChild) h.textContent = it.nom;
+    return h;
+  }
+  function goTo(it, g){
+    var a = el("a", "go-to"); a.rel = "noopener";
+    a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((it.nom + " " + (it.lieu || g.lieu || "")).trim());
+    a.appendChild(rosinaIcon("i-pin")); a.appendChild(pair("span", "", { fr: "Y aller", en: "Get there" }));
+    return a;
+  }
+  var tabs = [], panels = [];
+  NOS_ADRESSES.forEach(function(g, i){
+    var t = el("button"); t.type = "button"; t.id = "adr-t" + i; t.setAttribute("role", "tab"); t.setAttribute("aria-controls", "adr-p" + i);
+    t.appendChild(pair("span", "", g.tab || g)); bar.appendChild(t); tabs.push(t);
+    var p = el("div", "tabpanel"); p.id = "adr-p" + i; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id); p.tabIndex = 0;
+    var cap = el("h3", "pcap"); cap.appendChild(pair("span", "", g)); p.appendChild(cap);
+    var tagNow = null, favs = [], rest = [];
+    (g.items || []).forEach(function(it){
+      if (it.tag){ tagNow = it.tag; rest.push(it); return; }
+      if (!it.nom) return;
+      if (it.coeur) favs.push({ it: it, tag: tagNow }); else rest.push(it);
+    });
+    favs.forEach(function(f){
+      var c = el("article", "fav"), top = el("div", "fav-top"), pill = el("span", "pill");
+      pill.appendChild(rosinaIcon("i-heart")); pill.appendChild(pair("span", "", { fr: "Coup de cœur", en: "Our favourite" }));
+      top.appendChild(pill); if (f.tag) top.appendChild(pair("span", "fav-tag", f.tag)); c.appendChild(top);
+      c.appendChild(name("h4", f.it));
+      if (f.it.fr) c.appendChild(pair("p", "desc", f.it));
+      if (f.it.mot){ var m = el("figure", "mot"), fc = el("figcaption"); fc.appendChild(pair("span", "", { fr: "Le mot de Mathieu", en: "A word from Mathieu" })); m.appendChild(fc); m.appendChild(pair("blockquote", "", f.it.mot)); c.appendChild(m); }
+      c.appendChild(goTo(f.it, g));
+      p.appendChild(c);
+    });
+    var ul = el("ul"), pending = null;
+    rest.forEach(function(it){
+      if (it.tag){ pending = it.tag; return; }
+      if (pending){ var lt = el("li", "tag"); lt.appendChild(pair("span", "", pending)); ul.appendChild(lt); pending = null; }
+      var li = el("li"); li.appendChild(name("strong", it)); if (it.fr) li.appendChild(pair("p", "", it)); li.appendChild(goTo(it, g)); ul.appendChild(li);
+    });
+    if (ul.firstChild){ var box = el("div", "card adr"); box.appendChild(ul); if (g.note) box.appendChild(pair("p", "note", g.note)); p.appendChild(box); }
+    else if (g.note) p.appendChild(pair("p", "note", g.note));
+    root.appendChild(p); panels.push(p);
+  });
+  function select(i, focus){
+    tabs.forEach(function(t, j){ var on = j === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
+    if (focus) tabs[i].focus();
+  }
+  bar.addEventListener("click", function(e){ var t = e.target.closest('[role="tab"]'); if (t) select(tabs.indexOf(t)); });
+  bar.addEventListener("keydown", function(e){
+    var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    var n = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+    if (n >= 0){ e.preventDefault(); select(n, true); }
+  });
+  select(0);
+})();
+
+/* Check-list de départ : gardée dans ce navigateur seulement ; oubliée au bout de 10 jours.
+   Tout coché : un merci, avec quelques flocons (aucun si l'appareil demande moins d'animations). */
+(function(){
+  var KEY = "rosina-depart", MAX_AGE = 10 * 86400000, wasDone = false;
+  var boxes = [].slice.call(document.querySelectorAll("#checklist input[data-ck]")), thanks = document.getElementById("ckDone");
   function load(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && Date.now() - v.at < MAX_AGE ? v.done || {} : {}; } catch(e){ return {}; } }
   function save(done){ try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), done: done })); } catch(e){} }
-  function paint(){
-    var n = boxes.filter(function(b){ return b.checked; }).length;
+  function snow(){
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = thanks.querySelector(".snow"); box.textContent = "";
+    var dy = thanks.offsetHeight + 40;
+    for (var i = 0; i < 22; i++){
+      var f = rosinaIcon("i-flake", "flake"), size = Math.round(8 + Math.random() * 10);
+      f.style.left = (Math.random() * 100).toFixed(1) + "%"; f.style.width = f.style.height = size + "px";
+      f.style.animationDuration = (2.6 + Math.random() * 2.4).toFixed(2) + "s"; f.style.animationDelay = (Math.random() * 1.2).toFixed(2) + "s";
+      f.style.setProperty("--dx", Math.round(Math.random() * 40 - 20) + "px"); f.style.setProperty("--dy", dy + "px");
+      box.appendChild(f);
+    }
+    setTimeout(function(){ box.textContent = ""; }, 6500);
+  }
+  function paint(animate){
+    var n = boxes.filter(function(b){ return b.checked; }).length, done = n === boxes.length;
     document.getElementById("ckCount").textContent = n + " / " + boxes.length;
     document.getElementById("ckBar").style.width = (100 * n / boxes.length) + "%";
-    document.getElementById("ckDone").hidden = n !== boxes.length;
+    thanks.hidden = !done;
+    if (!done) thanks.querySelector(".snow").textContent = "";
+    if (done && !wasDone && animate) snow();
+    wasDone = done;
   }
   var done = load();
   boxes.forEach(function(b){ b.checked = !!done[b.getAttribute("data-ck")]; });
   document.getElementById("checklist").addEventListener("change", function(){
     var d = {}; boxes.forEach(function(b){ if (b.checked) d[b.getAttribute("data-ck")] = true; });
-    save(d); paint();
+    save(d); paint(true);
   });
   document.getElementById("ckReset").addEventListener("click", function(){
     boxes.forEach(function(b){ b.checked = false; });
     try { localStorage.removeItem(KEY); } catch(e){}
-    paint();
+    paint(false);
   });
-  paint();
+  paint(false);
 })();
-
 </script>
 </body>
 </html>
