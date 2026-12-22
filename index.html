@@ -1,400 +1,355 @@
 <!DOCTYPE html>
-<html lang="fr" data-title-fr="Le Rosina · Appartement à La Rosière 1850" data-title-en="Le Rosina · Apartment in La Rosière 1850">
+<html lang="fr" data-fr="Le Rosina, appartement pour cinq à La Rosière" data-en="Le Rosina, a flat for five in La Rosière">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Rosina · Appartement à La Rosière 1850</title>
-<meta name="description" content="Le Rosina, appartement refait à neuf pour 5 personnes au pied des pistes de La Rosière 1850, Espace San Bernardo. Apartment for 5 at the foot of the slopes.">
-<meta property="og:title" content="Le Rosina · La Rosière 1850">
-<meta property="og:description" content="Un appartement de charme au pied des pistes, pour 5 personnes.">
-<meta property="og:image" content="https://kurt-ai-sales.github.io/le-rosina/assets/hero-mer-de-nuages.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C9BCA8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='600' fill='%232A2520'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Rosina, appartement pour cinq à La Rosière</title>
+<meta name="description" content="Deux-pièces refait à neuf en rez-de-jardin, plein sud, au centre de La Rosière. Jusqu’à cinq personnes, parking couvert, casier à skis. Demandez les disponibilités.">
+<meta name="theme-color" content="#0B3E7D">
+<link rel="preload" href="fonts/grenze-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Charte Le Rosina (logo A · Épuré) : crème, encre, sable ; Cormorant Garamond + Jost */
-:root{
-  --cream:#FBF9F6; --ink:#2A2520; --sand:#F1EBE1; --taupe:#6B5E4B; --muted:#5F5A52;
-  --line:#DDD3C4; --line2:#C9BCA8; --stone:#A99C88; --night:#3A3F4A; --soft:#E9E1D4;
-  --green:#3C7A4E; --red:#B23A31; --blue:#2F4A8A;
-  --serif:'Cormorant Garamond','Cormorant',Garamond,'Times New Roman',serif;
-  --sans:'Jost','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+@font-face{font-family:Grenze;font-weight:600;font-display:swap;src:url(fonts/grenze-600.woff2) format("woff2")}
+@font-face{font-family:Schibsted;font-weight:400 800;font-display:swap;src:url(fonts/schibsted.woff2) format("woff2")}
+@font-face{font-family:LogoNom;src:url(fonts/logo-nom.woff2) format("woff2")}
+@font-face{font-family:LogoLe;src:url(fonts/logo-le.woff2) format("woff2")}
+
+/* Trois fonds, pas un de plus : neige (la pente), nuit (le ciel du col), jaune (les skis, seulement pour le panneau). */
+:root{--neige:#D8E4F1;--nuit:#0C2449;--jaune:#DCE84F;--marge:21px;--gout:8px;--n:8}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body,h1,h2,p,ul,figure,fieldset{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+body{background:var(--neige);color:var(--nuit);font:400 18px/1.5 Schibsted,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+html[lang="fr"] body [lang="en"],html[lang="en"] body [lang="fr"],[hidden]{display:none!important}
+p{text-wrap:pretty}
+.nb{white-space:nowrap}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+::selection{background:var(--jaune);color:var(--nuit)}
+
+/* La grille : 8 colonnes sur téléphone, 12 sur ordinateur. Tout s'y accroche ; ?reperes=1 la montre.
+   Les espacements sont pris sur une seule échelle : 8, 13, 21, 34, 55, 89 px. */
+.grille{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:var(--gout);padding:0 var(--marge)}
+.grille>*{grid-column:1/-1}
+.sous{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-columns:subgrid;column-gap:var(--gout)}
+.sous>*{grid-column:1/-1}
+/* une photo qui va jusqu'au bord de l'écran */
+.bord-g{margin-left:calc(-1*var(--marge));width:calc(100% + var(--marge))}
+.bord-d{width:calc(100% + var(--marge))}
+.bord-g.bord-d{width:calc(100% + 2*var(--marge))}
+
+/* Titres : Grenze, et seulement les titres */
+h1,h2{font-family:Grenze,Georgia,serif;font-weight:600;letter-spacing:-.015em}
+h1 span span,h2 span span:not(.nb){display:block}
+h2{font-size:clamp(42px,13.2vw,84px);line-height:.92}
+.legende{font-size:15px;line-height:1.4;padding-top:13px}
+.texte{padding-top:21px}
+.texte p{font-size:20px;line-height:1.45}
+
+.saut{position:absolute;z-index:5;left:var(--marge);top:-89px;padding:13px 21px;background:var(--jaune);color:var(--nuit);font-weight:600}
+.saut:focus{top:13px}
+
+.entete{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:21px var(--marge);color:#fff}
+.logo{display:flex;align-items:center;gap:13px;white-space:nowrap}
+.logo .nom{font:600 27px/1 LogoNom,serif}
+.logo .nom i{font:18px/1 LogoLe,serif}
+.logo .barre,.logo .lieu{display:none}
+.langue{display:flex;margin-right:-8px}
+.langue button{font:600 16px/1 Schibsted,Arial,sans-serif;color:inherit;background:none;border:0;min-width:44px;min-height:44px;padding:0;cursor:pointer}
+.langue button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+
+.cta{display:inline-block;padding:13px 21px;border:0;background:var(--nuit);color:#fff;font:600 18px/1.5 Schibsted,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.cta:hover{background:var(--jaune);color:var(--nuit)}
+
+/* 1. La pente : la neige de la photo devient la page, le titre s'écrit dedans */
+.pente{display:grid}
+.pente>*{grid-area:1/1}
+.pente img{height:min(540px,58svh);object-fit:cover;object-position:0 25%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.pente .grille{align-self:end;z-index:1;padding-bottom:21px}
+h1{font-size:clamp(48px,14vw,92px);line-height:.86}
+.chapo p{font-size:21px;line-height:1.42}
+.chapo .cta{margin-top:21px}
+
+/* 2. L'appartement */
+.appart{padding:55px 0 89px}
+.salon img{height:112vw;max-height:760px;object-fit:cover;object-position:32% 50%}
+.appart h2{padding-top:34px}
+.chambre,.lits{margin-top:34px}
+.chambre img{aspect-ratio:4/3;object-fit:cover}
+.lits img{aspect-ratio:3/2;object-fit:cover;object-position:0 0}
+.nuit .lits{grid-column:3/-1}
+
+/* 3. Le domaine : le ciel du col devient la page */
+.domaine{background:var(--nuit);color:#fff;grid-template-rows:auto 55px auto auto}
+.domaine h2{grid-row:1/3;z-index:1;padding-top:55px}
+.domaine figure{grid-row:2/4}
+.domaine img{-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.domaine .texte{grid-row:4;padding-bottom:55px}
+
+/* 4. Le panneau : les flèches sont celles d'un panneau de station */
+.panneau{background:var(--jaune);margin:0 calc(-1*var(--marge));padding:0 var(--marge)}
+.panneau h2{padding:34px 0}
+.sens li,.heures{margin:0 calc(-1*var(--marge));padding:13px var(--marge);border-top:3px solid var(--nuit)}
+.sens li>*,.heures>*{grid-column:2/-1}
+.sens svg{grid-column:1;grid-row:1/3;align-self:center;width:100%;max-width:44px;display:block;fill:var(--nuit)}
+.sens b{font-weight:750;font-size:23px;line-height:1.15;letter-spacing:-.015em}
+.sens .ou,.heures{font-size:17px;line-height:1.35;font-weight:500}
+.skis img{height:104vw;max-height:700px;object-fit:cover;object-position:60% 100%}
+
+/* 5. L'été : le titre sur la neige des skis, puis la photo d'un bord à l'autre */
+.lac img{height:120vw;max-height:900px;object-fit:cover;object-position:50% 40%}
+.ete{padding-bottom:89px}
+.ete h2{padding:55px 0 34px}
+
+/* 6. Les dates : la nuit revient */
+.dates{background:var(--nuit);color:#fff;padding-top:89px}
+.dates h2{padding-bottom:21px}
+.dates .avant{font-size:20px;line-height:1.45;padding-bottom:34px}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px var(--gout)}
+.champs .large{grid-column:1/-1}
+#arrivee,#personnes{width:calc(100% - 13px)}
+label{display:block;font-size:16px;font-weight:600}
+input,select,textarea{display:block;width:100%;min-width:0;min-height:50px;margin-top:8px;padding:8px 0;border:0;border-bottom:2px solid #fff;border-radius:0;background:transparent;color:#fff;font:400 19px/1.3 Schibsted,Arial,sans-serif;color-scheme:dark}
+select option{background:var(--nuit)}
+textarea{min-height:89px;resize:vertical}
+.erreur{margin-top:21px;font-weight:600;color:var(--jaune)}
+.dates .cta{background:var(--jaune);color:var(--nuit)}
+.dates .cta:hover{background:#fff}
+.envois{display:flex;flex-wrap:wrap;align-items:center;gap:8px 21px;margin-top:34px}
+.ou-wa a,.direct a,.pied a{display:inline-block;min-height:46px;padding:8px 0;text-underline-offset:5px;overflow-wrap:anywhere}
+.note{margin-top:13px;font-size:16px;line-height:1.45;max-width:34em}
+.direct{margin-top:34px}
+.pied{background:var(--nuit);color:#fff;padding-top:55px;padding-bottom:34px;row-gap:13px;font-size:16px;box-shadow:0 -1px var(--nuit)}
+
+/* ?reperes=1 : les colonnes, le nom des photos et les emplacements à venir (voir PHOTOS.md) */
+.attente{display:none}
+.reperes body::after{content:"";position:fixed;z-index:9;inset:0 var(--marge);pointer-events:none;background:linear-gradient(to right,rgba(220,30,90,.16) calc(100% - var(--gout)),transparent 0) 0 0/calc((100% + var(--gout))/var(--n)) 100%}
+.reperes .attente{display:block;margin-top:34px}
+.reperes .attente .place{display:grid;place-content:center;aspect-ratio:3/2;border:2px dashed;font-weight:600}
+.reperes figure[data-photo]{position:relative}
+.reperes figure[data-photo]::after{content:attr(data-photo) ".jpg";position:absolute;top:0;left:0;z-index:3;padding:8px 13px;background:var(--jaune);color:var(--nuit);font-weight:700}
+
+@media (min-width:900px){
+  /* Un axe unique : les légendes sur les colonnes 1 à 3, le reste part de la colonne 4 */
+  :root{--marge:55px;--gout:21px;--n:12}
+  body{font-size:clamp(17px,1.3vw,22px)}
+  h2{font-size:min(6vw,10svh);line-height:.94}
+  .grille>h2,.grille>form,.grille>.corps,.grille>.avant{grid-column:4/-1}
+  .grille .texte{grid-column:4/11;padding-top:34px}
+  .grille .legende{grid-column:1/4;grid-row:1;align-self:start;position:sticky;top:34px;padding-top:8px;font-size:clamp(15px,1.05vw,18px)}
+  .texte p{font-size:clamp(19px,1.62vw,27px);line-height:1.42;max-width:31em}
+  .logo .nom{font-size:30px}.logo .nom i{font-size:20px}
+  .logo .barre{display:block;width:1px;height:30px;background:currentColor;opacity:.4}
+  .logo .lieu{display:block;font:500 16px/1 Schibsted,Arial,sans-serif;letter-spacing:.01em}
+
+  /* le titre commence sur la neige, sous les rochers, et finit après la photo ; le bouton reste dans le premier écran */
+  .pente{--t:min(7.6vw,13svh);--h:clamp(360px,56svh,50vw);grid-template-rows:calc(var(--h) + 9.2vw - 2.64*var(--t)) auto}
+  .pente picture{grid-area:1/1/3/2}
+  .pente img{height:var(--h);object-position:50% calc(62px - 11.9vw)}
+  .pente .grille{grid-area:2/1;padding-bottom:0}
+  h1{grid-column:4/-1!important;font-size:var(--t);line-height:.88}
+  .chapo{padding-top:21px}
+  .grille>.corps{grid-column:4/11}
+  .chapo p{font-size:clamp(21px,1.9vw,32px);line-height:1.36}
+
+  .appart{padding:89px 0}
+  .salon .bord-g.bord-d{grid-column:4/-1;grid-row:1;margin-left:0;width:calc(100% + var(--marge));height:auto;max-height:none;aspect-ratio:4/3}
+  .appart h2{padding-top:55px}
+  .reperes .attente{grid-column:4/-1}
+  .reperes .salon::after{position:static!important;grid-column:4;grid-row:1;place-self:start}
+  .nuit{padding-top:89px;grid-template-rows:auto auto 1fr}
+  .nuit .chambre{grid-column:1/7;grid-row:1/4;margin:0;display:flex;flex-direction:column}
+  .nuit .chambre img{flex:1;min-height:0;height:0;aspect-ratio:auto;object-position:30% 50%}
+  .nuit .chambre .bord-g.bord-d{width:calc(100% + var(--marge))}
+  .nuit h2{grid-column:8/-1;padding:0;font-size:4.9vw}
+  .nuit .texte{grid-column:8/-1;padding-top:21px}
+  .nuit .lits{grid-column:8/-1;margin-top:55px;align-self:end}
+  .nuit .chambre .legende,.nuit .lits .legende{grid-column:1/-1;grid-row:auto;position:static;padding-top:13px}
+
+  .domaine{grid-template-rows:auto 1fr}
+  .domaine figure{grid-column:1/8;grid-row:1/3}
+  .domaine .bord-g.bord-d{aspect-ratio:8/9;object-fit:cover;object-position:50% 100%;width:calc(100% + var(--marge));-webkit-mask:linear-gradient(to right,#000 52%,transparent),linear-gradient(transparent 4%,#000 42%);-webkit-mask-composite:source-in;mask:linear-gradient(to right,#000 52%,transparent) intersect,linear-gradient(transparent 4%,#000 42%)}
+  .domaine h2{grid-row:1;font-size:min(7.2vw,12svh)}
+  .domaine .texte{grid-column:8/-1;grid-row:2;align-self:start}
+
+  .panneau{grid-column:1/8;margin-right:0;padding-right:0}
+  .panneau h2{padding:55px 0;grid-column:1/-1}
+  .sens li,.heures{margin-right:0;padding-right:21px;align-items:center}
+  .sens svg{grid-row:1;max-width:55px}
+  .sens b{grid-column:2/4;font-size:clamp(21px,1.95vw,32px)}
+  .sens .ou{grid-column:4/-1;font-size:clamp(16px,1.25vw,21px)}
+  .heures{font-size:clamp(16px,1.25vw,21px)}
+  .skis{grid-column:8/-1;position:relative;margin:0 calc(-1*var(--marge)) 0 calc(-1*var(--gout))}
+  .skis .bord-g.bord-d{position:absolute;inset:0;margin:0;width:100%;height:100%;max-height:none;object-position:70% 100%}
+
+  .lac img{height:auto;max-height:none;aspect-ratio:16/9}
+  .ete h2{padding-top:89px}
+  #arrivee,#personnes{width:100%}
+
+  .dates h2{padding-bottom:34px}
+  .dates .avant{font-size:clamp(19px,1.62vw,27px)}
+  .champs{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px var(--gout)}
+  .dates .direct{grid-column:1/4;grid-row:2/4;margin:0;font-size:clamp(15px,1.15vw,19px)}
+  .pied{padding-top:89px;padding-bottom:55px;align-items:center}
+  .pied .logo{grid-column:1/4}.pied a{grid-column:4/-1;justify-self:start}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
-html[lang="fr"] body [lang="en"], html[lang="en"] body [lang="fr"]{display:none !important}
-a{color:var(--ink)} a:hover{color:var(--taupe)}
-img{display:block;max-width:100%}
-h1,h2,h3{font-weight:600}
-.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
-.kicker{margin:0 0 10px;font-weight:500;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--taupe)}
-.title{margin:0 0 18px;font-family:var(--serif);font-size:48px;line-height:1.05}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;font-family:var(--sans);font-size:16px;cursor:pointer;border:0}
-.btn-dark{background:var(--ink);color:var(--cream)} .btn-dark:hover{color:var(--cream);background:#3a332c}
-.btn-light{background:var(--cream);color:var(--ink)} .btn-light:hover{color:var(--ink);background:#fff}
-.btn-ghost{border:1px solid rgba(255,255,255,.8);color:#fff} .btn-ghost:hover{color:#fff;background:rgba(255,255,255,.12)}
-.btn-line{border:1px solid var(--line2);color:var(--cream)} .btn-line:hover{color:var(--cream);background:rgba(255,255,255,.06)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-
-/* logo A · Épuré, version horizontale */
-.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
-.logo .name{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1;white-space:nowrap}
-.logo .name i{font-style:italic;font-weight:500;font-size:20px}
-.logo .bar{width:1px;height:30px;background:var(--stone)}
-.logo .place{display:flex;flex-direction:column;gap:5px}
-.logo .place span{font-weight:500;font-size:11px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
-.tri{display:flex;align-items:center;gap:5px}
-.tri b{display:block;width:18px;height:2px;background:var(--green)}
-.tri b:last-child{background:var(--blue)}
-.tri i{display:block;width:5px;height:5px;border-radius:50%;background:var(--red)}
-
-/* en-tête */
-header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding-top:20px;padding-bottom:20px}
-nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:15px}
-nav.main a{text-decoration:none}
-.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px}
-.lang button{font:500 13px/1 var(--sans);letter-spacing:1px;border:0;background:transparent;color:var(--muted);border-radius:999px;min-width:44px;min-height:36px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
-.nav-cta{min-height:44px;padding:0 20px;font-size:15px}
-
-/* bandeau d'ouverture */
-.hero{position:relative;height:680px;overflow:hidden;background:var(--night)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.05) 15%,rgba(20,18,16,.5) 55%,rgba(20,18,16,.72) 100%)}
-.hero .txt{position:absolute;left:0;right:0;bottom:0;padding-bottom:64px;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}
-.hero .kick{margin:0 0 14px;font-weight:500;font-size:13px;letter-spacing:3px;text-transform:uppercase}
-.hero h1{margin:0;max-width:820px;font-family:var(--serif);font-size:clamp(40px,5.4vw,78px);line-height:1.02}
-.hero .lead{margin:18px 0 28px;max-width:560px;font-size:19px;line-height:1.5}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-
-/* en bref */
-.brief{background:var(--sand)}
-.brief .wrap{padding-top:36px;padding-bottom:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
-.fact b{display:block;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.1}
-.fact span{font-size:14px;color:var(--muted)}
-
-/* sections */
-section.block{padding-top:96px;padding-bottom:96px}
-.intro{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;margin-bottom:40px}
-.intro p{margin:0}
-.features{flex:1 1 420px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px}
-.features li{padding-top:12px;border-top:1px solid var(--line)}
-.features strong{font-weight:500}
-.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:14px}
-.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-.mosaic .big{grid-column:span 2;grid-row:span 2}
-.mosaic .tall{grid-row:span 2}
-.view{position:relative;height:560px;overflow:hidden;background:var(--night)}
-.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
-.view .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,0) 45%,rgba(20,18,16,.55) 100%)}
-.view p{position:absolute;left:0;right:0;bottom:0;margin:0 auto;padding-bottom:48px;color:#fff;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(28px,3.4vw,46px);line-height:1.15}
-.figures{flex:1 1 280px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.figures b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(26px,7vw,34px);line-height:1;white-space:nowrap}
-.figures span{font-size:13px;color:var(--muted)}
-.lead-photo{margin:0 0 44px}
-.lead-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.gallery figure{margin:0}
-.gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px}
-.gallery figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
-
-/* infos pratiques */
-.infos{background:var(--sand)}
-.infos .wrap{padding-top:88px;padding-bottom:88px}
-.infos h2{margin:0 0 32px;font-family:var(--serif);font-size:44px;line-height:1.05}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 32px}
-.card{padding-top:16px;border-top:1px solid var(--line2)}
-.card h3{margin:0 0 6px;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase}
-.card p{margin:0}
-.guide{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:24px 28px;background:var(--cream);border:1px solid var(--line);border-radius:14px}
-.guide p{margin:0;max-width:640px}
-.guide strong{font-family:var(--serif);font-size:26px;font-weight:600;display:block;line-height:1.15;margin-bottom:4px}
-
-/* contact */
-.contact{background:var(--ink);color:var(--cream)}
-.contact .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;justify-content:space-between}
-.contact h2{margin:0 0 16px;font-family:var(--serif);font-size:52px;line-height:1.05}
-.contact .lead{margin:0;font-size:18px;color:var(--soft)}
-.ask{flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;gap:12px}
-.ask .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ask label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
-.ask input,.ask select,.ask textarea{font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--cream);border:1px solid var(--line2);border-radius:10px;min-height:48px;padding:10px 12px;width:100%}
-.ask textarea{min-height:84px;resize:vertical}
-.ask .note{margin:0;font-size:13px;color:var(--line2)}
-.ask .err{margin:0;font-size:14px;color:#F3C9B8}
-.or{display:flex;align-items:center;gap:12px;margin:8px 0 0;font-size:13px;color:var(--line2)}
-.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(201,188,168,.4)}
-
-footer.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:32px;padding-bottom:32px;font-size:14px;color:var(--muted)}
-footer.foot a{color:var(--muted)}
-
-@media (max-width:720px){
-  body{font-size:16px}
-  header.top{gap:14px}
-  .logo .name{font-size:26px} .logo .name i{font-size:17px}
-  nav.main{gap:6px 18px;font-size:14px;width:100%}
-  .nav-cta{margin-left:auto}
-  .hero{height:600px}
-  .hero .txt{padding-bottom:40px}
-  .hero .lead{font-size:17px}
-  section.block{padding-top:64px;padding-bottom:64px}
-  .title{font-size:38px}
-  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}
-  .view{height:420px}
-  .lead-photo{margin-bottom:32px}
-  .lead-photo img{aspect-ratio:4/3;object-position:30% 50%}
-  .gallery{grid-template-columns:1fr 1fr;gap:12px}
-  .gallery figure:last-child:nth-child(odd){grid-column:1 / -1}
-  .gallery figure:last-child:nth-child(odd) img{aspect-ratio:4/3}
-  .gallery figcaption{font-size:13px}
-  .infos .wrap,.contact .wrap{padding-top:64px;padding-bottom:64px}
-  .contact h2{font-size:40px}
-  .infos h2{font-size:36px}
+/* Un seul mouvement dans la page : le titre du haut se pose. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  h1{animation:pose .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes pose{from{transform:translateY(-13px)}}
 }
-@media (max-width:420px){
-  .logo .place span{letter-spacing:2px}
-  .nav-cta{display:none}
-  .ask .grid{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fleche" viewBox="0 0 44 44"><path d="M22 4 38 20h-9v20H15V20H6z"/></symbol></svg>
 
-<header class="wrap top">
-  <a class="logo" href="#top" aria-label="Le Rosina, La Rosière 1850">
-    <span class="name"><i>Le </i>Rosina</span>
-    <span class="bar" aria-hidden="true"></span>
-    <span class="place"><span>La Rosière · 1850</span><span class="tri" aria-hidden="true"><b></b><i></i><b></b></span></span>
-  </a>
-  <nav class="main" aria-label="Navigation">
-    <a href="#appartement"><span lang="fr">L’appartement</span><span lang="en">The apartment</span></a>
-    <a href="#station"><span lang="fr">La station</span><span lang="en">The resort</span></a>
-    <a href="#infos"><span lang="fr">Infos pratiques</span><span lang="en">Practical info</span></a>
-    <a href="livret.html"><span lang="fr">Livret voyageurs</span><span lang="en">Guest guide</span></a>
-    <span class="lang" role="group" aria-label="Langue · Language"><button type="button" data-setlang="fr" aria-pressed="true">FR</button><button type="button" data-setlang="en" aria-pressed="false">EN</button></span>
-    <a class="btn btn-dark nav-cta" href="#contact"><span lang="fr">Demander une disponibilité</span><span lang="en">Check availability</span></a>
-  </nav>
+<a class="saut" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+<header class="entete">
+  <div class="logo" role="img" aria-label="Le Rosina, La Rosière 1850"><span class="nom"><i>Le </i>Rosina</span><span class="barre"></span><span class="lieu">La Rosière 1850</span></div>
+  <div class="langue" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 </header>
 
-<main>
-<section id="top" class="hero">
-  <img src="assets/hero-mer-de-nuages.jpg" width="1600" height="900" fetchpriority="high"
-       alt="Sommets dorés par le soleil au-dessus d’une mer de nuages, pistes enneigées de La Rosière au premier plan"
-       data-alt-en="Sunlit peaks above a sea of clouds, with the snowy slopes of La Rosière in the foreground">
-  <div class="shade"></div>
-  <div class="wrap txt">
-    <p class="kick">La Rosière 1850 · Espace San Bernardo</p>
-    <h1><span lang="fr">Un appartement de charme au pied des pistes</span><span lang="en">A charming apartment at the foot of the slopes</span></h1>
-    <p class="lead"><span lang="fr">Refait à neuf, en rez-de-jardin plein sud, au centre de la station, pour 5 personnes. Skiez en France, déjeunez en Italie.</span><span lang="en">Newly renovated, garden level and facing south, in the centre of the resort, for 5 guests. Ski in France, lunch in Italy.</span></p>
-    <div class="row">
-      <a class="btn btn-light" href="#contact"><span lang="fr">Demander une disponibilité</span><span lang="en">Check availability</span></a>
-      <a class="btn btn-ghost" href="#appartement"><span lang="fr">Voir l’appartement</span><span lang="en">See the apartment</span></a>
-    </div>
+<main id="contenu" tabindex="-1">
+<!-- 1. HAUT DE PAGE -->
+<section class="pente">
+  <picture><source media="(max-width:899px)" srcset="assets/vitrine/pente-tel.jpg" width="700" height="900"><img src="assets/vitrine/pente.jpg" width="1600" height="900" fetchpriority="high" alt="Des traces de ski sur une pente enneigée, sous un ciel bleu profond" data-en="Ski tracks on a snowy slope under a deep blue sky"></picture>
+  <div class="grille"><h1><span lang="fr"><span>Jusqu’à cinq personnes,</span> <span>plein sud, l’Italie</span> <span>derrière le col.</span></span><span lang="en"><span>Up to five guests,</span> <span>faces south,</span> <span>Italy next door.</span></span></h1></div>
+</section>
+<section class="chapo grille">
+  <div class="corps">
+    <p><span lang="fr">Le Rosina est un deux-pièces refait à neuf, en <span class="nb">rez-de-jardin</span>, au centre de La Rosière, en Savoie. La voiture reste au parking couvert, les skis au casier.</span><span lang="en">Le Rosina is a newly renovated one-bedroom flat at garden level, in the centre of La Rosière, in the French Alps. Covered parking, and a locker for the skis.</span></p>
+    <a class="cta" href="#dates"><span lang="fr">Demander les disponibilités</span><span lang="en">Ask about your dates</span></a>
   </div>
 </section>
 
-<section class="brief" aria-label="En bref">
-  <div class="wrap">
-    <div class="fact"><b lang="fr">Ski aux pieds</b><b lang="en">Ski in, ski out</b><span lang="fr">Casier à skis à l’entrée de la résidence</span><span lang="en">Ski locker at the residence entrance</span></div>
-    <div class="fact"><b lang="fr">5 couchages</b><b lang="en">Sleeps 5</b><span lang="fr">Lit 140, lits superposés, canapé 140</span><span lang="en">140 cm bed, bunk beds, 140 cm sofa bed</span></div>
-    <div class="fact"><b lang="fr">Refait à neuf</b><b lang="en">Newly renovated</b><span lang="fr">Tout équipé, prêt à vivre</span><span lang="en">Fully equipped, ready to live in</span></div>
-    <div class="fact"><b lang="fr">Vue sur la vallée</b><b lang="en">Valley view</b><span lang="fr">Grande fenêtre dans la chambre</span><span lang="en">Large window in the bedroom</span></div>
-    <div class="fact"><b>France · Italie</b><span lang="fr">Domaine relié à La Thuile</span><span lang="en">Ski area linked to La Thuile</span></div>
+<!-- 2. L'APPARTEMENT. Photos à refaire : garder les mêmes noms de fichiers, voir PHOTOS.md -->
+<section class="appart" id="appartement">
+  <div class="grille">
+    <figure class="salon sous" data-photo="salon"><img class="bord-g bord-d" src="assets/vitrine/salon.jpg" width="1353" height="1014" loading="lazy" alt="Le salon et sa cuisine ouverte : plan de travail en bois, rideaux gris, baie vitrée sur l’herbe" data-en="The living room and open kitchen: wooden worktop, grey curtains, glass doors onto the grass">
+      <figcaption class="legende"><span lang="fr">Le salon et sa cuisine ouverte.</span><span lang="en">The living room and its open kitchen.</span></figcaption></figure>
+    <h2><span lang="fr"><span>On pose les gants,</span> <span>on branche</span> <span>la raclette.</span></span><span lang="en"><span>Gloves off,</span> <span>raclette on.</span></span></h2>
+    <div class="texte"><p><span lang="fr">La cuisine donne sur le salon, et le salon sur l’herbe. Il y a un <span class="nb">lave-vaisselle</span>, un four, une machine à café, l’appareil à raclette et celui à fondue.</span><span lang="en">The kitchen opens onto the living room, and the living room onto the grass. There is a dishwasher, an oven, a coffee machine, a raclette grill and a fondue set.</span></p></div>
+    <figure class="attente" data-photo="cuisine"><div class="place">paysage 3:2</div></figure>
+    <figure class="attente" data-photo="baie"><div class="place">paysage 3:2</div></figure>
+  </div>
+  <div class="nuit grille">
+    <h2><span lang="fr">Où on dort</span><span lang="en">Where you sleep</span></h2>
+    <div class="texte"><p><span lang="fr">La chambre a un lit de 140 et sa salle de bain, avec baignoire. Au salon, le canapé s’ouvre <span class="nb">en 140</span>, et dans l’entrée deux lits superposés se déplient du mur. Il y a aussi une salle d’eau avec douche, et des toilettes séparées.</span><span lang="en">The bedroom has a 140 cm bed and its own bathroom, with a bathtub. In the living room, the sofa opens into a second 140 cm bed, and in the entrance two bunks fold down from the wall. There is also a shower room and a separate toilet.</span></p>
+      <figure class="attente" data-photo="drapeau"><div class="place" style="aspect-ratio:1">carré</div></figure></div>
+    <figure class="chambre sous" data-photo="chambre"><img class="bord-g bord-d" src="assets/vitrine/chambre.jpg" width="800" height="600" loading="lazy" alt="La chambre : grande fenêtre sur les sapins, lit de 140 et tête de lit en bois" data-en="The bedroom: large window onto the fir trees, 140 cm bed and wooden headboard">
+      <figcaption class="legende"><span lang="fr">La chambre donne sur les sapins.</span><span lang="en">The bedroom looks out on the fir trees.</span></figcaption></figure>
+    <figure class="lits sous" data-photo="lits"><img class="bord-d" src="assets/vitrine/lits.jpg" width="960" height="1200" loading="lazy" alt="Les lits superposés repliés dans l’entrée : deux panneaux vert sapin bordés de bois clair" data-en="The bunk beds folded away in the entrance: two fir-green panels edged in pale wood">
+      <figcaption class="legende"><span lang="fr">Les lits superposés de l’entrée, repliés.</span><span lang="en">The bunk beds in the entrance, folded away.</span></figcaption></figure>
   </div>
 </section>
 
-<section id="appartement" class="wrap block">
-  <div class="intro">
-    <div style="flex:1 1 380px;max-width:520px">
-      <p class="kicker">Résidence Le Valaisan 1</p>
-      <h2 class="title"><span lang="fr">L’appartement</span><span lang="en">The apartment</span></h2>
-      <p lang="fr">Un appartement refait à neuf au centre de La Rosière, au pied des pistes. Tout est prévu pour arriver, poser les skis et profiter.</p>
-      <p lang="en">A newly renovated apartment in the centre of La Rosière, at the foot of the slopes. Everything is ready for you to arrive, drop your skis and enjoy.</p>
-    </div>
-    <ul class="features">
-      <li lang="fr"><strong>Rez-de-jardin plein sud</strong>, entrée de plain-pied</li>
-      <li lang="en"><strong>Garden level, facing south</strong>, ground-level entrance</li>
-      <li lang="fr"><strong>Chambre double</strong> (lit 140) avec salle de bain privative et grande fenêtre</li>
-      <li lang="en"><strong>Double bedroom</strong> (140 cm bed) with private bathroom and large window</li>
-      <li lang="fr"><strong>Coin nuit</strong> avec lits superposés escamotables dans l’entrée</li>
-      <li lang="en"><strong>Sleeping nook</strong> with fold-away bunk beds in the entrance</li>
-      <li lang="fr"><strong>Salon et cuisine ouverte</strong> : canapé convertible 140 ; lave-vaisselle, four, micro-ondes, grille-pain, appareil à raclette, appareil à fondue, machine à café</li>
-      <li lang="en"><strong>Living room and open kitchen</strong>: 140 cm sofa bed; dishwasher, oven, microwave, toaster, raclette grill, fondue set, coffee machine</li>
-      <li lang="fr"><strong>Salle d’eau et WC séparés</strong></li>
-      <li lang="en"><strong>Shower room and separate toilet</strong></li>
-      <li lang="fr"><strong>Parking couvert</strong>, cave privée et casier à skis</li>
-      <li lang="en"><strong>Covered parking</strong>, private storage room and ski locker</li>
+<!-- 3. LE DOMAINE -->
+<section class="domaine grille" id="domaine">
+  <h2><span lang="fr"><span>On change de pays</span> <span>sans déchausser.</span></span><span lang="en"><span>Change countries</span> <span>with your skis on.</span></span></h2>
+  <figure><img class="bord-g bord-d" src="assets/vitrine/col.jpg" width="1200" height="1600" loading="lazy" alt="Le col du Petit-Saint-Bernard en hiver : une colonne de pierre à contre-jour, le soleil juste au-dessus" data-en="The Petit-Saint-Bernard pass in winter: a stone column against the light, the sun just above it"></figure>
+  <div class="texte"><p><span lang="fr">Les pistes de La Rosière passent le col du <span class="nb">Petit-Saint-Bernard</span> et redescendent sur La Thuile, dans la vallée d’Aoste, avec un seul forfait pour les deux versants.</span><span lang="en">The slopes of La Rosière cross the <span class="nb">Petit-Saint-Bernard</span> pass and run down to La Thuile, in the Aosta Valley, and one lift pass covers both sides.</span></p></div>
+</section>
+
+<!-- 4. INFOS PRATIQUES : le panneau. Pas d'adresse exacte ici. -->
+<section class="infos grille" id="infos">
+  <div class="panneau sous">
+    <h2><span lang="fr"><span>Au centre</span> <span>de la station</span></span><span lang="en"><span>In the centre</span> <span>of the resort</span></span></h2>
+    <ul class="sens sous">
+      <li class="sous"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#fleche"/></svg><b lang="fr">Pistes</b><b lang="en">Slopes</b><span class="ou"><span lang="fr">skis aux pieds</span><span lang="en">ski in, ski out</span></span></li>
+      <li class="sous"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#fleche" transform="rotate(45 22 22)"/></svg><b lang="fr">Italie</b><b lang="en">Italy</b><span class="ou"><span lang="fr">à skis, par le col du <span class="nb">Petit-Saint-Bernard</span></span><span lang="en">on skis, over the <span class="nb">Petit-Saint-Bernard</span> pass</span></span></li>
+      <li class="sous"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#fleche" transform="rotate(180 22 22)"/></svg><b lang="fr">Gare</b><b lang="en">Train station</b><span class="ou"><span lang="fr"><span class="nb">Bourg-Saint-Maurice</span>, à 23 km, puis la <span class="nb">navette S80</span></span><span lang="en"><span class="nb">Bourg-Saint-Maurice</span>, 23 km away, then the <span class="nb">S80 shuttle</span></span></span></li>
+      <li class="sous"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#fleche" transform="rotate(90 22 22)"/></svg><b>Parking</b><span class="ou"><span lang="fr">couvert et réservé, devant l’appartement</span><span lang="en">covered and reserved, in front of the flat</span></span></li>
+      <li class="sous"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#fleche" transform="rotate(-90 22 22)"/></svg><b lang="fr">Casier à skis</b><b lang="en">Ski locker</b><span class="ou"><span lang="fr">à l’entrée de la résidence, et une cave privée</span><span lang="en">at the residence entrance, plus a private storage room</span></span></li>
     </ul>
+    <p class="heures sous"><span lang="fr">Arrivée à partir de 15 h, départ avant 10 h.</span><span lang="en">Check-in from 3 pm, check-out before 10 am.</span></p>
   </div>
-  <div class="mosaic">
-    <img class="big" src="assets/salon.jpg" width="1400" height="1050" loading="lazy"
-         alt="Pièce à vivre lumineuse avec cuisine ouverte, canapé et grandes baies vitrées"
-         data-alt-en="Bright living room with open kitchen, sofa and large bay windows">
-    <img class="big" src="assets/chambre.jpg" width="800" height="600" loading="lazy"
-         alt="Chambre avec lit double, tête de lit en bois et fenêtre sur les sapins"
-         data-alt-en="Bedroom with a double bed, wooden headboard and a window onto the fir trees">
-    <img class="tall" src="assets/coin-nuit.jpg" width="675" height="900" loading="lazy"
-         alt="Coin nuit avec lits superposés escamotables dans l’entrée"
-         data-alt-en="Sleeping nook with fold-away bunk beds in the entrance">
-    <img class="tall" src="assets/couloir.jpg" width="675" height="900" loading="lazy"
-         alt="Couloir avec porte en bois massif"
-         data-alt-en="Hallway with a solid wood door">
-    <img class="tall" src="assets/salle-eau.jpg" width="675" height="900" loading="lazy"
-         alt="Salle d’eau avec douche à l’italienne"
-         data-alt-en="Shower room with a walk-in shower">
-    <img class="tall" src="assets/salle-bain.jpg" width="675" height="900" loading="lazy"
-         alt="Salle de bain avec baignoire"
-         data-alt-en="Bathroom with a bathtub">
+  <figure class="skis"><img class="bord-g bord-d" src="assets/vitrine/skis.jpg" width="860" height="900" loading="lazy" alt="Deux skis jaunes plantés dans la neige devant la table d’orientation, au-dessus des nuages" data-en="Two yellow skis planted in the snow by the viewpoint panel, above the clouds"></figure>
+</section>
+
+<!-- 5. L'ÉTÉ : activités vérifiées sur larosiere.net le 2026-12-21 ; ni date, ni prix -->
+<section class="ete" id="ete">
+  <div class="grille">
+    <h2><span lang="fr"><span>L’été,</span> <span>au bord du lac.</span></span><span lang="en"><span>Summer,</span> <span>by the lake.</span></span></h2>
+  </div>
+  <picture class="lac"><source media="(max-width:899px)" srcset="assets/vitrine/lac-tel.jpg" width="680" height="900"><img src="assets/vitrine/lac.jpg" width="1600" height="900" loading="lazy" alt="Le lac de La Rosière en été : les lettres LA ROSIÈRE et le sommet se reflètent dans l’eau" data-en="The lake at La Rosière in summer: the LA ROSIÈRE letters and the peak reflected in the water"></picture>
+  <div class="grille">
+    <div class="texte"><p><span lang="fr">Le col du <span class="nb">Petit-Saint-Bernard</span> se monte à vélo. Il y a aussi un bike park, des sentiers balisés et un golf de neuf trous face aux sommets.</span><span lang="en">You can cycle up to the <span class="nb">Petit-Saint-Bernard</span> pass. There is also a bike park, marked trails and a nine-hole golf course facing the peaks.</span></p></div>
   </div>
 </section>
 
-<section class="view" aria-label="La vue">
-  <img src="assets/vue-crepuscule.jpg" width="1600" height="1200" loading="lazy"
-       alt="Les sommets au crépuscule au-dessus de la vallée, toits enneigés au premier plan"
-       data-alt-en="The peaks at dusk above the valley, snowy roofs in the foreground">
-  <div class="shade"></div>
-  <p class="wrap"><span lang="fr">Le soir, la vallée s’allume en contrebas.</span><span lang="en">In the evening, the valley lights up below.</span></p>
-</section>
-
-<section id="station" class="wrap block">
-  <figure class="lead-photo"><img src="assets/station-skis.jpg" width="1600" height="900" loading="lazy" alt="Skis plantés près de la table d’orientation de La Rosière, au-dessus d’une mer de nuages" data-alt-en="Skis next to the La Rosière viewpoint panel, above a sea of clouds"></figure>
-  <div class="intro">
-    <div style="flex:1 1 480px;max-width:760px">
-      <p class="kicker">Espace San Bernardo</p>
-      <h2 class="title"><span lang="fr">Skier en France, déjeuner en Italie</span><span lang="en">Ski in France, lunch in Italy</span></h2>
-      <p lang="fr">Depuis La Rosière, les pistes passent le col du Petit-Saint-Bernard et redescendent sur La Thuile, dans la vallée d’Aoste : un seul domaine skiable, à cheval sur deux pays. Exposée plein sud, la station est l’une des plus ensoleillées de la Tarentaise.</p>
-      <p lang="en">From La Rosière, the slopes cross the Petit-Saint-Bernard pass and run down to La Thuile, in the Aosta Valley: one ski area across two countries. Facing south, the resort is one of the sunniest in the Tarentaise.</p>
-    </div>
-    <div class="figures">
-      <div><b>1 850 m</b><span lang="fr">la station</span><span lang="en">the resort</span></div>
-      <div><b>2 800 m</b><span lang="fr">le sommet du domaine</span><span lang="en">top of the ski area</span></div>
-      <div><b lang="fr">2 pays</b><b lang="en">2 countries</b><span lang="fr">un seul forfait</span><span lang="en">one lift pass</span></div>
-    </div>
-  </div>
-  <div class="gallery">
-    <figure><img src="assets/chalet-neige.jpg" width="900" height="900" loading="lazy" alt="Chalet d’altitude enfoui sous la neige, face aux sommets" data-alt-en="Mountain chalet buried in snow, facing the peaks"><figcaption><span lang="fr">Un chalet d’altitude sous la neige</span><span lang="en">A mountain chalet under the snow</span></figcaption></figure>
-    <figure><img src="assets/neige-nuages.jpg" width="900" height="900" loading="lazy" alt="Neige fraîche au bord de la piste, nuages dans la vallée et sommets au loin" data-alt-en="Fresh snow at the edge of the slope, clouds in the valley and peaks in the distance"><figcaption><span lang="fr">Au-dessus des nuages</span><span lang="en">Above the clouds</span></figcaption></figure>
-    <figure><img src="assets/sommets-piste.jpg" width="777" height="777" loading="lazy" alt="Piste damée sous un grand ciel bleu, hauts sommets enneigés au fond" data-alt-en="Groomed slope under a clear blue sky, high snowy peaks in the background"><figcaption><span lang="fr">Grand ciel bleu sur les pistes</span><span lang="en">Blue skies over the slopes</span></figcaption></figure>
-    <figure><img src="assets/vallon-neige.jpg" width="900" height="900" loading="lazy" alt="Vallon enneigé en fin de journée, ligne électrique et montagnes au loin" data-alt-en="Snowy valley late in the day, a power line and mountains in the distance"><figcaption><span lang="fr">Un vallon sous la neige</span><span lang="en">A snowy valley</span></figcaption></figure>
-    <figure><img src="assets/toits-mer-de-nuages.jpg" width="900" height="900" loading="lazy" alt="Toits de chalets chargés de neige au-dessus d’une mer de nuages, face aux sommets" data-alt-en="Snow-laden chalet roofs above a sea of clouds, facing the peaks"><figcaption><span lang="fr">La station au-dessus des nuages</span><span lang="en">The resort above the clouds</span></figcaption></figure>
-    <figure><img src="assets/dejeuner-italien.jpg" width="675" height="900" loading="lazy" alt="Table de restaurant avec une bouteille de vin italien" data-alt-en="Restaurant table with a bottle of Italian wine"><figcaption><span lang="fr">Pause déjeuner à l’italienne</span><span lang="en">An Italian lunch break</span></figcaption></figure>
-    <figure><img src="assets/golf-ete.jpg" width="900" height="900" loading="lazy" alt="Green de golf et sapin face à un sommet enneigé, en été" data-alt-en="Golf green and fir tree facing a snowy peak in summer"><figcaption><span lang="fr">L’été, golf face aux sommets</span><span lang="en">In summer, golf facing the peaks</span></figcaption></figure>
-    <figure><img src="assets/ete-alpages.jpg" width="675" height="900" loading="lazy" alt="Alpages verts et sentier au-dessus de la vallée en été" data-alt-en="Green alpine meadows and a trail above the valley in summer"><figcaption><span lang="fr">L’été, randonnée et vélo</span><span lang="en">In summer, hiking and cycling</span></figcaption></figure>
-    <figure><img src="assets/lac-ete.jpg" width="1200" height="900" loading="lazy" alt="Lac de montagne où se reflètent les lettres LA ROSIÈRE, sommet au fond, en été" data-alt-en="Mountain lake reflecting the LA ROSIÈRE letters, with a peak behind, in summer"><figcaption><span lang="fr">L’été, au bord du lac</span><span lang="en">Summer by the lake</span></figcaption></figure>
-  </div>
-</section>
-
-<section id="infos" class="infos">
-  <div class="wrap">
-    <h2><span lang="fr">Infos pratiques</span><span lang="en">Practical information</span></h2>
-    <div class="cards">
-      <div class="card"><h3><span lang="fr">Adresse</span><span lang="en">Address</span></h3><p>Résidence Le Valaisan 1<br>147 rue des Bouquetins<br>73700 La Rosière 1850</p></div>
-      <div class="card"><h3><span lang="fr">Capacité</span><span lang="en">Capacity</span></h3><p lang="fr">5 personnes<br>Lit 140, lits superposés escamotables, canapé convertible 140</p><p lang="en">5 guests<br>140 cm double bed, fold-away bunk beds, 140 cm sofa bed</p></div>
-      <div class="card"><h3><span lang="fr">Tarifs</span><span lang="en">Rates</span></h3><p lang="fr">Selon les dates et la saison : nous vous les indiquons avec les disponibilités.</p><p lang="en">They depend on dates and season: we send them with the availability.</p></div>
-      <div class="card"><h3><span lang="fr">Arrivée &amp; départ</span><span lang="en">Check-in &amp; check-out</span></h3><p lang="fr">Arrivée à partir de 15 h, départ avant 10 h ; l’heure exacte vous est confirmée dans votre message d’arrivée.</p><p lang="en">Arrival from 3 pm, departure before 10 am; the exact time is confirmed in your arrival message.</p></div>
-      <div class="card"><h3><span lang="fr">Accès</span><span lang="en">Getting there</span></h3><p lang="fr">Parking couvert réservé devant l’appartement<br>En train : gare de Bourg-Saint-Maurice à 23 km, puis navette S80</p><p lang="en">Reserved covered parking in front of the apartment<br>By train: Bourg-Saint-Maurice station, 23 km away, then the S80 shuttle bus</p></div>
-    </div>
-    <div class="guide">
-      <p><strong><span lang="fr">Vous avez réservé ?</span><span lang="en">Already booked?</span></strong><span lang="fr">Le livret de séjour réunit tout ce qu’il faut savoir sur place : arrivée, équipements, départ, météo et numéros utiles.</span><span lang="en">The guest guide has everything you need on site: arrival, equipment, check-out, weather and useful numbers.</span></p>
-      <a class="btn btn-dark" href="livret.html"><span lang="fr">Ouvrir le livret</span><span lang="en">Open the guide</span></a>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div style="flex:1 1 380px;max-width:560px">
-      <h2><span lang="fr">Réserver votre séjour</span><span lang="en">Book your stay</span></h2>
-      <p class="lead"><span lang="fr">Dites-nous vos dates et le nombre de personnes : nous revenons vers vous avec les disponibilités et le tarif.</span><span lang="en">Tell us your dates and the number of guests: we will get back to you with availability and the rate.</span></p>
-    </div>
-    <form class="ask" id="ask" novalidate>
-      <div class="grid">
-        <label><span lang="fr">Arrivée</span><span lang="en">Arrival</span><input type="date" id="dIn" name="arrivee"></label>
-        <label><span lang="fr">Départ</span><span lang="en">Departure</span><input type="date" id="dOut" name="depart"></label>
+<!-- 6. LES DATES. Prix : aucun affiché tant que Le Rosina ne l'a pas fixé. -->
+<section class="dates grille" id="dates">
+    <h2><span lang="fr">Quand <span class="nb">venez-vous ?</span></span><span lang="en">When are you coming?</span></h2>
+    <p class="avant"><span lang="fr">Donnez vos dates, on vous répond avec les disponibilités et le prix.</span><span lang="en">Send your dates and we’ll reply with availability and the price.</span></p>
+    <form id="demande" novalidate>
+      <div class="champs">
+        <label><span lang="fr">Arrivée</span><span lang="en">Arrival</span><input type="date" id="arrivee"></label>
+        <label><span lang="fr">Départ</span><span lang="en">Departure</span><input type="date" id="depart"></label>
+        <label class="qui"><span lang="fr">Personnes</span><span lang="en">Guests</span><select id="personnes"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label class="large"><span lang="fr">Un mot, si vous voulez</span><span lang="en">Anything to add?</span><textarea id="mot" maxlength="600"></textarea></label>
       </div>
-      <label><span lang="fr">Nombre de personnes</span><span lang="en">Number of guests</span>
-        <select id="nPeople" name="personnes"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
-      </label>
-      <label><span lang="fr">Message (facultatif)</span><span lang="en">Message (optional)</span><textarea id="msg" name="message" maxlength="600"></textarea></label>
-      <p class="err" id="askErr" role="alert" hidden><span lang="fr">La date de départ doit suivre la date d’arrivée.</span><span lang="en">The departure date must be after the arrival date.</span></p>
-      <a class="btn btn-light" id="askMail" href="mailto:lerosinalarosiere@gmail.com"><span lang="fr">Préparer l’e-mail de demande</span><span lang="en">Prepare the request email</span></a>
-      <p class="note"><span lang="fr">Votre messagerie s’ouvre avec la demande déjà remplie ; rien n’est envoyé sans vous.</span><span lang="en">Your email app opens with the request filled in; nothing is sent without you.</span></p>
-      <p class="or"><span lang="fr">ou directement</span><span lang="en">or directly</span></p>
-      <a class="btn btn-line" href="tel:+33767901383">07 67 90 13 83</a>
-      <a class="btn btn-line" href="mailto:lerosinalarosiere@gmail.com">lerosinalarosiere@gmail.com</a>
-      <a class="btn btn-line" href="https://www.instagram.com/le_rosina_la_rosiere/" rel="noopener">Instagram · @le_rosina_la_rosiere</a>
+      <p class="erreur" id="erreur" role="alert" hidden><span lang="fr">Le départ doit être après l’arrivée.</span><span lang="en">Departure must be after arrival.</span></p>
+      <div class="envois"><a class="cta" id="envoi" href="mailto:lerosinalarosiere@gmail.com"><span lang="fr">Préparer l’e-mail</span><span lang="en">Prepare the email</span></a>
+      <span class="ou-wa"><span lang="fr">ou </span><span lang="en">or </span><a id="wa" href="https://wa.me/33767901383" rel="noopener"><span lang="fr">par WhatsApp</span><span lang="en">send it on WhatsApp</span></a></span></div>
+      <p class="note"><span lang="fr">Votre messagerie s’ouvre avec la demande déjà écrite ; c’est vous qui l’envoyez.</span><span lang="en">Your email app opens with the request already written, for you to send.</span></p>
     </form>
-  </div>
+    <p class="direct"><a href="https://www.instagram.com/le_rosina_la_rosiere/" rel="noopener">Instagram @le_rosina_la_rosiere</a><br><a href="mailto:lerosinalarosiere@gmail.com">lerosinalarosiere@gmail.com</a></p>
 </section>
 </main>
 
-<footer class="wrap foot">
-  <a class="logo" href="#top" aria-label="Le Rosina"><span class="name" style="font-size:24px"><i style="font-size:16px">Le </i>Rosina</span></a>
-  <span>La Rosière 1850 · Espace San Bernardo</span>
-  <a href="livret.html"><span lang="fr">Livret voyageurs</span><span lang="en">Guest guide</span></a>
-  <span>© <span id="year">2026</span> Le Rosina</span>
+<footer class="pied grille">
+    <div class="logo" role="img" aria-label="Le Rosina"><span class="nom"><i>Le </i>Rosina</span></div>
+    <a id="livret" href="livret.html"><span lang="fr">Livret de séjour, si vous avez déjà réservé</span><span lang="en">Guest guide, if you have already booked</span></a>
 </footer>
 
 <script>
-/* Langue : ?lang=fr|en, sinon le choix gardé dans ce navigateur, sinon la langue du téléphone. */
+/* Langue : ?lang=fr|en dans l'adresse, sinon celle du téléphone. Rien n'est gardé : ni cookie, ni stockage. */
 (function(){
-  var KEY = "rosina-lang";
-  function saved(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
-  function keep(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
-  var root = document.documentElement;
-  function apply(l){
-    root.lang = l;
-    document.title = l === "en" ? root.getAttribute("data-title-en") : root.getAttribute("data-title-fr");
-    document.querySelectorAll("img[data-alt-en]").forEach(function(img){
-      if (!img.hasAttribute("data-alt-fr")) img.setAttribute("data-alt-fr", img.alt);
-      img.alt = l === "en" ? img.getAttribute("data-alt-en") : img.getAttribute("data-alt-fr");
-    });
-    document.querySelectorAll("[data-setlang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-setlang") === l)); });
-    document.dispatchEvent(new CustomEvent("rosina:lang", { detail: l }));
+  var h = document.documentElement, q = new URLSearchParams(location.search);
+  function met(l){
+    h.lang = l;
+    document.title = h.getAttribute("data-" + l);
+    document.querySelectorAll("[data-l]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-l") === l)); });
+    document.querySelectorAll("img[data-en]").forEach(function(i){ if (!i.dataset.fr) i.dataset.fr = i.alt; i.alt = i.dataset[l]; });
+    $("livret").href = "livret.html?lang=" + l;
+    demande();
   }
-  var q = new URLSearchParams(location.search).get("lang");
-  var s = saved();
-  var lang = (q === "fr" || q === "en") ? q : (s === "fr" || s === "en") ? s : ((navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
-  apply(lang);
   document.addEventListener("click", function(e){
-    var b = e.target.closest("[data-setlang]"); if (!b) return;
-    lang = b.getAttribute("data-setlang"); keep(lang); apply(lang);
+    var b = e.target.closest("[data-l]"); if (!b) return;
+    met(b.getAttribute("data-l")); q.set("lang", h.lang);
+    try { history.replaceState(null, "", "?" + q + location.hash); } catch(e2){}
   });
-  window.rosinaLang = function(){ return lang; };
-})();
 
-/* Demande de disponibilité : prépare un e-mail (lien mailto), rien n'est envoyé par la page. */
-(function(){
-  var TO = "lerosinalarosiere@gmail.com";
-  var dIn = document.getElementById("dIn"), dOut = document.getElementById("dOut"), nP = document.getElementById("nPeople"),
-      msg = document.getElementById("msg"), link = document.getElementById("askMail"), err = document.getElementById("askErr");
-  function fmt(iso, l){
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return l === "en" ? "(to be specified)" : "(à préciser)";
-    var d = new Date(iso + "T12:00:00");
-    return d.toLocaleDateString(l === "en" ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  /* Demande : prépare un e-mail ou un message WhatsApp, la page n'envoie rien elle-même. */
+  var $ = function(id){ return document.getElementById(id); };
+  function jour(iso){
+    var en = h.lang === "en";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return en ? "(to be specified)" : "(à préciser)";
+    return new Date(iso + "T12:00:00").toLocaleDateString(en ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   }
-  function update(){
-    var l = window.rosinaLang ? window.rosinaLang() : "fr";
-    var bad = dIn.value && dOut.value && dOut.value <= dIn.value;
-    err.hidden = !bad;
-    var subject = l === "en" ? "Availability request · Le Rosina" : "Demande de disponibilité · Le Rosina";
-    var lines = l === "en"
-      ? ["Hello,", "", "Is Le Rosina available for these dates?", "Arrival: " + fmt(dIn.value, l), "Departure: " + fmt(dOut.value, l), "Guests: " + nP.value]
-      : ["Bonjour,", "", "Le Rosina est-il disponible à ces dates ?", "Arrivée : " + fmt(dIn.value, l), "Départ : " + fmt(dOut.value, l), "Personnes : " + nP.value];
-    if (msg.value.trim()) lines.push("", msg.value.trim());
-    lines.push("", l === "en" ? "Thank you," : "Merci,");
-    link.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  function demande(){
+    var en = h.lang === "en", a = $("arrivee").value, d = $("depart").value, mot = $("mot").value.trim();
+    $("erreur").hidden = !(a && d && d <= a);
+    var t = en
+      ? ["Hello,", "", "Is Le Rosina available for these dates?", "Arrival: " + jour(a), "Departure: " + jour(d), "Guests: " + $("personnes").value]
+      : ["Bonjour,", "", "Le Rosina est-il disponible à ces dates ?", "Arrivée : " + jour(a), "Départ : " + jour(d), "Personnes : " + $("personnes").value];
+    if (mot) t.push("", mot);
+    t.push("", en ? "Thank you" : "Merci");
+    var texte = encodeURIComponent(t.join("\n"));
+    $("envoi").href = "mailto:lerosinalarosiere@gmail.com?subject=" + encodeURIComponent(en ? "Availability request, Le Rosina" : "Demande de disponibilités, Le Rosina") + "&body=" + texte;
+    $("wa").href = "https://wa.me/33767901383?text=" + texte;
   }
-  ["input", "change"].forEach(function(ev){ document.getElementById("ask").addEventListener(ev, update); });
-  document.getElementById("ask").addEventListener("submit", function(e){ e.preventDefault(); });
-  document.addEventListener("rosina:lang", update);
-  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-  dIn.min = dOut.min = today.toISOString().slice(0, 10);
-  update();
-  document.getElementById("year").textContent = String(new Date().getFullYear());
+  ["input", "change"].forEach(function(e){ $("demande").addEventListener(e, demande); });
+  $("demande").addEventListener("submit", function(e){ e.preventDefault(); });
+  var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+  $("arrivee").min = $("depart").min = t.toISOString().slice(0, 10);
+
+  if (q.has("reperes")) h.classList.add("reperes");
+  var l = q.get("lang") || (navigator.language || "fr").slice(0, 2).toLowerCase();
+  met(l === "fr" ? "fr" : "en");
 })();
 </script>
 </body>

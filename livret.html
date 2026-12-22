@@ -84,6 +84,7 @@ button{font:inherit;color:inherit}
 .ic{width:38px;height:38px;border-radius:50%;background:var(--sand);color:var(--taupe);display:flex;align-items:center;justify-content:center}
 .ic .ico{width:20px;height:20px;stroke-width:1.8}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.btns .btn:only-child{grid-column:1/-1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid var(--line2);background:var(--cream);color:var(--ink);cursor:pointer}
 .btn .ico{width:19px;height:19px;stroke-width:1.9}
 .btn-dark{background:var(--ink);border-color:var(--ink);color:var(--cream)}
@@ -337,11 +338,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       </div>
       <p class="note"><span lang="fr">L’heure exacte vous est confirmée dans votre message d’arrivée.</span><span lang="en">The exact time is confirmed in your arrival message.</span></p>
       <ul class="rows">
-        <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><div><b>Résidence Le Valaisan 1</b><span class="v">147 rue des Bouquetins, <span class="nw">73700 La Rosière 1850</span></span></div></li>
         <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span><div><b><span lang="fr">Codes et Wi-Fi</span><span lang="en">Codes and Wi-Fi</span></b><span class="v"><span lang="fr">Dans votre message, 3 jours avant votre arrivée, avec les consignes pour les clés et le bip du garage.</span><span lang="en">In your message, 3 days before you arrive, with the instructions for the keys and the garage remote.</span></span></div></li>
       </ul>
       <div class="btns">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=147+rue+des+Bouquetins+73700+Montvalezan" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span lang="fr">Itinéraire</span><span lang="en">Directions</span></a>
         <!-- Nous écrire : WhatsApp, choisi par Le Rosina le 2026-12-21. -->
         <a class="btn btn-dark" href="https://wa.me/33767901383" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg><span lang="fr">Nous écrire</span><span lang="en">Message us</span></a>
       </div>
@@ -444,6 +443,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     </div>
     <div class="card sos-more">
       <ul class="rows">
+        <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><div><b><span lang="fr">Adresse à donner aux secours :</span><span lang="en">Address to give the emergency services:</span></b><span class="v">Résidence Le Valaisan 1, 147 rue des Bouquetins, <span class="nw">73700 La Rosière 1850</span> (Montvalezan)</span></div></li>
         <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-mtn"/></svg></span><div><b><span lang="fr">Sur les pistes</span><span lang="en">On the slopes</span></b><span class="v"><span lang="fr">Prévenez un pisteur ou le personnel des remontées, ou appelez le 112.</span><span lang="en">Alert a ski patroller or the lift staff, or call 112.</span></span></div></li>
         <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-steth"/></svg></span><div><b><span lang="fr">Cabinet médical et pharmacie de la station</span><span lang="en">Resort medical practice and pharmacy</span></b><span class="v"><span lang="fr">Coordonnées et horaires sur le site de l’office de tourisme : <a href="https://www.larosiere.net/services-medicaux/" rel="noopener">services médicaux</a>.</span><span lang="en">Contact details and opening hours on the tourist office website: <a href="https://www.larosiere.net/en/medical-services/" rel="noopener">medical services</a>.</span></span></div></li>
       </ul>
