@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-haut="a" data-fr="Le Rosina, appartement pour cinq à La Rosière" data-en="Le Rosina, a flat for five in La Rosière">
+<html lang="fr" data-fr="Le Rosina, appartement pour cinq à La Rosière" data-en="Le Rosina, a flat for five in La Rosière">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,9 +18,9 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B3E7D">
-<link rel="preload" href="fonts/grenze-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = "js"; /* avant l'affichage : la page a un script */</script>
 <style>
-@font-face{font-family:Grenze;font-weight:600;font-display:swap;src:url(fonts/grenze-600.woff2) format("woff2")}
 @font-face{font-family:Schibsted;font-weight:400 800;font-display:swap;src:url(fonts/schibsted.woff2) format("woff2")}
 @font-face{font-family:LogoNom;src:url(fonts/logo-nom.woff2) format("woff2")}
 @font-face{font-family:LogoLe;src:url(fonts/logo-le.woff2) format("woff2")}
@@ -29,7 +29,7 @@
 :root{--neige:#D8E4F1;--nuit:#0C2449;--jaune:#DCE84F;--marge:21px;--gout:8px;--n:8}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body,h1,h2,p,ul,figure,fieldset{margin:0;padding:0}
+body,h1,h2,h3,p,ul,figure,fieldset{margin:0;padding:0}
 ul{list-style:none}
 img{display:block;width:100%;height:auto}
 a{color:inherit}
@@ -40,7 +40,7 @@ p{text-wrap:pretty}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 ::selection{background:var(--jaune);color:var(--nuit)}
 
-/* La grille : 8 colonnes sur téléphone, 12 sur ordinateur. Tout s'y accroche ; ?reperes=1 la montre.
+/* La grille : 8 colonnes sur téléphone, 12 sur ordinateur. Tout s'y accroche.
    Les espacements sont pris sur une seule échelle : 8, 13, 21, 34, 55, 89 px. */
 .grille{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:var(--gout);padding:0 var(--marge)}
 .grille>*{grid-column:1/-1}
@@ -51,11 +51,11 @@ p{text-wrap:pretty}
 .bord-d{width:calc(100% + var(--marge))}
 .bord-g.bord-d{width:calc(100% + 2*var(--marge))}
 
-/* Titres : Grenze, et seulement les titres */
-h1,h2{font-family:Grenze,Georgia,serif;font-weight:600;letter-spacing:-.015em}
+/* Titres : Schibsted Grotesk 700, comme le texte. Tailles : celles d'avant, multipliées par 0,84. */
+h1,h2,h3,.chapitres a{font-family:Schibsted,Arial,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.035em}
 h1 span span,h2 span span:not(.nb){display:block}
-[data-haut="a"] .vue-b{display:none}
-h2{font-size:clamp(42px,13.2vw,84px);line-height:.92}
+h2 span span:not(.nb){text-wrap:balance} /* pas de mot seul sur sa ligne au téléphone */
+h2{font-size:calc(.84*clamp(42px,13.2vw,84px))}
 .legende{font-size:15px;line-height:1.4;padding-top:13px}
 .texte{padding-top:21px}
 .texte p{font-size:20px;line-height:1.45}
@@ -63,7 +63,7 @@ h2{font-size:clamp(42px,13.2vw,84px);line-height:.92}
 .saut{position:absolute;z-index:5;left:var(--marge);top:-89px;padding:13px 21px;background:var(--jaune);color:var(--nuit);font-weight:600}
 .saut:focus{top:13px}
 
-.entete{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:21px var(--marge);color:#fff}
+.entete{display:flex;align-items:center;justify-content:space-between;padding:21px var(--marge)}
 .logo{display:flex;align-items:center;gap:13px;white-space:nowrap}
 .logo .nom{font:600 27px/1 LogoNom,serif}
 .logo .nom i{font:18px/1 LogoLe,serif}
@@ -75,37 +75,61 @@ h2{font-size:clamp(42px,13.2vw,84px);line-height:.92}
 .cta{display:inline-block;padding:13px 21px;border:0;background:var(--nuit);color:#fff;font:600 18px/1.5 Schibsted,Arial,sans-serif;text-decoration:none;cursor:pointer}
 .cta:hover{background:var(--jaune);color:var(--nuit)}
 
-/* 1. Le haut : la terrasse */
-.pente img{object-fit:cover}
-h1{line-height:.86}
+/* 1. Le haut. Une photo en largeur, le titre et le bouton dessous. Rien ne s'écrit sur la photo. */
+.entete{position:static;color:inherit;padding-top:8px;padding-bottom:8px}
+.vue{display:block}
+.vue img{object-fit:cover}
+h1{font-size:calc(.84*clamp(46px,13.4vw,92px))}
+.pente .grille{padding-top:21px}
+.chapo{padding-top:21px}
 .chapo p{font-size:21px;line-height:1.42}
 .agir{display:flex;flex-wrap:wrap;align-items:center;gap:8px 34px;padding-top:21px}
 .chapo .preuve{font-size:17px}
 .preuve a{display:inline-block;min-height:46px;padding:8px 0;text-underline-offset:5px}
-/* la photo est claire et le soleil est dedans, rien ne s'écrit dessus */
-[data-haut="a"] .entete{position:static;color:inherit;padding-top:8px;padding-bottom:8px}
-[data-haut="a"] .pente{display:block}
-[data-haut="a"] .pente img{height:clamp(270px,100svh - 345px,122vw);object-position:50% 0;-webkit-mask:none;mask:none}
-[data-haut="a"] .pente .grille{padding-top:21px;padding-bottom:0}
-[data-haut="a"] h1{font-size:clamp(46px,13.4vw,92px)}
-[data-haut="a"] .chapo{padding-top:21px}
+.vue img{height:clamp(270px,100svh - 345px,96vw);object-position:50% 60%}
 @media (max-width:899px){
-  /* le bouton juste sous le titre : la photo garde le soleil et les transats, et le bouton reste dans le premier écran */
-  [data-haut="a"] .chapo .corps{display:flex;flex-direction:column;align-items:flex-start}
-  [data-haut="a"] .agir{display:contents}
-  [data-haut="a"] .chapo .cta{order:-1;margin-bottom:21px}
-  [data-haut="a"] .chapo .preuve{padding-top:8px}
+  /* le bouton juste sous le titre, dans le premier écran */
+  .chapo .corps{display:flex;flex-direction:column;align-items:flex-start}
+  .agir{display:contents}
+  .chapo .cta{order:-2}
+  .chapo .preuve{order:-1;padding-top:8px;margin-bottom:8px}
 }
 
-/* 2. L'appartement */
+/* 2. L'appartement : la pellicule. Un seul ruban, défilement natif ; le script ajoute la souris, le clavier et le plein écran. */
 .appart{padding:55px 0 89px}
-.salon img{height:112vw;max-height:760px;object-fit:cover;object-position:32% 50%}
-.terrasse{margin-top:34px}
-.appart h2{padding-top:34px}
-.chambre,.lits{margin-top:34px}
-.chambre img{aspect-ratio:4/3;object-fit:cover}
-.lits img{aspect-ratio:1;object-fit:cover}
-.nuit .lits{grid-column:3/-1}
+.chapitres{display:flex;flex-wrap:wrap;gap:0 21px;padding-bottom:13px}
+.chapitres a{font-size:calc(.84*clamp(28px,7.9vw,72px));padding:8px 0;min-height:44px;text-decoration:none}
+.chapitres a[aria-current]{text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.16em}
+.ruban{position:relative;display:flex;gap:13px;padding:0 var(--marge);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--marge);scrollbar-width:none;overscroll-behavior-x:contain}
+.ruban::-webkit-scrollbar{display:none}
+.ruban li{flex:none;width:min(86vw,56svh);scroll-snap-align:start}
+.ruban a{display:block;aspect-ratio:4/5;-webkit-tap-highlight-color:transparent}
+.ruban a:focus-visible{outline-offset:-8px;outline-color:#fff;box-shadow:inset 0 0 0 8px var(--nuit)}
+.ruban img{height:100%;object-fit:cover}
+.js .ruban .legende,.suivi{display:none}
+.js .suivi{display:grid}
+.suivi .legende{grid-column:1/7;font-size:17px;min-height:calc(13px + 2.8em)}
+.compte{grid-column:7/-1;text-align:right;font-size:15px;line-height:1.4;padding-top:13px;white-space:nowrap}
+.filet{height:2px;margin-top:13px;background:rgba(12,36,73,.22)}
+.filet i{display:block;height:100%;background:var(--nuit);transform-origin:0 0;transform:scaleX(.0625)}
+.pas{display:flex;gap:34px}
+.pas button{font:600 17px/1.4 Schibsted,Arial,sans-serif;color:inherit;background:none;border:0;padding:8px 0;min-width:46px;min-height:46px;text-align:left;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.pas button[aria-disabled="true"]{text-decoration:none;opacity:.62;cursor:default}
+.mots{padding-top:55px;row-gap:55px}
+
+/* plein écran, sur la nuit */
+.plein{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--nuit);color:#fff;overflow:hidden}
+.plein[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.plein::backdrop{background:var(--nuit)}
+.plein .haute,.plein .basse{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 34px;padding:8px var(--marge)}
+.plein .basse{padding-bottom:13px}
+.plein .compte{padding:0}
+.plein .fermer{font:600 17px/1.4 Schibsted,Arial,sans-serif;color:inherit;background:none;border:0;padding:8px 0;min-width:46px;min-height:46px;text-align:left;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.plein .legende{padding:8px 0;font-size:17px;flex:1 1 15em}
+.rail{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail li{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.rail img{height:100%;object-fit:contain}
 
 /* 3. Le domaine : le ciel du col devient la page */
 .domaine{background:var(--nuit);color:#fff;grid-template-rows:auto 55px auto auto}
@@ -124,12 +148,27 @@ h1{line-height:.86}
 .sens .ou,.heures{font-size:17px;line-height:1.35;font-weight:500}
 .skis img{height:104vw;max-height:700px;object-fit:cover;object-position:60% 100%}
 
-/* 5. L'été : le titre sur la neige des skis, puis la photo d'un bord à l'autre */
+/* 5 et 6. L'hiver sans les skis, puis l'été : la même liste. Sur téléphone tout se suit ; sur ordinateur, l'activité choisie change la photo. */
+.hiver{background:var(--nuit);color:#fff}
+.saison h2{padding:55px 0 34px}
 .lac img{height:120vw;max-height:900px;object-fit:cover;object-position:50% 40%}
-.ete{padding-bottom:89px}
-.ete h2{padding:55px 0 34px}
+.choix{padding-bottom:89px}
+.activites{grid-column:1/-1}
+.activites li{padding-top:34px}
+.activites li:first-child{padding-top:0}
+.ete .activites li:first-child{padding-top:55px}
+.choix figure picture{display:block;margin:0 calc(-1*var(--marge))}
+.choix figure img{aspect-ratio:4/5;object-fit:cover}
+.choix .fond{display:none}
+.activites .photo+li,.activites .photo:not(:first-child){padding-top:55px}
+h3{font-size:calc(.84*clamp(40px,10.3vw,72px))}
+.photo h3{padding-top:21px}
+h3 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;margin:0;padding:0;text-align:left;cursor:pointer}
+.detail p{font-size:19px;line-height:1.45;padding-top:8px;max-width:28em}
+.detail a{display:inline-block;min-height:46px;padding:8px 0;font-weight:600;font-size:17px;text-underline-offset:5px}
+.detail p+p{padding-top:0}
 
-/* 6. Les dates : la nuit revient */
+/* 7. Les dates : la nuit revient */
 .dates{background:var(--nuit);color:#fff;padding-top:89px}
 .dates h2{padding-bottom:21px}
 .dates .avant{font-size:20px;line-height:1.45;padding-bottom:34px}
@@ -141,28 +180,26 @@ input,select,textarea{display:block;width:100%;min-width:0;min-height:50px;margi
 select option{background:var(--nuit)}
 textarea{min-height:89px;resize:vertical}
 .erreur{margin-top:21px;font-weight:600;color:var(--jaune)}
-.dates .cta{background:var(--jaune);color:var(--nuit)}
-.dates .cta:hover{background:#fff}
+.dates .cta,.hiver .cta{background:var(--jaune);color:var(--nuit)}
+.dates .cta:hover,.hiver .cta:hover{background:#fff}
+.vers{padding-top:55px}
 .envois{display:flex;flex-wrap:wrap;align-items:center;gap:8px 21px;margin-top:34px}
 .ou-wa a,.direct a,.pied a{display:inline-block;min-height:46px;padding:8px 0;text-underline-offset:5px;overflow-wrap:anywhere}
 .note{margin-top:13px;font-size:16px;line-height:1.45;max-width:34em}
 .direct{margin-top:34px}
 .pied{background:var(--nuit);color:#fff;padding-top:55px;padding-bottom:34px;row-gap:13px;font-size:16px;box-shadow:0 -1px var(--nuit)}
 
-/* ?reperes=1 : les colonnes, le nom des photos et les emplacements à venir (voir PHOTOS.md) */
-.attente{display:none}
-.reperes body::after{content:"";position:fixed;z-index:9;inset:0 var(--marge);pointer-events:none;background:linear-gradient(to right,rgba(220,30,90,.16) calc(100% - var(--gout)),transparent 0) 0 0/calc((100% + var(--gout))/var(--n)) 100%}
-.reperes .attente{display:block;margin-top:34px}
-.reperes .attente .place{display:grid;place-content:center;aspect-ratio:3/2;border:2px dashed;font-weight:600}
-.reperes figure[data-photo]{position:relative}
-.reperes figure[data-photo]::after{content:attr(data-photo) ".jpg";position:absolute;top:0;left:0;z-index:3;padding:8px 13px;background:var(--jaune);color:var(--nuit);font-weight:700}
-
+@media (min-width:360px) and (max-width:899px){
+  .logo{gap:8px}.logo .barre{display:block;width:1px;height:24px;background:currentColor;opacity:.4}
+  .logo .lieu{display:block;font:500 15px/1 Schibsted,Arial,sans-serif}
+}
+@media (max-width:899px) and (orientation:landscape){.vue img{object-position:50% 20%}}
 @media (min-width:900px){
   /* Les légendes sont sous leur photo. Une photo et son texte se partagent la largeur : 6 colonnes, 5 colonnes, une vide entre les deux */
   :root{--marge:55px;--gout:21px;--n:12}
   body{font-size:clamp(17px,1.3vw,22px)}
-  h2{font-size:min(6vw,10svh);line-height:.94}
-  .grille>h2,.grille>form,.grille>.avant{grid-column:4/-1}
+  h2{font-size:calc(.84*min(5.2vw,9.8svh))}
+  .dates>h2,.dates>form,.dates>.avant{grid-column:4/-1}
   .grille .texte{grid-column:4/11;padding-top:34px}
   .legende{font-size:clamp(15px,1.05vw,18px)}
   .texte p{font-size:clamp(19px,1.62vw,27px);line-height:1.42;max-width:31em}
@@ -170,43 +207,35 @@ textarea{min-height:89px;resize:vertical}
   .logo .barre{display:block;width:1px;height:30px;background:currentColor;opacity:.4}
   .logo .lieu{display:block;font:500 16px/1 Schibsted,Arial,sans-serif;letter-spacing:.01em}
 
-  h1{line-height:.88}
-  .chapo{padding-top:21px}
-  .chapo p{font-size:clamp(21px,1.9vw,32px);line-height:1.36}
-  .chapo .preuve{font-size:clamp(17px,1.3vw,22px);flex-basis:100%}
-
-  /* la terrasse sur toute la hauteur à gauche, le texte à droite */
-  [data-haut="a"] .haut{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(100svh,64vw);padding-bottom:55px}
-  [data-haut="a"] .entete{position:absolute;left:calc(50% + var(--gout)/2 - var(--marge));padding-top:21px;padding-bottom:21px}
-  [data-haut="a"] .vue-a{position:absolute;inset:0 auto 0 0;width:calc(var(--marge) + (100% - 2*var(--marge) - 11*var(--gout))*5/12 + 4*var(--gout))}
-  [data-haut="a"] .pente img{height:100%;object-position:50% 35%}
-  [data-haut="a"] .pente .grille{padding-top:89px}
-  [data-haut="a"] h1{grid-column:7/-1!important;font-size:min(6.5vw,12svh)}
-  [data-haut="a"] .chapo .corps{grid-column:7/-1}
-  [data-haut="a"] .chapo{padding-top:21px}
+  .entete{padding-top:13px;padding-bottom:13px}
+  .chapo p{font-size:clamp(18px,1.5vw,27px);line-height:1.42}
+  .chapo .preuve{font-size:clamp(16px,1.2vw,21px)}
+  /* la photo prend ce que le titre et le bouton laissent, tout tient dans le premier écran */
+  .haut{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;column-gap:var(--gout);height:calc(100svh - 70px);min-height:560px;max-height:62vw;padding:0 var(--marge)}
+  .pente,.pente .grille,.chapo{display:contents}
+  .vue{grid-column:1/-1;grid-row:1;margin:0 calc(-1*var(--marge));min-height:0}
+  .vue img{height:100%;object-position:50% 40%}
+  .haut h1{grid-column:1/8;grid-row:2;align-self:start;padding:34px 0;font-size:calc(.84*min(5.3vw,10svh))}
+  .chapo .corps{grid-column:8/-1;grid-row:2;align-self:start;padding:34px 0}
+  .agir{padding-top:13px;gap:0 34px}
 
   .appart{padding:89px 0}
-  .appart h2{padding:0;font-size:5.2vw}
-  .appart .texte{padding-top:21px}
-  .jour{grid-template-rows:auto auto 1fr}
-  .jour h2,.jour .texte,.jour .terrasse{grid-column:1/6}
-  .jour .terrasse{grid-row:3;align-self:end;margin-top:55px}
-  .jour .salon{grid-column:7/-1;grid-row:1/4;display:flex;flex-direction:column}
-  .jour .salon .bord-g.bord-d{flex:1;height:0;min-height:0;max-height:none;margin-left:0;width:calc(100% + var(--marge));object-position:30% 50%}
-  .jour .terrasse .bord-g.bord-d{width:calc(100% + var(--marge))}
-  [data-haut="a"] .jour{grid-template-rows:1fr auto auto 1fr}
-  [data-haut="a"] .jour h2{grid-row:2}
-  [data-haut="a"] .jour .texte{grid-row:3}
-  [data-haut="a"] .jour .salon{grid-column:6/-1;grid-row:1/-1}
-  [data-haut="a"] .jour .salon .bord-g.bord-d{flex:none;height:auto;aspect-ratio:3/2}
-  .reperes .attente{grid-column:1/-1}
-  .nuit{padding-top:89px;grid-template-rows:auto auto 1fr}
-  .nuit .chambre{grid-column:1/7;grid-row:1/4;margin:0;align-self:start}
-  .nuit .chambre .bord-g.bord-d{width:calc(100% + var(--marge))}
-  .nuit h2,.nuit .texte{grid-column:8/-1}
-  .nuit .lits{grid-column:8/11;margin-top:34px;align-self:end}
-  .nuit .lits .bord-d{width:100%}
-  .nuit .lits img{aspect-ratio:3/2;object-position:50% 40%}
+  .chapitres{gap:0 34px;padding-bottom:21px}
+  .chapitres a{font-size:calc(.84*min(5.2vw,9svh))}
+  /* la hauteur est la même pour toutes, chaque photo garde ses proportions ; la suivante dépasse toujours */
+  .ruban{--h:min(clamp(440px,74vh,820px),46vw);cursor:grab}
+  .ruban li{width:auto;max-width:84vw;height:var(--h);aspect-ratio:var(--r)}
+  .ruban a{height:100%;aspect-ratio:auto}
+  .ruban.tire{cursor:grabbing;scroll-snap-type:none;user-select:none}
+  .filet{margin-top:21px}
+  .suivi .legende{grid-column:1/7;font-size:clamp(17px,1.3vw,21px);min-height:0}
+  .suivi .pas{grid-column:7/11;grid-row:2;justify-content:flex-end}
+  .suivi .compte{grid-column:11/-1;grid-row:2;font-size:clamp(17px,1.3vw,21px)}
+  .mots{padding-top:89px}
+  .mots .bloc{grid-column:1/6}
+  .mots .bloc+.bloc{grid-column:7/-1}
+  .mots .texte{padding-top:21px}
+  .plein .basse{flex-wrap:nowrap}
 
   /* la photo du col plus large, son texte dans la partie sombre */
   .domaine{grid-template-rows:1fr auto auto 1fr;min-height:46vw}
@@ -225,13 +254,38 @@ textarea{min-height:89px;resize:vertical}
   .skis{grid-column:8/-1;position:relative;margin:0 calc(-1*var(--marge)) 0 calc(-1*var(--gout))}
   .skis .bord-g.bord-d{position:absolute;inset:0;margin:0;width:100%;height:100%;max-height:none;object-position:70% 100%}
 
-  /* l'été : le titre et son texte côte à côte, puis la photo jusqu'à la nuit des dates */
-  .ete{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:var(--gout);padding:89px var(--marge) 0;row-gap:34px}
-  .ete .grille{display:contents}
-  .ete h2{grid-column:1/7;grid-row:1;padding:0}
-  .ete .texte{grid-column:7/-1;grid-row:1;align-self:end;padding:0}
-  .ete .lac{grid-column:1/-1;grid-row:2;margin:0 calc(-1*var(--marge))}
-  .lac img{height:auto;max-height:none;aspect-ratio:16/9}
+  /* l'hiver sans les skis et l'été */
+  .saison h2{grid-column:1/-1;padding:89px 0 55px}
+  .hiver h2 span span{display:inline}
+  .choix{position:relative;padding-bottom:0;min-height:min(82svh,60vw);align-items:start}
+  .ete .choix{margin-top:89px;min-height:min(68svh,50vw)}
+  .activites{grid-column:1/8;padding-bottom:89px}
+  .activites li,.activites li:first-child,.activites .photo+li,.activites .photo:not(:first-child),.ete .activites li:first-child{padding:0}
+  h3{font-size:calc(.84*clamp(40px,min(4.3vw,8svh),72px))}
+  .photo h3{padding:0}
+  h3 button{display:block;width:100%;padding:8px 0}
+  /* la photo : 5 colonnes, jusqu'au bord et jusqu'en bas. Celle de l'activité choisie passe devant. */
+  .choix figure{position:absolute;inset:0 0 0 auto;display:flex;flex-direction:column;width:calc(var(--marge) + (100% - 2*var(--marge) - 11*var(--gout))*5/12 + 4*var(--gout));background:var(--neige)}
+  .choix .fond{display:flex;grid-area:auto}
+  .hiver figure{background:var(--nuit)}
+  .vers{grid-column:1/8;padding:0 0 89px}.hiver .activites{padding-bottom:34px}
+  .choix figure picture{flex:1;min-height:0;margin:0}
+  .choix figure img{height:100%;aspect-ratio:auto}
+  .choix figcaption{padding:13px var(--marge) 21px 0}
+  .activites figure{visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+  .activites .vu figure{visibility:visible;opacity:1;transition:opacity .2s}
+  .js .activites li h3{color:rgba(255,255,255,.62)}
+  .js .ete .activites li h3{color:rgba(12,36,73,.66)}
+  .js .activites li.on h3,.js .activites li.vu h3,.js .ete .activites li.on h3,.js .ete .activites li.vu h3{color:inherit}
+  .js .detail{display:grid;grid-template-rows:0fr;visibility:hidden}
+  .js.pret .detail{transition:grid-template-rows .2s,visibility .2s}
+  .js .on .detail{grid-template-rows:1fr;visibility:visible}
+  .js .detail>div{min-height:0;overflow:hidden}
+  .detail p{font-size:clamp(18px,1.4vw,23px);padding-top:8px}
+  .detail p:first-child{min-height:calc(2.9em + 8px)}
+  .detail a{font-size:clamp(16px,1.2vw,19px)}
+  .activites li.on{padding-bottom:13px}
+  .lac img{height:auto;max-height:none;aspect-ratio:21/9;object-position:50% 40%}
   #arrivee,#personnes{width:100%}
 
   .dates h2{padding-bottom:34px}
@@ -240,6 +294,15 @@ textarea{min-height:89px;resize:vertical}
   .dates .direct{grid-column:1/4;grid-row:2/4;margin:0;font-size:clamp(15px,1.15vw,19px)}
   .pied{padding-top:89px;padding-bottom:55px;align-items:center}
   .pied .logo{grid-column:1/4}.pied a{grid-column:4/-1;justify-self:start}
+}
+/* La première photo d'abord : les autres l'attendent, et leur place est gardée. */
+.js:not(.haut-vu) img:not([fetchpriority="high"]){display:none}
+.js:not(.haut-vu) .lac{display:block;aspect-ratio:21/9}
+@media (max-width:899px){
+  .js:not(.haut-vu) .domaine figure{height:133.33vw}
+  .js:not(.haut-vu) .skis{height:min(104vw,700px)}
+  .js:not(.haut-vu) .lac{aspect-ratio:auto;height:min(120vw,900px)}
+  .js:not(.haut-vu) .choix figure picture{aspect-ratio:4/5}
 }
 /* Un seul mouvement dans la page : le titre du haut se pose. */
 @media (prefers-reduced-motion:no-preference){
@@ -263,7 +326,7 @@ textarea{min-height:89px;resize:vertical}
 <!-- 1. HAUT DE PAGE -->
 <div class="haut">
 <section class="pente">
-  <picture class="vue-a"><source media="(max-width:899px)" srcset="assets/vitrine/terrasse-haut-tel.jpg" width="780" height="951"><img src="assets/vitrine/terrasse-haut.jpg" width="1000" height="1418" fetchpriority="high" alt="La terrasse au soleil : deux transats rouges, l’herbe et la neige, des chalets et un sommet enneigé en face" data-en="The terrace in the sun: two red deckchairs, grass and snow, chalets and a snowy peak opposite"></picture>
+  <picture class="vue"><source media="(max-width:899px)" srcset="assets/vitrine/haut-aube-tel.jpg" width="944" height="819"><img src="assets/vitrine/haut-aube.jpg" width="1600" height="819" fetchpriority="high" alt="Un ciel rose au lever du jour, au-dessus de la vallée et des sommets enneigés" data-en="A pink sky at daybreak above the valley and the snowy peaks"></picture>
   <div class="grille"><h1><span lang="fr"><span>Jusqu’à cinq personnes,</span> <span>plein sud, l’Italie</span> <span>derrière le col.</span></span><span lang="en"><span>Up to five guests,</span> <span>faces south,</span> <span>Italy next door.</span></span></h1></div>
 </section>
 <section class="chapo grille">
@@ -276,26 +339,42 @@ textarea{min-height:89px;resize:vertical}
 </section>
 </div>
 
-<!-- 2. L'APPARTEMENT. Photos à refaire : garder les mêmes noms de fichiers, voir PHOTOS.md -->
+<!-- 2. L'APPARTEMENT : la pellicule, puis les deux textes. Une photo se change en gardant son nom de fichier, voir PHOTOS.md -->
 <section class="appart" id="appartement">
-  <div class="jour grille">
-    <figure class="salon sous" data-photo="salon"><img class="bord-g bord-d" src="assets/vitrine/salon.jpg" width="1353" height="1014" loading="lazy" alt="Le salon et sa cuisine ouverte : plan de travail en bois, rideaux gris, baie vitrée sur l’herbe" data-en="The living room and open kitchen: wooden worktop, grey curtains, glass doors onto the grass">
-      <figcaption class="legende"><span lang="fr">Le salon et sa cuisine ouverte.</span><span lang="en">The living room and its open kitchen.</span></figcaption></figure>
-    <figure class="terrasse sous vue-b" data-photo="terrasse"><img class="bord-g bord-d" src="assets/vitrine/terrasse.jpg" width="1080" height="900" loading="lazy" alt="De l’herbe et de la neige, des sapins, des chalets et un sommet enneigé, deux transats rouges au premier plan" data-en="Grass and snow, fir trees, chalets and a snowy peak, with two red deckchairs in the foreground">
-      <figcaption class="legende"><span lang="fr">La vue depuis la terrasse.</span><span lang="en">The view from the terrace.</span></figcaption></figure>
-    <h2><span lang="fr"><span>Cuisine ouverte,</span> <span>salon sur l’herbe.</span></span><span lang="en"><span>Open kitchen,</span> <span>living room</span> <span>onto the grass.</span></span></h2>
-    <div class="texte"><p><span lang="fr">Il y a un <span class="nb">lave-vaisselle</span>, un four, une machine à café, l’appareil à raclette et celui à fondue.</span><span lang="en">There is a dishwasher, an oven, a coffee machine, a raclette grill and a fondue set.</span></p></div>
-    <figure class="attente" data-photo="cuisine"><div class="place">paysage 3:2</div></figure>
-    <figure class="attente" data-photo="baie"><div class="place">paysage 3:2</div></figure>
+  <div class="pellicule" role="group" aria-label="Photos">
+    <p class="chapitres grille"><a href="#r-salon" aria-current="true"><span lang="fr">L’appartement</span><span lang="en">The flat</span></a> <a href="#r-nuages"><span lang="fr">La montagne</span><span lang="en">The mountain</span></a></p>
+    <ul class="ruban" id="ruban">
+    <li id="r-salon" style="--r:1528/1164"><a href="assets/ruban/salon.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/salon-tel.jpg" width="800" height="1000"><img src="assets/ruban/salon.jpg" width="1528" height="1164" loading="lazy" fetchpriority="low" draggable="false" alt="Le salon et sa cuisine ouverte : plan de travail en bois, rideaux gris, baie vitrée sur l’herbe" data-en="The living room and open kitchen: wooden worktop, grey curtains, glass doors onto the grass"></picture></a><p class="legende"><span lang="fr">Le salon et sa cuisine ouverte.</span><span lang="en">The living room and its open kitchen.</span></p></li>
+    <li id="r-terrasse" style="--r:917/1300"><a href="assets/ruban/terrasse.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/terrasse-tel.jpg" width="800" height="1000"><img src="assets/ruban/terrasse.jpg" width="917" height="1300" loading="lazy" fetchpriority="low" draggable="false" alt="La terrasse au soleil : deux transats rouges, l’herbe et la neige, un sommet enneigé en face" data-en="The terrace in the sun: two red deckchairs, grass and snow, a snowy peak opposite"></picture></a><p class="legende"><span lang="fr">La terrasse regarde plein sud.</span><span lang="en">The terrace looks due south.</span></p></li>
+    <li id="r-chambre" style="--r:800/600"><a href="assets/ruban/chambre.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/chambre-tel.jpg" width="480" height="600"><img src="assets/ruban/chambre.jpg" width="800" height="600" loading="lazy" fetchpriority="low" draggable="false" alt="La chambre : lit de 140, tête de lit en bois et rideaux bleu nuit" data-en="The bedroom: 140 cm bed, wooden headboard and midnight-blue curtains"></picture></a><p class="legende"><span lang="fr">La chambre et son lit de 140.</span><span lang="en">The bedroom and its 140 cm bed.</span></p></li>
+    <li id="r-salle-d-eau" style="--r:682/1300"><a href="assets/ruban/salle-d-eau.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/salle-d-eau-tel.jpg" width="740" height="925"><img src="assets/ruban/salle-d-eau.jpg" width="682" height="1300" loading="lazy" fetchpriority="low" draggable="false" alt="La salle d’eau : douche ouverte, vasque en pierre et miroir éclairé" data-en="The shower room: open shower, stone basin and lit mirror"></picture></a><p class="legende"><span lang="fr">La salle d’eau, avec douche.</span><span lang="en">The shower room.</span></p></li>
+    <li id="r-salle-de-bain" style="--r:600/850"><a href="assets/ruban/salle-de-bain.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/salle-de-bain-tel.jpg" width="598" height="748"><img src="assets/ruban/salle-de-bain.jpg" width="600" height="850" loading="lazy" fetchpriority="low" draggable="false" alt="La baignoire de la salle de bain, carrelage bleu nuit" data-en="The bathtub in the bathroom, midnight-blue tiles"></picture></a><p class="legende"><span lang="fr">La salle de bain de la chambre, avec baignoire.</span><span lang="en">The bedroom’s own bathroom, with a bathtub.</span></p></li>
+    <li id="r-lits" style="--r:1000/1000"><a href="assets/ruban/lits.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/lits-tel.jpg" width="800" height="1000"><img src="assets/ruban/lits.jpg" width="1000" height="1000" loading="lazy" fetchpriority="low" draggable="false" alt="Les lits superposés repliés dans l’entrée : deux panneaux vert sapin bordés de bois clair" data-en="The bunk beds folded away in the entrance: two fir-green panels edged in pale wood"></picture></a><p class="legende"><span lang="fr">Les lits superposés de l’entrée, repliés.</span><span lang="en">The bunk beds in the entrance, folded away.</span></p></li>
+    <li id="r-nuages" style="--r:1560/878"><a href="assets/ruban/nuages.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/nuages-tel.jpg" width="720" height="900"><img src="assets/ruban/nuages.jpg" width="1560" height="878" loading="lazy" fetchpriority="low" draggable="false" alt="Des toits couverts de neige, une mer de nuages dans la vallée et un grand sommet en face" data-en="Snow-covered roofs, a sea of clouds in the valley and a tall peak opposite"></picture></a><p class="legende"><span lang="fr">Mer de nuages dans la vallée.</span><span lang="en">A sea of clouds in the valley.</span></p></li>
+    <li id="r-sommet" style="--r:1800/1014"><a href="assets/ruban/sommet.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/sommet-tel.jpg" width="800" height="1000"><img src="assets/ruban/sommet.jpg" width="1800" height="1014" loading="lazy" fetchpriority="low" draggable="false" alt="Un grand sommet enneigé et des sapins à contre-jour, sous un ciel clair" data-en="A tall snowy peak and backlit fir trees under a clear sky"></picture></a><p class="legende"><span lang="fr">Le sommet, tôt le matin.</span><span lang="en">The peak, early in the morning.</span></p></li>
+    <li id="r-pente" style="--r:1600/900"><a href="assets/ruban/pente.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/pente-tel.jpg" width="720" height="900"><img src="assets/ruban/pente.jpg" width="1600" height="900" loading="lazy" fetchpriority="low" draggable="false" alt="Une pente de neige sous un ciel bleu profond, avec une trace de ski" data-en="A snow slope under a deep blue sky, with one ski track"></picture></a><p class="legende"><span lang="fr">Une trace dans la neige fraîche.</span><span lang="en">A single track in fresh snow.</span></p></li>
+    <li id="r-lisiere" style="--r:1600/900"><a href="assets/ruban/lisiere.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/lisiere-tel.jpg" width="720" height="900"><img src="assets/ruban/lisiere.jpg" width="1600" height="900" loading="lazy" fetchpriority="low" draggable="false" alt="Une pente de neige à l’ombre et une ligne de sapins au soleil" data-en="A snow slope in the shade and a line of fir trees in the sun"></picture></a><p class="legende"><span lang="fr">La piste longe la forêt.</span><span lang="en">The piste runs along the edge of the forest.</span></p></li>
+    <li id="r-cretes" style="--r:1600/900"><a href="assets/ruban/cretes.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/cretes-tel.jpg" width="720" height="900"><img src="assets/ruban/cretes.jpg" width="1600" height="900" loading="lazy" fetchpriority="low" draggable="false" alt="Une ligne de crêtes enneigées sous un ciel bleu" data-en="A line of snowy ridges under a blue sky"></picture></a><p class="legende"><span lang="fr">Les crêtes vues des pistes.</span><span lang="en">The ridges seen from the slopes.</span></p></li>
+    <li id="r-traces" style="--r:1600/900"><a href="assets/ruban/traces.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/traces-tel.jpg" width="720" height="900"><img src="assets/ruban/traces.jpg" width="1600" height="900" loading="lazy" fetchpriority="low" draggable="false" alt="Des traces de ski dans la neige fraîche, sous un télésiège" data-en="Ski tracks in fresh snow, under a chairlift"></picture></a><p class="legende"><span lang="fr">Des traces fraîches sous le télésiège.</span><span lang="en">Fresh tracks under the chairlift.</span></p></li>
+    <li id="r-chalet" style="--r:1800/1062"><a href="assets/ruban/chalet.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/chalet-tel.jpg" width="800" height="1000"><img src="assets/ruban/chalet.jpg" width="1800" height="1062" loading="lazy" fetchpriority="low" draggable="false" alt="Un toit de chalet presque enfoui sous la neige, la vallée derrière" data-en="A chalet roof almost buried in snow, the valley behind"></picture></a><p class="legende"><span lang="fr">Un toit de chalet presque enfoui.</span><span lang="en">A chalet roof, almost buried.</span></p></li>
+    <li id="r-vallee" style="--r:1800/875"><a href="assets/ruban/vallee.jpg"><picture><source media="(max-width:899px)" srcset="assets/ruban/vallee-tel.jpg" width="800" height="1000"><img src="assets/ruban/vallee.jpg" width="1800" height="875" loading="lazy" fetchpriority="low" draggable="false" alt="Le soleil se couche derrière les montagnes, la vallée est déjà sombre" data-en="The sun setting behind the mountains, the valley already dark"></picture></a><p class="legende"><span lang="fr">Le soleil se couche derrière les crêtes.</span><span lang="en">The sun sets behind the ridges.</span></p></li>
+    </ul>
+    <div class="suivi grille" id="suivi">
+      <div class="filet" aria-hidden="true"><i id="filet"></i></div>
+      <p class="legende" id="legende" aria-live="polite"></p>
+      <p class="compte" id="compte"></p>
+      <p class="pas"><button type="button" id="avant"><span lang="fr">Précédente</span><span lang="en">Previous</span></button><button type="button" id="apres"><span lang="fr">Suivante</span><span lang="en">Next</span></button></p>
+    </div>
   </div>
-  <div class="nuit grille">
-    <h2><span lang="fr">Où on dort</span><span lang="en">Where you sleep</span></h2>
-    <div class="texte"><p><span lang="fr">La chambre a un lit de 140 et sa salle de bain, avec baignoire. Au salon, le canapé s’ouvre <span class="nb">en 140</span>, et dans l’entrée deux lits superposés se déplient du mur. Il y a aussi une salle d’eau avec douche, et des toilettes séparées.</span><span lang="en">The bedroom has a 140 cm bed and its own bathroom, with a bathtub. In the living room, the sofa opens into a second 140 cm bed, and in the entrance two bunks fold down from the wall. There is also a shower room and a separate toilet.</span></p>
-      <figure class="attente" data-photo="drapeau"><div class="place" style="aspect-ratio:1">carré</div></figure></div>
-    <figure class="chambre sous" data-photo="chambre"><img class="bord-g bord-d" src="assets/vitrine/chambre.jpg" width="800" height="600" loading="lazy" alt="La chambre : grande fenêtre sur les sapins, lit de 140 et tête de lit en bois" data-en="The bedroom: large window onto the fir trees, 140 cm bed and wooden headboard">
-      <figcaption class="legende"><span lang="fr">La chambre donne sur les sapins.</span><span lang="en">The bedroom looks out on the fir trees.</span></figcaption></figure>
-    <figure class="lits sous" data-photo="lits"><img class="bord-d" src="assets/vitrine/lits.jpg" width="1000" height="1000" loading="lazy" alt="Les lits superposés repliés dans l’entrée : deux panneaux vert sapin bordés de bois clair" data-en="The bunk beds folded away in the entrance: two fir-green panels edged in pale wood">
-      <figcaption class="legende"><span lang="fr">Les lits superposés de l’entrée, repliés.</span><span lang="en">The bunk beds in the entrance, folded away.</span></figcaption></figure>
+  <div class="mots grille">
+    <div class="bloc">
+      <h2><span lang="fr"><span>Cuisine ouverte,</span> <span>salon sur l’herbe.</span></span><span lang="en"><span>Open kitchen,</span> <span>living room</span> <span>onto the grass.</span></span></h2>
+      <div class="texte"><p><span lang="fr">Il y a un <span class="nb">lave-vaisselle</span>, un four, une machine à café, l’appareil à raclette et celui à fondue.</span><span lang="en">There is a dishwasher, an oven, a coffee machine, a raclette grill and a fondue set.</span></p></div>
+    </div>
+    <div class="bloc">
+      <h2><span lang="fr">Où on dort</span><span lang="en">Where you sleep</span></h2>
+      <div class="texte"><p><span lang="fr">La chambre a un lit de 140 et sa salle de bain, avec baignoire. Au salon, le canapé s’ouvre <span class="nb">en 140</span>, et dans l’entrée deux lits superposés se déplient du mur. Il y a aussi une salle d’eau avec douche, et des toilettes séparées.</span><span lang="en">The bedroom has a 140 cm bed and its own bathroom, with a bathtub. In the living room, the sofa opens into a second 140 cm bed, and in the entrance two bunks fold down from the wall. There is also a shower room and a separate toilet.</span></p></div>
+    </div>
   </div>
 </section>
 
@@ -322,18 +401,41 @@ textarea{min-height:89px;resize:vertical}
   <figure class="skis"><img class="bord-g bord-d" src="assets/vitrine/skis.jpg" width="860" height="900" loading="lazy" alt="Deux skis jaunes plantés dans la neige devant la table d’orientation, au-dessus des nuages" data-en="Two yellow skis planted in the snow by the viewpoint panel, above the clouds"></figure>
 </section>
 
-<!-- 5. L'ÉTÉ : activités vérifiées sur larosiere.net le 2026-12-21 ; ni date, ni prix -->
-<section class="ete" id="ete">
-  <div class="grille">
-    <h2><span lang="fr"><span>L’été,</span> <span>au bord du lac.</span></span><span lang="en"><span>Summer,</span> <span>by the lake.</span></span></h2>
-  </div>
-  <picture class="lac"><source media="(max-width:899px)" srcset="assets/vitrine/lac-tel.jpg" width="680" height="900"><img src="assets/vitrine/lac.jpg" width="1600" height="900" loading="lazy" alt="Le lac de La Rosière en été : les lettres LA ROSIÈRE et le sommet se reflètent dans l’eau" data-en="The lake at La Rosière in summer: the LA ROSIÈRE letters and the peak reflected in the water"></picture>
-  <div class="grille">
-    <div class="texte"><p><span lang="fr">Le col du <span class="nb">Petit-Saint-Bernard</span> se monte à vélo. Il y a aussi un bike park, des sentiers balisés et un golf de neuf trous face aux sommets.</span><span lang="en">You can cycle up to the <span class="nb">Petit-Saint-Bernard</span> pass. There is also a bike park, marked trails and a nine-hole golf course facing the peaks.</span></p></div>
+<!-- 5. L'HIVER SANS LES SKIS : les faits et les liens viennent de ACTIVITES.md, lus sur larosiere.net le 2026-12-22 ; ni date, ni prix, ni horaire -->
+<section class="saison hiver" id="hiver">
+  <div class="grille"><h2><span lang="fr"><span>Et quand</span> <span>on déchausse.</span></span><span lang="en"><span>When the skis</span> <span>come off.</span></span></h2></div>
+  <div class="choix grille">
+    <figure class="fond"><picture><img src="assets/activites/meleze.jpg" width="790" height="900" loading="lazy" alt="Un mélèze blanc de neige au soleil" data-en="A larch white with snow in the sun"></picture><figcaption class="legende"><span lang="fr">Un mélèze couvert de neige.</span><span lang="en">A larch covered in snow.</span></figcaption></figure>
+    <ul class="activites">
+      <li class="photo"><figure><picture><source media="(max-width:899px)" srcset="assets/activites/foret-tel.jpg" width="800" height="1000"><img src="assets/activites/foret.jpg" width="791" height="1350" loading="lazy" alt="Un chemin de neige entre de grands sapins, une trace au milieu" data-en="A snowy path between tall fir trees, with one track in the middle"></picture><figcaption class="legende"><span lang="fr">Un chemin tracé dans la forêt.</span><span lang="en">A path through the forest.</span></figcaption></figure><h3><span lang="fr">Raquettes</span><span lang="en">Snowshoeing</span></h3><div class="detail"><div><p><span lang="fr">Trois itinéraires balisés, dans les <span class="nb">sous-bois</span> et les hameaux de Montvalezan.</span><span lang="en">Three marked routes, through the woods and the hamlets of Montvalezan.</span></p><p><a lang="fr" href="https://www.larosiere.net/toutes-les-activites-hiver/raquettes-a-neige-a-la-rosiere/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Raquettes">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/all-winter-activities/snowshoeing-in-la-rosiere/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Snowshoeing">See on larosiere.net</a></p></div></div></li>
+      <li><h3><span lang="fr">X’TREME Luge</span><span lang="en">X’TREME Luge</span></h3><div class="detail"><div><p><span lang="fr">Une luge sur rail à travers la forêt, qui vous remonte au départ sans que vous en descendiez.</span><span lang="en">A rail sledge through the forest that carries you back up to the start without you having to get off.</span></p><p><a lang="fr" href="https://www.larosiere.net/activites-ete-hiver/xtreme-luge/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : X’TREME Luge">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/activites-ete-hiver/xtreme-luge/" target="_blank" rel="noopener" aria-label="See on larosiere.net: X’TREME Luge">See on larosiere.net</a></p></div></div></li>
+      <li class="photo"><figure><picture><source media="(max-width:899px)" srcset="assets/activites/couchant-tel.jpg" width="675" height="843"><img src="assets/activites/couchant.jpg" width="675" height="900" loading="lazy" alt="Le soleil passe derrière les montagnes, la neige devient orange" data-en="The sun goes behind the mountains, the snow turns orange"></picture><figcaption class="legende"><span lang="fr">Coucher de soleil sur le domaine.</span><span lang="en">Sunset over the ski area.</span></figcaption></figure><h3><span lang="fr">Sentier des Lumières</span><span lang="en">Trail of Lights</span></h3><div class="detail"><div><p><span lang="fr">Une promenade de nuit sur le chemin de la Forêt, entre animaux lumineux et projections.</span><span lang="en">A night walk along the forest path, among illuminated animals and projections.</span></p><p><a lang="fr" href="https://www.larosiere.net/agenda/les-sentiers-des-lumieres-les-veilleurs-des-bois/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Sentier des Lumières">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/agenda/the-trails-of-light-the-guardians-of-the-woods/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Trail of Lights">See on larosiere.net</a></p></div></div></li>
+      <li><h3><span lang="fr">Patinoire</span><span lang="en">Ice rink</span></h3><div class="detail"><div><p><span lang="fr">Une patinoire couverte, avec des patins à louer du 24 au 49.</span><span lang="en">A covered rink, with skates to hire from size 24 to 49 (EU).</span></p><p><a lang="fr" href="https://www.larosiere.net/activites-ete-hiver/patinoire-de-la-rosiere/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Patinoire">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/activites-ete-hiver/la-rosiere-ice-rink/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Ice rink">See on larosiere.net</a></p></div></div></li>
+      <li class="photo"><figure><picture><source media="(max-width:899px)" srcset="assets/activites/matin-tel.jpg" width="720" height="900"><img src="assets/activites/matin.jpg" width="789" height="900" loading="lazy" alt="Le soleil au-dessus d’un sommet, des nuages accrochés à la vallée" data-en="The sun above a peak, clouds clinging to the valley"></picture><figcaption class="legende"><span lang="fr">Le soleil au-dessus de la vallée, vu des pistes.</span><span lang="en">The sun above the valley, seen from the slopes.</span></figcaption></figure><h3><span lang="fr">Parapente</span><span lang="en">Paragliding</span></h3><div class="detail"><div><p><span lang="fr">Un vol en tandem avec un moniteur diplômé, au-dessus de la Haute-Tarentaise.</span><span lang="en">A tandem flight with a qualified instructor, above the Haute-Tarentaise.</span></p><p><a lang="fr" href="https://www.larosiere.net/parapente/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Parapente">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/paragliding/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Paragliding">See on larosiere.net</a></p></div></div></li>
+      <li><h3><span lang="fr">Luge des petits</span><span lang="en">Children’s sledging</span></h3><div class="detail"><div><p><span lang="fr">Deux espaces balisés, en accès libre : aux Écureuils et aux Eucherts.</span><span lang="en">Two marked areas, free to use: Les Écureuils and Les Eucherts.</span></p><p><a lang="fr" href="https://www.larosiere.net/toutes-les-activites-hiver/espace-luge/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Luge des petits">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/all-winter-activities/sledging-area/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Children’s sledging">See on larosiere.net</a></p></div></div></li>
+      <li><h3><span lang="fr">Bowling</span><span lang="en">Bowling</span></h3><div class="detail"><div><p><span lang="fr">Six pistes, juste au-dessus de la patinoire, dans le restaurant Le Flocon.</span><span lang="en">Six lanes, just above the ice rink, inside Le Flocon restaurant.</span></p><p><a lang="fr" href="https://www.larosiere.net/activites-ete-hiver/bowling/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Bowling">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/activites-ete-hiver/bowling/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Bowling">See on larosiere.net</a></p></div></div></li>
+    </ul>
+    <p class="vers"><a class="cta" href="#dates"><span lang="fr">Demander les disponibilités</span><span lang="en">Ask about your dates</span></a></p>
   </div>
 </section>
 
-<!-- 6. LES DATES. Prix : aucun affiché tant que Le Rosina ne l'a pas fixé. -->
+<!-- 6. L'ÉTÉ : même liste, mêmes règles -->
+<section class="saison ete" id="ete">
+  <div class="grille"><h2><span lang="fr"><span>L’été,</span> <span>au bord du lac.</span></span><span lang="en"><span>Summer,</span> <span>by the lake.</span></span></h2></div>
+  <picture class="lac"><source media="(max-width:899px)" srcset="assets/vitrine/lac-tel.jpg" width="680" height="900"><img src="assets/vitrine/lac.jpg" width="1600" height="900" loading="lazy" alt="Le lac de La Rosière en été : les lettres LA ROSIÈRE et le sommet se reflètent dans l’eau" data-en="The lake at La Rosière in summer: the LA ROSIÈRE letters and the peak reflected in the water"></picture>
+  <div class="choix grille">
+    <figure class="fond"><picture><img src="assets/activites/alpages.jpg" width="675" height="590" loading="lazy" alt="Un versant d’herbe traversé par un sentier, les montagnes au loin" data-en="A grassy hillside crossed by a trail, mountains in the distance"></picture><figcaption class="legende"><span lang="fr">Un sentier d’alpage en été.</span><span lang="en">A mountain pasture trail in summer.</span></figcaption></figure>
+    <ul class="activites">
+      <li class="photo"><figure><picture><source media="(max-width:899px)" srcset="assets/activites/vtt-tel.jpg" width="800" height="1000"><img src="assets/activites/vtt.jpg" width="1037" height="1350" loading="lazy" alt="Un cycliste de dos sur un chemin de pierre, entre les alpages" data-en="A cyclist seen from behind on a stony track between the alpine pastures"></picture><figcaption class="legende"><span lang="fr">Un chemin d’alpage, en VTT.</span><span lang="en">An alpine track, by mountain bike.</span></figcaption></figure><h3><span lang="fr">VTT</span><span lang="en">Mountain biking</span></h3><div class="detail"><div><p><span lang="fr">Des sentiers balisés du vert au noir au départ de La Rosière, et un bike park.</span><span lang="en">Marked trails from green to black starting in La Rosière, and a bike park.</span></p><p><a lang="fr" href="https://www.larosiere.net/balades-en-vtt-et-vttae/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : VTT">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/mountain-biking-e-mtb-rides/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Mountain biking">See on larosiere.net</a></p></div></div></li>
+      <li><h3><span lang="fr">Le col à vélo</span><span lang="en">The pass by bike</span></h3><div class="detail"><div><p><span lang="fr">Le col du Petit-Saint-Bernard, à 2 188 m, se monte par la route depuis La Rosière.</span><span lang="en">The road climbs from La Rosière to the Petit-Saint-Bernard pass, at 2,188 m.</span></p><p><a lang="fr" href="https://www.larosiere.net/itineraires-et-cols/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Le col à vélo">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/routes-and-mountain-passes/" target="_blank" rel="noopener" aria-label="See on larosiere.net: The pass by bike">See on larosiere.net</a></p></div></div></li>
+      <li class="photo"><figure><picture><source media="(max-width:899px)" srcset="assets/activites/alpages-tel.jpg" width="480" height="600"><img src="assets/activites/alpages.jpg" width="675" height="590" loading="lazy" alt="Un versant d’herbe traversé par un sentier, les montagnes au loin" data-en="A grassy hillside crossed by a trail, mountains in the distance"></picture><figcaption class="legende"><span lang="fr">Un sentier d’alpage en été.</span><span lang="en">A mountain pasture trail in summer.</span></figcaption></figure><h3><span lang="fr">Randonnée</span><span lang="en">Hiking</span></h3><div class="detail"><div><p><span lang="fr">Des itinéraires balisés, du plus facile au plus sportif.</span><span lang="en">Marked trails, from the easiest to the most demanding.</span></p><p><a lang="fr" href="https://www.larosiere.net/randonnees/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Randonnée">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/hiking/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Hiking">See on larosiere.net</a></p></div></div></li>
+      <li class="photo"><figure><picture><source media="(max-width:899px)" srcset="assets/activites/golf-tel.jpg" width="720" height="900"><img src="assets/activites/golf.jpg" width="832" height="900" loading="lazy" alt="Un drapeau de golf sur l’herbe, un sommet enneigé derrière" data-en="A golf flag on the grass, a snowy peak behind"></picture><figcaption class="legende"><span lang="fr">Un green du golf de La Rosière.</span><span lang="en">A green on the La Rosière golf course.</span></figcaption></figure><h3><span lang="fr">Golf</span><span lang="en">Golf</span></h3><div class="detail"><div><p><span lang="fr">Un parcours de neuf trous face aux sommets.</span><span lang="en">A nine-hole course facing the peaks.</span></p><p><a lang="fr" href="https://www.larosiere.net/toutes-les-activites-ete/golf-de-la-rosiere-9-trous-ffgolf/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Golf">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/all-summer-activities/la-ropsiere-golf-9-hole-course/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Golf">See on larosiere.net</a></p></div></div></li>
+      <li><h3><span lang="fr">Lac du Retour</span><span lang="en">Lac du Retour</span></h3><div class="detail"><div><p><span lang="fr">Un lac d’altitude, à 2 400 m, sur un circuit pour bons marcheurs.</span><span lang="en">A mountain lake at 2,400 m, on a loop for experienced walkers.</span></p><p><a lang="fr" href="https://www.larosiere.net/randonnees/circuit-de-la-louie-blanche-par-le-lac-du-retour/" target="_blank" rel="noopener" aria-label="Voir sur larosiere.net : Lac du Retour">Voir sur larosiere.net</a><a lang="en" href="https://www.larosiere.net/en/hiking/the-louie-blanche-circuit-via-the-lac-du-retour/" target="_blank" rel="noopener" aria-label="See on larosiere.net: Lac du Retour">See on larosiere.net</a></p></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. LES DATES. Prix : aucun affiché tant que Le Rosina ne l'a pas fixé. -->
 <section class="dates grille" id="dates">
     <h2><span lang="fr">Quand <span class="nb">venez-vous ?</span></span><span lang="en">When are you coming?</span></h2>
     <p class="avant"><span lang="fr">Donnez vos dates, on vous répond avec les disponibilités et le prix.</span><span lang="en">Send your dates and we’ll reply with availability and the price.</span></p>
@@ -368,7 +470,7 @@ textarea{min-height:89px;resize:vertical}
     document.querySelectorAll("[data-l]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-l") === l)); });
     document.querySelectorAll("img[data-en]").forEach(function(i){ if (!i.dataset.fr) i.dataset.fr = i.alt; i.alt = i.dataset[l]; });
     $("livret").href = "livret.html?lang=" + l;
-    preuve(); demande();
+    preuve(); demande(); montre(Math.max(cur, 0), true);
   }
   document.addEventListener("click", function(e){
     var b = e.target.closest("[data-l]"); if (!b) return;
@@ -393,9 +495,29 @@ textarea{min-height:89px;resize:vertical}
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return en ? "(to be specified)" : "(à préciser)";
     return new Date(iso + "T12:00:00").toLocaleDateString(en ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   }
+  /* Sans dates, la demande part avec « (à préciser) » : « une semaine en février » est une vraie demande. Une date passée, incomplète ou à l'envers : un message, et rien ne part. */
+  function aujourdhui(){ var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); return t.toISOString().slice(0, 10); }
+  function souci(saisie){ // saisie : pendant la frappe, une année encore incomplète (0002, 0020) n'est pas une faute
+    var c = [$("arrivee"), $("depart")], a = c[0].value, d = c[1].value, j = aujourdhui(), fr = ["d’arrivée", "de départ"], en = ["arrival", "departure"];
+    for (var i = 0; i < 2; i++){
+      var v = c[i].value;
+      if (!saisie && c[i].validity.badInput) return [c[i], "La date " + fr[i] + " est incomplète ou n’existe pas.", "The " + en[i] + " date is incomplete or doesn’t exist."];
+      if (v && v < j && !(saisie && v < "1000")) return [c[i], "La date " + fr[i] + " est déjà passée. Vérifiez l’année.", "The " + en[i] + " date has already passed. Please check the year."];
+    }
+    return a && d > "1000" && d <= a ? [c[1], "Le départ doit être après l’arrivée.", "Departure must be after arrival."] : null;
+  }
+  function faute(s){
+    var e = $("erreur");
+    if (s) [].forEach.call(e.children, function(x, i){ if (x.textContent !== s[i + 1]) x.textContent = s[i + 1]; });
+    e.hidden = !s;
+  }
+  function pret(ev){
+    var s = souci(); if (!s) return demande();
+    ev.preventDefault(); faute(s); s[0].focus();
+  }
   function demande(){
     var en = h.lang === "en", a = $("arrivee").value, d = $("depart").value, mot = $("mot").value.trim();
-    $("erreur").hidden = !(a && d && d <= a);
+    faute(souci(true));
     var t = en
       ? ["Hello,", "", "Is Le Rosina available for these dates?", "Arrival: " + jour(a), "Departure: " + jour(d), "Guests: " + $("personnes").value]
       : ["Bonjour,", "", "Le Rosina est-il disponible à ces dates ?", "Arrivée : " + jour(a), "Départ : " + jour(d), "Personnes : " + $("personnes").value];
@@ -407,10 +529,159 @@ textarea{min-height:89px;resize:vertical}
   }
   ["input", "change"].forEach(function(e){ $("demande").addEventListener(e, demande); });
   $("demande").addEventListener("submit", function(e){ e.preventDefault(); });
-  var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
-  $("arrivee").min = $("depart").min = t.toISOString().slice(0, 10);
+  $("arrivee").min = $("depart").min = aujourdhui();
+  $("arrivee").addEventListener("change", function(){ var j = new Date((this.value || aujourdhui()) + "T12:00:00Z"); if (this.value) j.setUTCDate(j.getUTCDate() + 1); $("depart").min = j.toISOString().slice(0, 10); });
+  $("envoi").addEventListener("click", pret); $("wa").addEventListener("click", pret);
 
-  if (q.has("reperes")) h.classList.add("reperes");
+  /* La pellicule. Le défilement est celui du navigateur ; ici : la légende, le compte, les boutons, les flèches, la souris qui tire. */
+  var R = $("ruban"), P = [].slice.call(R.children), n = P.length, cur = -1, cible = -1, calme = matchMedia("(prefers-reduced-motion:reduce)");
+  var liens = P.map(function(p){ return p.firstElementChild; }), CH = [].slice.call(document.querySelectorAll(".chapitres a")), chap2 = P.indexOf($("r-nuages"));
+  function max(){ return R.scrollWidth - R.clientWidth; }
+  function place(i){ return Math.min(P[i].offsetLeft - parseFloat(getComputedStyle(R).paddingLeft), max()); }
+  function ici(){
+    var s = R.scrollLeft, b = 0, e = 1e9;
+    if (s >= max() - 2) return n - 1;
+    P.forEach(function(p, i){ var d = Math.abs(place(i) - s); if (d < e - 1){ e = d; b = i; } });
+    return b;
+  }
+  function compte(i){ return (i + 1) + (h.lang === "en" ? " of " : " sur ") + n; }
+  function montre(i, force){
+    if (i === cur && !force) return;
+    cur = i;
+    $("legende").innerHTML = P[i].querySelector(".legende").innerHTML;
+    $("compte").textContent = compte(i);
+    CH.forEach(function(a, c){ if ((c === 1) === (i >= chap2)) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    liens.forEach(function(a, k){ a.tabIndex = k === i ? 0 : -1; });
+    $("avant").setAttribute("aria-disabled", String(i === 0)); $("apres").setAttribute("aria-disabled", String(i === n - 1));
+  }
+  function filet(){ var m = max(); $("filet").style.transform = "scaleX(" + (1 + (n - 1) * (m > 0 ? R.scrollLeft / m : 0)) / n + ")"; }
+  function va(i, net){
+    i = Math.max(0, Math.min(n - 1, i)); var x = place(i);
+    cible = Math.abs(x - R.scrollLeft) > 2 ? x : -1;
+    montre(i); R.scrollTo({ left: x, behavior: net || calme.matches ? "instant" : "smooth" });
+  }
+  R.addEventListener("scroll", function(){
+    filet();
+    if (cible < 0) return montre(ici());
+    if (Math.abs(R.scrollLeft - cible) < 2) cible = -1;
+  }, { passive: true });
+  ["wheel", "touchstart", "pointerdown"].forEach(function(e){ R.addEventListener(e, function(){ cible = -1; }, { passive: true }); });
+  $("avant").addEventListener("click", function(){ va(cur - 1); });
+  $("apres").addEventListener("click", function(){ va(cur + 1); });
+  CH.forEach(function(a, c){ a.addEventListener("click", function(e){ e.preventDefault(); va(c ? chap2 : 0); }); });
+  R.addEventListener("keydown", function(e){
+    var i = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: n - 1 }[e.key];
+    if (i === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); va(i); liens[cur].focus({ preventScroll: true });
+  });
+  /* la souris tire, le ruban garde un peu d'élan puis se cale */
+  var tire = null, bouge = false, anim = 0;
+  R.addEventListener("dragstart", function(e){ e.preventDefault(); });
+  R.addEventListener("pointerdown", function(e){
+    bouge = false; cancelAnimationFrame(anim); R.classList.remove("tire");
+    if (e.pointerType !== "mouse" || e.button) return;
+    tire = { x: e.clientX, s: R.scrollLeft, v: 0, t: e.timeStamp, p: e.clientX };
+  });
+  addEventListener("pointermove", function(e){
+    if (!tire) return;
+    if (!bouge && Math.abs(e.clientX - tire.x) < 6) return;
+    bouge = true; R.classList.add("tire");
+    var dt = Math.max(1, e.timeStamp - tire.t); tire.v = .7 * (tire.p - e.clientX) / dt + .3 * tire.v; tire.t = e.timeStamp; tire.p = e.clientX;
+    R.scrollLeft = tire.s + tire.x - e.clientX;
+  });
+  function lache(e){
+    if (!tire) return;
+    var v = e.timeStamp - tire.t > 80 ? 0 : tire.v; tire = null;
+    if (!bouge) return;
+    if (calme.matches) return R.classList.remove("tire");
+    var a = R.scrollLeft, but = Math.max(0, Math.min(max(), a + v * 260)), pres = but, e2 = 1e9, t0 = performance.now();
+    P.forEach(function(p, i){ var d = Math.abs(place(i) - but); if (d < e2){ e2 = d; pres = place(i); } });
+    if (e2 < R.clientWidth * .34) but = pres;
+    (function pas(){
+      var t = Math.min(1, (performance.now() - t0) / 520); R.scrollLeft = a + (but - a) * (1 - Math.pow(1 - t, 3));
+      if (t < 1) anim = requestAnimationFrame(pas); else R.classList.remove("tire");
+    })();
+  }
+  addEventListener("pointerup", lache); addEventListener("pointercancel", lache);
+
+  /* Plein écran : un tap ouvre la photo entière. Échap, Fermer ou le retour du téléphone la referment, sur la même photo. */
+  var D = null, rail, vu = 0, pousse = false;
+  function dit(fr, en){ return '<span lang="fr">' + fr + '</span><span lang="en">' + en + '</span>'; }
+  function batit(){
+    D = document.createElement("dialog"); D.className = "plein"; D.id = "plein";
+    D.innerHTML = '<div class="haute"><p class="compte"></p><button type="button" class="fermer">' + dit("Fermer", "Close") + '</button></div><ul class="rail" tabindex="-1"></ul>'
+      + '<div class="basse"><p class="legende" aria-live="polite"></p><p class="pas"><button type="button">' + dit("Précédente", "Previous") + '</button><button type="button">' + dit("Suivante", "Next") + '</button></p></div>';
+    rail = D.querySelector(".rail");
+    liens.forEach(function(a){
+      var o = a.querySelector("img"), li = document.createElement("li"), i = new Image();
+      i.loading = "lazy"; i.width = o.getAttribute("width"); i.height = o.getAttribute("height"); i.src = a.getAttribute("href"); i.draggable = false; li.appendChild(i); rail.appendChild(li);
+    });
+    document.body.appendChild(D);
+    var b = D.querySelectorAll(".pas button");
+    b[0].addEventListener("click", function(){ glisse(vu - 1); }); b[1].addEventListener("click", function(){ glisse(vu + 1); });
+    D.querySelector(".fermer").addEventListener("click", function(){ D.close(); });
+    rail.addEventListener("scroll", function(){ var i = Math.round(rail.scrollLeft / rail.clientWidth); if (i !== vu && i >= 0 && i < n) vois(i); }, { passive: true });
+    D.addEventListener("keydown", function(e){
+      var i = { ArrowRight: vu + 1, ArrowLeft: vu - 1, Home: 0, End: n - 1 }[e.key];
+      if (i !== undefined){ e.preventDefault(); glisse(i); }
+    });
+    D.addEventListener("close", function(){
+      document.documentElement.style.overflow = ""; va(vu, true); liens[vu].focus({ preventScroll: true });
+      if (pousse){ pousse = false; history.back(); }
+    });
+    addEventListener("resize", function(){ if (D.open) rail.scrollLeft = vu * rail.clientWidth; });
+  }
+  function vois(i){
+    vu = i; D.querySelector(".compte").textContent = compte(i); D.querySelector(".legende").innerHTML = P[i].querySelector(".legende").innerHTML;
+    rail.querySelectorAll("img").forEach(function(im, k){ im.alt = liens[k].querySelector("img").alt; if (Math.abs(k - i) < 2) im.loading = "eager"; });
+    var b = D.querySelectorAll(".pas button"); b[0].setAttribute("aria-disabled", String(i === 0)); b[1].setAttribute("aria-disabled", String(i === n - 1));
+  }
+  function glisse(i){ if (i < 0 || i >= n) return; rail.scrollTo({ left: i * rail.clientWidth, behavior: calme.matches ? "instant" : "smooth" }); }
+  function ouvre(i){
+    if (!D) batit();
+    D.setAttribute("aria-label", h.lang === "en" ? "Photos, full screen" : "Photos, plein écran");
+    D.showModal(); document.documentElement.style.overflow = "hidden"; vois(i); rail.scrollTo({ left: i * rail.clientWidth, behavior: "instant" });
+    try { history.pushState({ plein: 1 }, ""); pousse = true; } catch(e){}
+  }
+  addEventListener("popstate", function(){ if (D && D.open){ pousse = false; D.close(); } });
+  R.addEventListener("click", function(e){
+    var a = e.target.closest("a"); if (!a) return;
+    e.preventDefault(); if (bouge) return;
+    ouvre(liens.indexOf(a));
+  });
+
+  /* Les activités. Sur ordinateur, le nom devient un bouton : le survol montre sa photo, le clic ou le clavier ouvre sa phrase. Rien ne bouge donc sous la souris. Sur téléphone, rien à ouvrir. */
+  var large = matchMedia("(min-width:900px)");
+  document.querySelectorAll(".activites").forEach(function(u, k){
+    var A = [].slice.call(u.children), attend;
+    function regarde(li){ A.forEach(function(x){ x.classList.toggle("vu", x === li); }); }
+    function choisit(li){ regarde(li); A.forEach(function(x){ var on = x === li; x.classList.toggle("on", on); var b = x.querySelector("h3 button"); if (b) b.setAttribute("aria-expanded", String(on)); }); }
+    function regle(){
+      A.forEach(function(li, i){
+        var t = li.querySelector("h3"), b = t.querySelector("button"), d = li.querySelector(".detail"); d.id = "detail-" + k + "-" + i;
+        if (large.matches && !b){ b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-controls", d.id); while (t.firstChild) b.appendChild(t.firstChild); t.appendChild(b); }
+        else if (!large.matches && b){ while (b.firstChild) t.appendChild(b.firstChild); t.removeChild(b); }
+      });
+      choisit(u.querySelector(".on") || A[0]);
+    }
+    A.forEach(function(li){
+      li.addEventListener("click", function(e){
+        if (!large.matches) return;
+        if (!e.target.closest("a")) choisit(li);
+        else if (e.detail > 1) e.preventDefault(); // un double-clic sur le nom ne part pas sur le lien arrivé dessous
+      });
+      li.addEventListener("focusin", function(e){ if (large.matches && e.target.matches(":focus-visible")) choisit(li); });
+      li.addEventListener("pointerenter", function(e){ clearTimeout(attend); if (large.matches && e.pointerType === "mouse") attend = setTimeout(function(){ regarde(li); }, 60); });
+      li.addEventListener("pointerleave", function(){ clearTimeout(attend); });
+    });
+    u.addEventListener("pointerleave", function(){ clearTimeout(attend); if (large.matches) regarde(u.querySelector(".on")); });
+    large.addEventListener("change", regle); regle();
+  });
+  if (!calme.matches) requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.classList.add("pret"); }); });
+
+  /* la première photo est là : les autres peuvent se charger */
+  (function(){ var i = document.querySelector(".vue img"), f = function(){ h.classList.add("haut-vu"); }; if (i.complete) f(); else { i.addEventListener("load", f); i.addEventListener("error", f); setTimeout(f, 4000); } })();
+
   var l = q.get("lang") || (navigator.language || "fr").slice(0, 2).toLowerCase();
   met(l === "fr" ? "fr" : "en");
 })();
